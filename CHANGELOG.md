@@ -1,5 +1,38 @@
 # Changelog
 
+## [v5.0] - 2026-12-15
+
+### Changed
+
+- **Category taxonomy aligned with the official Huawei Cloud product
+  catalog** (`huaweicloud.com/intl/en-us/product`): the 14 sidebar groups now
+  mirror the official 14 categories exactly — AI, Analytics, Business
+  Applications, Compute, Containers & Middleware, Content Delivery & Edge
+  Computing, Databases, Developer Services, Huawei Cloud Stack, Media
+  Services, Migration & O&M Management, Networking, Security, Storage
+  (263 icons + 9 groups, still 15 library files)
+
+### Restructured
+
+- **Compute and Containers** split into official **Compute** and
+  **Containers & Middleware**; **Management and Governance** + **Migration**
+  merged into official **Migration & O&M Management**; **Artificial
+  Intelligence** renamed to **AI**; **Security and Compliance** renamed to
+  **Security**
+- New official categories created from the former catch-all **Misc**:
+  **Content Delivery & Edge Computing** (CDN, CloudPond, IEC, WSA) and
+  **Media Services** (Live, MPC, IVM, VOD, Meta Studio, SparkRTC, VIS);
+  **Huawei Cloud Stack** promoted to its own category
+- **Flexus** family distributed to its members' official categories
+  (Flexus/L/X → Compute, CCI → Containers & Middleware, RDS → Databases,
+  Insight/Search → Analytics, Meeting → Business Applications, Metastudio →
+  Media Services)
+- Placement fixes per the official catalog: DNS, CMN, SDWAN → Networking;
+  BCS, TCS → Security; DCS for Redis → Databases; IoT family, Koo suite,
+  Kaitian workbenches → Business Applications; AppGallery Connect, HMS Core,
+  APIHub → Developer Services; OrgID → Migration & O&M Management;
+  KooPhone → Compute; KooSearch → Analytics; DRIS → AI
+
 ## [v4.5] - 2026-12-15
 
 ### Added

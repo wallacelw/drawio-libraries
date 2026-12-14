@@ -1,9 +1,9 @@
 {
   "hediet.vscode-drawio.customLibraries": [
     {
-      "entryId": "hwc-groups",
-      "libName": "HWC Groups",
-      "file": "${workspaceFolder}/color/HWC Groups.xml"
+      "entryId": "hwc-ai",
+      "libName": "HWC AI",
+      "file": "${workspaceFolder}/color/HWC AI (color).xml"
     },
     {
       "entryId": "hwc-analytics",
@@ -11,19 +11,24 @@
       "file": "${workspaceFolder}/color/HWC Analytics (color).xml"
     },
     {
-      "entryId": "hwc-artificial-intelligence",
-      "libName": "HWC Artificial Intelligence",
-      "file": "${workspaceFolder}/color/HWC Artificial Intelligence (color).xml"
-    },
-    {
       "entryId": "hwc-business-applications",
       "libName": "HWC Business Applications",
       "file": "${workspaceFolder}/color/HWC Business Applications (color).xml"
     },
     {
-      "entryId": "hwc-compute-and-containers",
-      "libName": "HWC Compute and Containers",
-      "file": "${workspaceFolder}/color/HWC Compute and Containers (color).xml"
+      "entryId": "hwc-compute",
+      "libName": "HWC Compute",
+      "file": "${workspaceFolder}/color/HWC Compute (color).xml"
+    },
+    {
+      "entryId": "hwc-containers-middleware",
+      "libName": "HWC Containers & Middleware",
+      "file": "${workspaceFolder}/color/HWC Containers & Middleware (color).xml"
+    },
+    {
+      "entryId": "hwc-content-delivery-edge-computing",
+      "libName": "HWC Content Delivery & Edge Computing",
+      "file": "${workspaceFolder}/color/HWC Content Delivery & Edge Computing (color).xml"
     },
     {
       "entryId": "hwc-databases",
@@ -36,29 +41,24 @@
       "file": "${workspaceFolder}/color/HWC Developer Services (color).xml"
     },
     {
-      "entryId": "hwc-flexus",
-      "libName": "HWC Flexus",
-      "file": "${workspaceFolder}/color/HWC Flexus (color).xml"
+      "entryId": "hwc-groups",
+      "libName": "HWC Groups",
+      "file": "${workspaceFolder}/color/HWC Groups.xml"
     },
     {
-      "entryId": "hwc-management-and-governance",
-      "libName": "HWC Management and Governance",
-      "file": "${workspaceFolder}/color/HWC Management and Governance (color).xml"
+      "entryId": "hwc-huawei-cloud-stack",
+      "libName": "HWC Huawei Cloud Stack",
+      "file": "${workspaceFolder}/color/HWC Huawei Cloud Stack (color).xml"
     },
     {
-      "entryId": "hwc-middleware",
-      "libName": "HWC Middleware",
-      "file": "${workspaceFolder}/color/HWC Middleware (color).xml"
+      "entryId": "hwc-media-services",
+      "libName": "HWC Media Services",
+      "file": "${workspaceFolder}/color/HWC Media Services (color).xml"
     },
     {
-      "entryId": "hwc-migration",
-      "libName": "HWC Migration",
-      "file": "${workspaceFolder}/color/HWC Migration (color).xml"
-    },
-    {
-      "entryId": "hwc-misc",
-      "libName": "HWC Misc",
-      "file": "${workspaceFolder}/color/HWC Misc (color).xml"
+      "entryId": "hwc-migration-om-management",
+      "libName": "HWC Migration & O&M Management",
+      "file": "${workspaceFolder}/color/HWC Migration & O&M Management (color).xml"
     },
     {
       "entryId": "hwc-networking",
@@ -66,9 +66,9 @@
       "file": "${workspaceFolder}/color/HWC Networking (color).xml"
     },
     {
-      "entryId": "hwc-security-and-compliance",
-      "libName": "HWC Security and Compliance",
-      "file": "${workspaceFolder}/color/HWC Security and Compliance (color).xml"
+      "entryId": "hwc-security",
+      "libName": "HWC Security",
+      "file": "${workspaceFolder}/color/HWC Security (color).xml"
     },
     {
       "entryId": "hwc-storage",

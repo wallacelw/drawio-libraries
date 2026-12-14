@@ -1,17 +1,61 @@
 {
-  "HWC Analytics (color).xml": {"type": "icons", "category": "Analytics"},
-  "HWC Artificial Intelligence (color).xml": {"type": "icons", "category": "Artificial Intelligence"},
-  "HWC Business Applications (color).xml": {"type": "icons", "category": "Business Applications"},
-  "HWC Compute and Containers (color).xml": {"type": "icons", "category": "Compute and Containers"},
-  "HWC Databases (color).xml": {"type": "icons", "category": "Databases"},
-  "HWC Developer Services (color).xml": {"type": "icons", "category": "Developer Services"},
-  "HWC Flexus (color).xml": {"type": "icons", "category": "Flexus"},
-  "HWC Groups.xml": {"type": "groups"},
-  "HWC Management and Governance (color).xml": {"type": "icons", "category": "Management and Governance"},
-  "HWC Middleware (color).xml": {"type": "icons", "category": "Middleware"},
-  "HWC Migration (color).xml": {"type": "icons", "category": "Migration"},
-  "HWC Misc (color).xml": {"type": "icons", "category": "Misc"},
-  "HWC Networking (color).xml": {"type": "icons", "category": "Networking"},
-  "HWC Security and Compliance (color).xml": {"type": "icons", "category": "Security and Compliance"},
-  "HWC Storage (color).xml": {"type": "icons", "category": "Storage"}
+  "HWC AI (color).xml": {
+    "type": "icons",
+    "category": "AI"
+  },
+  "HWC Analytics (color).xml": {
+    "type": "icons",
+    "category": "Analytics"
+  },
+  "HWC Business Applications (color).xml": {
+    "type": "icons",
+    "category": "Business Applications"
+  },
+  "HWC Compute (color).xml": {
+    "type": "icons",
+    "category": "Compute"
+  },
+  "HWC Containers & Middleware (color).xml": {
+    "type": "icons",
+    "category": "Containers & Middleware"
+  },
+  "HWC Content Delivery & Edge Computing (color).xml": {
+    "type": "icons",
+    "category": "Content Delivery & Edge Computing"
+  },
+  "HWC Databases (color).xml": {
+    "type": "icons",
+    "category": "Databases"
+  },
+  "HWC Developer Services (color).xml": {
+    "type": "icons",
+    "category": "Developer Services"
+  },
+  "HWC Groups.xml": {
+    "type": "groups"
+  },
+  "HWC Huawei Cloud Stack (color).xml": {
+    "type": "icons",
+    "category": "Huawei Cloud Stack"
+  },
+  "HWC Media Services (color).xml": {
+    "type": "icons",
+    "category": "Media Services"
+  },
+  "HWC Migration & O&M Management (color).xml": {
+    "type": "icons",
+    "category": "Migration & O&M Management"
+  },
+  "HWC Networking (color).xml": {
+    "type": "icons",
+    "category": "Networking"
+  },
+  "HWC Security (color).xml": {
+    "type": "icons",
+    "category": "Security"
+  },
+  "HWC Storage (color).xml": {
+    "type": "icons",
+    "category": "Storage"
+  }
 }
