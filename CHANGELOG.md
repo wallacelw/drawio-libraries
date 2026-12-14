@@ -1,5 +1,22 @@
 # Changelog
 
+## [v4.5] - 2026-12-15
+
+### Added
+
+- **4 new service icons** found by auditing the official product catalog
+  (`huaweicloud.com/intl/en-us/product`), closing the coverage gap to
+  143/143 catalog products (263 icons total):
+  - **DataArts Fabric** (Analytics) — `header-icon-v2/Analytics/DataArtsFabric.svg`
+  - **AI DataLake** (Analytics) — `2026-product-new-icon/Gray/AIDataLake.svg`;
+    listed in the site header menu but not on the product page
+  - **Global SIM Link (GSL)** (Business Applications) — `header-icon-v2/InternetofThings/GSL.svg`
+  - **Huawei Cloud Astro Zero** (Developer Services) — `header-icon-v2/DeveloperServices/AstroZero.svg`
+
+### Changed
+
+- One-click install links in both READMEs now pin jsDelivr to `@v4.5`
+
 ## [v4.4] - 2026-11-26
 
 ### Changed

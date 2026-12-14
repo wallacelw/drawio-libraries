@@ -8,6 +8,13 @@
   "categories": {
     "Analytics": [
       {
+        "title": "AI DataLake",
+        "file": "AI DataLake.svg",
+        "w": 40.0,
+        "h": 40,
+        "aspect": "fixed"
+      },
+      {
         "title": "Cloud Search Service (CSS)",
         "file": "Cloud Search Service (CSS).svg",
         "w": 40.0,
@@ -45,6 +52,13 @@
       {
         "title": "Data Lake Visualization (DLV)",
         "file": "Data Lake Visualization (DLV).svg",
+        "w": 40.0,
+        "h": 40,
+        "aspect": "fixed"
+      },
+      {
+        "title": "DataArts Fabric",
+        "file": "DataArts Fabric.svg",
         "w": 40.0,
         "h": 40,
         "aspect": "fixed"
@@ -504,6 +518,13 @@
       {
         "title": "Enterprise Self-Service Management (ESM)",
         "file": "Enterprise Self-Service Management (ESM).svg",
+        "w": 40.0,
+        "h": 40,
+        "aspect": "fixed"
+      },
+      {
+        "title": "Global SIM Link (GSL)",
+        "file": "Global SIM Link (GSL).svg",
         "w": 40.0,
         "h": 40,
         "aspect": "fixed"
@@ -979,6 +1000,13 @@
       {
         "title": "CodeArts TestPlan",
         "file": "CodeArts TestPlan.svg",
+        "w": 40.0,
+        "h": 40,
+        "aspect": "fixed"
+      },
+      {
+        "title": "Huawei Cloud Astro Zero",
+        "file": "Huawei Cloud Astro Zero.svg",
         "w": 40.0,
         "h": 40,
         "aspect": "fixed"
