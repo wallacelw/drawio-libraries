@@ -1,5 +1,19 @@
 # Changelog
 
+## [v5.2] - 2026-12-15
+
+### Changed
+
+- README (EN/PT) simplified: **Library contents** is now a compact
+  category index (one line per library with its shape count) instead of the
+  full 263-service name lists — the per-service detail lives entirely in
+  [SERVICES.md](./SERVICES.md)
+- Intro tightened to two short paragraphs; dropped the historical
+  black-and-white **line** libraries note (v4.0) and the group enumeration
+  (both live in SERVICES.md / CHANGELOG)
+- `tools/services.py --format readme` now emits the compact, language-neutral
+  index used by both READMEs
+
 ## [v5.1] - 2026-12-15
 
 ### Added

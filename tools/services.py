@@ -100,21 +100,16 @@ def generate() -> str:
 
 
 def readme_summary() -> str:
-    """Markdown bullets summarizing each library for the README contents
-    section: category link, shape count, and the full service-name list."""
+    """Markdown bullets for the README contents section: one compact line
+    per library (link + shape count), language-neutral."""
     libs = json.loads((SRC / "libraries.json").read_text(encoding="utf-8"))
     manifest = json.loads((SRC / "manifest.json").read_text(encoding="utf-8"))
     cats = sorted(spec["category"] for spec in libs.values() if spec["type"] == "icons")
     lines = []
     for cat in cats:
-        titles = [e["title"] for e in manifest["categories"][cat]]
-        lines.append(
-            f"- **[{cat}](./SERVICES.md#{github_slug(cat)}) ({len(titles)})** — "
-            + ", ".join(titles))
-    lines.append("- **[Groups](./SERVICES.md#groups-container-shapes) (9)** — "
-                 "Huawei Cloud, Region, Availability Zone (AZ), Virtual Private "
-                 "Cloud (VPC), Subnet, Security Group, Cloud Container Engine "
-                 "(CCE), Auto Scaling Group (AS Group), MRS Cluster")
+        n = len(manifest["categories"][cat])
+        lines.append(f"- [{cat}](./SERVICES.md#{github_slug(cat)}) — {n}")
+    lines.append("- [Groups](./SERVICES.md#groups-container-shapes) — 9")
     return "\n".join(lines)
 
 

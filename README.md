@@ -9,14 +9,9 @@ system architectures.
 
 The 15 libraries mirror the official
 [product catalog](https://www.huaweicloud.com/intl/en-us/product/): 14
-service categories (Compute, Networking, Databases, Analytics, and so on)
-plus a **Groups** library with architecture container shapes (Huawei Cloud,
-Region, AZ, VPC, Subnet, Security Group, CCE, AS Group and the **MRS
-cluster**). All icons are the color icons you see in the Console and in the
-product pages — browse every service, with its icon and a one-line
-description, in [SERVICES.md](./SERVICES.md).
-
-> ℹ️ The old black-and-white **line** libraries were removed in v4.0.
+service categories plus a **Groups** library with architecture container
+shapes. All icons are the official color artwork from the Console and
+product pages — see [SERVICES.md](./SERVICES.md) for every service.
 
 ## 🚀 Workflow 1 — draw.io on the web (one click)
 
@@ -103,33 +98,33 @@ no GitHub Copilot involved — creates and edits it.
 
 ## 📚 Library contents
 
-All 263 services, grouped by category — [SERVICES.md](./SERVICES.md)
-adds each service's icon and a one-line description.
+**263 service icons across 14 categories, plus 9 architecture groups.**
+The full list — every service with its icon and a one-line description —
+is in [SERVICES.md](./SERVICES.md).
 
-- **[AI](./SERVICES.md#ai) (50)** — Automatic Speech Recognition (ASR), Card OCR, Celebrity Recognition (ROC), City Intelligent Twins (iCityS), CloudRobo, Conversational Bot Service (CBS), Domain OCR, DRIS, e-Government Intelligent Twin, EI Health, EI Industrial, Face Recognition Service (FRS), General OCR, GeoGenius, Graph Engine Service (GES), HiLens, Identity Verification Solution (IVS), Image, Image Search, Image Tagging, Intelligent PhoneBot, Intelligent QABot (CBSQA), Intelligent Quality Inspection Speech Analysis (CBSSA), Intelligent Voice Assistant (CBSC), Long Audio Transcription (ASRC), ModelArts, ModelArts Studio (MaaS), ModelArts Versatile, Moderation, Moderation (Image), Moderation (Text), NLP Customization (NLPC), NLP Fundamentals (NLPF), NLP Language Generation (NLPG), NLP Language Understanding (NLPU), Octopus, Optical Character Recognition (OCR), Pangu Large Models, Real-time Automatic Speech Recognition (RASR), Receipt OCR, Recommender System (RES), Smart OCR, Speech Interaction Service (SIS), Text to Speech (TTS), TrafficGo, Video Content Moderation (VCM), Video Content Processing (VCP), Video Content Tagging (VCT), Video Fingerprinting (VFP), Video Ingestion and Analysis Service (VIAS)
-- **[Analytics](./SERVICES.md#analytics) (18)** — AI DataLake, Cloud Search Service (CSS), Cloud Stream Service (CS), CloudTable, Data Ingestion Service (DIS), Data Lake Insight (DLI), Data Lake Visualization (DLV), DataArts Fabric, DataArts Insight (Modern BI), DataArts Studio, FlexusInsight, FlexusSearch, GaussDB(DWS), KooSearch, LakeFormation, Log Analysis Service (LOG), MapReduce Service (MRS), Trusted Intelligent Computing Service (TICS)
-- **[Business Applications](./SERVICES.md#business-applications) (31)** — CloudSite, Customer Engagement Center (CEC), Domains, Edge Data Center Management (EDCM), Enterprise Mail, Enterprise Self-Service Management (ESM), Exchange Data Space (EDS), FlexusMeeting, Global SIM Link (GSL), InnoStage Workbench (HaydnCSF), IoT Analytics, IoT Communication, IoT Device Access (IoTDA), IoT Device Management (IoTDM), IoT Edge, IoT Stage, Kaitian Enterprise Workbench (MSSE), Kaitian Integrated Workbench (MSSI), KooDrive, KooMap, KooMessage, LiteOS, Meeting, Message & SMS (MSGSMS), Private Number, ROMA Connect, ROMA Exchange, Trademark, Voice Call, WeLink, Workspace
-- **[Compute](./SERVICES.md#compute) (17)** — Auto Scaling (AS), Bare Metal Server (BMS), Cloud Phone (CPH), CloudDC, Dedicated Cloud (DeC), Dedicated Computing Cluster (DCC), Dedicated Host (DeH), Elastic Cloud Server (ECS), Flexus, FlexusL, FlexusX, FPGA Accelerated Cloud Server (FACS), FunctionGraph, GPU Accelerated Cloud Server (GACS), Huawei Cloud EulerOS, Image Management Service (IMS), KooPhone
-- **[Containers & Middleware](./SERVICES.md#containers--middleware) (17)** — API Gateway (APIG), Application Service Mesh (ASM), CCE Autopilot, Cloud Container Engine (CCE), Cloud Container Instance (CCI), Cloud Service Engine (CSE), Distributed Message Service (DMS), Distributed Message Service (DMS) for RocketMQ, EventGrid (EG), FlexusCCI, Intelligent EdgeFabric (IEF), Kafka, Memcached (deprecated), Multi-Site High Availability Service (MAS), RabbitMQ, SoftWare Repository for Container (SWR), Ubiquitous Cloud Native Service (UCS)
-- **[Content Delivery & Edge Computing](./SERVICES.md#content-delivery--edge-computing) (4)** — CloudPond (IES), Content Delivery Network (CDN), Intelligent EdgeCloud (IEC), Whole Site Acceleration (WSA)
-- **[Databases](./SERVICES.md#databases) (19)** — Data Admin Service (DAS), Data Replication Service (DRS), Database and Application Migration (UGO), Distributed Cache Service (DCS) for Redis, Distributed Database Middleware (DDM), Document Database Service (DDS), FlexusRDS, GaussDB, GeminiDB, GeminiDB for Cassandra, GeminiDB for Influx, GeminiDB for Mongo, GeminiDB for Redis, RDS for MariaDB, RDS for MySQL, RDS for PostgreSQL, RDS for SQL Server, Relational Database Service (RDS), TaurusDB
-- **[Developer Services](./SERVICES.md#developer-services) (27)** — APIHub, AppGallery Connect, Cloud Application Engine (CAE), CodeArts, CodeArts Artifact, CodeArts Board, CodeArts Build, CodeArts Check, CodeArts Defect, CodeArts Deploy, CodeArts Doer, CodeArts Governance, CodeArts IDE, CodeArts IDE Online, CodeArts Link, CodeArts Modeling, CodeArts PerfTest, CodeArts Pipeline, CodeArts Release, CodeArts Repo, CodeArts Req, CodeArts TestPlan, HMS Core, Huawei Cloud Astro Zero, Mirrors, Mobile App Test, ServiceStage
-- **[Huawei Cloud Stack](./SERVICES.md#huawei-cloud-stack) (1)** — Huawei Cloud Stack (HCS)
-- **[Media Services](./SERVICES.md#media-services) (8)** — FlexusMetastudio, Industry Video Management (IVM), Live, Media Processing Center (MPC), Meta Studio, SparkRTC, Video Ingestion Service (VIS), Video On-Demand (VOD)
-- **[Migration & O&M Management](./SERVICES.md#migration--om-management) (22)** — Application Operation Management (AOM), Application Performance Management (APM), Cloud Data Migration (CDM), Cloud Eye Service (CES), Cloud Operations Center (COC), Cloud Trace Service (CTS), Config (RMS), IAM Identity Center, Identity and Access Management (IAM), Log Tank Service (LTS), MgC Edge, Migration Center (MgC), Object Migration Service (OMS), OneAccess, Optimization Advisor (OA), Organizations, OrgID, Resource Access Manager (RAM), Resource Formation Service (RFS), Resource Governance Center (RGC), Server Migration Service (SMS), Simple Message Notification (SMN)
-- **[Networking](./SERVICES.md#networking) (15)** — Cloud Connect (CC), Cloud Managed Network (CMN), Direct Connect, Domain Name Service (DNS), Elastic IP (EIP), Elastic Load Balance (ELB), Enterprise Connect (EC), Enterprise Router (ER), Enterprise Switch (ESW), Global Accelerator (GA), NAT Gateway, Software-Defined WAN (SDWAN), Virtual Private Cloud (VPC), Virtual Private Network (VPN), VPC Endpoint (VPCEP)
-- **[Security](./SERVICES.md#security) (21)** — Advanced Anti-DDoS (AAD) (deprecated), Anti-DDoS, Blockchain Service (BCS), Cloud Bastion Host (CBH), Cloud Certificate Manager (CCM), Cloud Firewall (CFW), CodeArts Inspector, Compliance Compass, Container Security Service (CGS), Data Encryption Workshop (DEW), Data Security Center (DSC), Database Security Service (DBSS), Edge Security (EdgeSec), Host Security Service (HSS), Key Management Service (KMS), Managed Detection and Response (MDR), Managed Threat Detector (MTD), Network Detection and Response (NDR), SecMaster, Trusted Cross-Chain Service (TCS), Web Application Firewall (WAF)
-- **[Storage](./SERVICES.md#storage) (13)** — Cloud Backup and Recovery (CBR), Cloud Server Backup Service (CSBS) (deprecated), Cloud Storage Gateway (CSG), Data Express Service (DES), Data Workshop (DWR), Dedicated Distributed Storage Service (DSS), Elastic Volume Service (EVS), Map Data Service (MapDS), Object Storage Service (OBS), Scalable File Service (SFS), Scalable File Service (SFS) Turbo, Storage Disaster Recovery Service (SDRS), Volume Backup Service (VBS) (deprecated)
-- **[Groups](./SERVICES.md#groups-container-shapes) (9)** — Huawei Cloud, Region, Availability Zone (AZ), Virtual Private Cloud (VPC), Subnet, Security Group, Cloud Container Engine (CCE), Auto Scaling Group (AS Group), MRS Cluster
+- [AI](./SERVICES.md#ai) — 50
+- [Analytics](./SERVICES.md#analytics) — 18
+- [Business Applications](./SERVICES.md#business-applications) — 31
+- [Compute](./SERVICES.md#compute) — 17
+- [Containers & Middleware](./SERVICES.md#containers--middleware) — 17
+- [Content Delivery & Edge Computing](./SERVICES.md#content-delivery--edge-computing) — 4
+- [Databases](./SERVICES.md#databases) — 19
+- [Developer Services](./SERVICES.md#developer-services) — 27
+- [Huawei Cloud Stack](./SERVICES.md#huawei-cloud-stack) — 1
+- [Media Services](./SERVICES.md#media-services) — 8
+- [Migration & O&M Management](./SERVICES.md#migration--om-management) — 22
+- [Networking](./SERVICES.md#networking) — 15
+- [Security](./SERVICES.md#security) — 21
+- [Storage](./SERVICES.md#storage) — 13
+- [Groups](./SERVICES.md#groups-container-shapes) — 9
 
 ## 🗂 Groups (container shapes)
 
-The **HWC Groups** library contains architecture container shapes:
-**Huawei Cloud**, **Region**, **Availability Zone (AZ)**, **Virtual Private
-Cloud (VPC)**, **Subnet**, **Security Group**, **Cloud Container Engine (CCE)**,
-**Auto Scaling Group** and the **MRS cluster** (with Master / Core / Task node
-groups). Groups are intentionally *not* containers: icons placed inside them do
-not move when you resize the bounding rectangle.
+The **HWC Groups** library provides 9 architecture container shapes —
+from **Huawei Cloud** and **Region** down to **VPC**, **Subnet** and the
+**MRS cluster**. Groups are intentionally *not* containers: icons placed
+inside them do not move when you resize the bounding rectangle. See
+[SERVICES.md](./SERVICES.md#groups-container-shapes) for the full list.
 
 ## 🛠 Repository structure and contributing
 
