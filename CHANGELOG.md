@@ -1,5 +1,33 @@
 # Changelog
 
+## [v5.8] - 2026-12-15
+
+### Changed
+
+- **Workflow 3 slimmed down** (EN/PT): the "Agent notes" subsection was
+  removed — the combo disclaimer and the install one-liners already cover
+  everything it said (other agents, the skill being plain markdown, the
+  optional MCP server); the README stays lean
+
+### Fixed
+
+- **`tools/install-agent.sh`** — reviewed for idempotency and robustness:
+  target directories are now collected as positional parameters, so paths
+  with spaces (common in Git Bash `$HOME`) no longer break; `--agent all`
+  now really installs into all three agents even when some are already
+  detected; `--help` exits 0; a missing flag value fails with a clear
+  message instead of a shell error; re-runs are byte-identical (verified)
+- **`tools/install-shapes.sh`** — re-runs now clean up every entry the
+  script manages, including entries from older versions whose library
+  was renamed or removed upstream (stale sidebar entries can no longer
+  accumulate); `.vscode/settings.json` and `extensions.json` are written
+  atomically so an interrupted run can never leave half-written JSON;
+  `--dir .` is rejected and the script refuses to overwrite same-named
+  directories that are not a previous install of these shapes (e.g.
+  `--dir src` on a project with its own `src/icons`); `.vscode` existing
+  as a file fails with a clear message; `--help` exits 0; missing flag
+  values fail with a clear message
+
 ## [v5.7] - 2026-12-15
 
 ### Added

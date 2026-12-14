@@ -35,26 +35,30 @@ Usage (from your project root):
 Safe to re-run (refreshes in place). No sudo; writes only under the
 current directory.
 EOF
-    exit 2
 }
+
+die() { echo "install-shapes.sh: $*" >&2; exit 2; }
 
 while [ $# -gt 0 ]; do
     case "$1" in
-        --ref) REF="${2:-}"; shift 2 ;;
-        --dir) DIR="${2:-}"; shift 2 ;;
-        -h|--help) usage ;;
-        *) echo "install-shapes.sh: unknown option: $1" >&2; usage ;;
+        --ref) [ $# -ge 2 ] || die "--ref needs a value"; REF=$2; shift 2 ;;
+        --dir) [ $# -ge 2 ] || die "--dir needs a value"; DIR=$2; shift 2 ;;
+        -h|--help) usage; exit 0 ;;
+        *) echo "install-shapes.sh: unknown option: $1" >&2; usage >&2; exit 2 ;;
     esac
 done
 
 # --- guards ------------------------------------------------------------------
-[ -n "$DIR" ] || { echo "install-shapes.sh: --dir needs a value" >&2; exit 2; }
+[ -n "$DIR" ] || die "--dir needs a value"
 case "$DIR" in
-    /*|*..*)
-        echo "install-shapes.sh: --dir must be a simple name inside the project" >&2
-        exit 2
-        ;;
+    .|./|/*|*..*) die "--dir must be a simple name inside the project" ;;
 esac
+# Refuse to clobber same-named directories that are not a previous
+# install of these shapes (e.g. --dir src on a project with src/icons).
+if [ -e "$DIR/libraries" ] || [ -e "$DIR/icons" ] || [ -e "$DIR/groups" ]; then
+    [ -f "$DIR/libraries/HWC Groups.xml" ] || \
+        die "refusing to overwrite '$DIR' — it already contains libraries/icons/groups that are not these shapes; pick another --dir"
+fi
 if [ "$PWD" = "$HOME" ] || [ "$PWD" = "/" ]; then
     echo "install-shapes.sh: run this from your project root, not $PWD" >&2
     exit 1
@@ -157,7 +161,17 @@ for lib in sorted((shapes / "libraries").glob("*.xml")):
     })
 assert entries, "no libraries found"
 
-settings = Path(".vscode/settings.json")
+vscode = Path(".vscode")
+if vscode.exists() and not vscode.is_dir():
+    sys.exit("ERROR: .vscode exists but is not a directory")
+
+def write_json(path, data):
+    """Atomic write: an interrupted run never leaves half-written JSON."""
+    tmp = path.with_name(path.name + ".tmp")
+    tmp.write_text(json.dumps(data, indent=2) + "\n", encoding="utf-8")
+    tmp.replace(path)
+
+settings = vscode / "settings.json"
 data = load_jsonc(settings)
 if data is None:
     print("WARNING: .vscode/settings.json exists but could not be parsed "
@@ -173,16 +187,28 @@ else:
         data[key] = libs
     ids = {e["entryId"] for e in entries}
     files = {e["file"] for e in entries}
-    libs[:] = [e for e in libs
-               if not isinstance(e, dict)
-               or (e.get("entryId") not in ids and e.get("file") not in files)]
+    prefix = entries[0]["file"].split("/libraries/", 1)[0] + "/libraries/"
+
+    def is_ours(e):
+        # Entries this script manages: same entryId, same file, or any
+        # file under <dir>/libraries/ from an older run (libraries
+        # renamed/removed upstream get cleaned up on re-run).
+        if not isinstance(e, dict):
+            return False
+        eid = e.get("entryId")
+        if isinstance(eid, str) and eid in ids:
+            return True
+        f = e.get("file")
+        return isinstance(f, str) and (f in files or f.startswith(prefix))
+
+    libs[:] = [e for e in libs if not is_ours(e)]
     libs.extend(entries)
     settings.parent.mkdir(parents=True, exist_ok=True)
-    settings.write_text(json.dumps(data, indent=2) + "\n", encoding="utf-8")
+    write_json(settings, data)
     print(f"Updated .vscode/settings.json: {len(entries)} libraries wired "
-          "into the shapes sidebar")
+          "into the shapes sidebar (managed entries refreshed)")
 
-exts = Path(".vscode/extensions.json")
+exts = vscode / "extensions.json"
 edata = load_jsonc(exts)
 if edata is None:
     print("WARNING: .vscode/extensions.json could not be parsed; add "
@@ -196,7 +222,7 @@ else:
     if "hediet.vscode-drawio" not in recs:
         recs.append("hediet.vscode-drawio")
         exts.parent.mkdir(parents=True, exist_ok=True)
-        exts.write_text(json.dumps(edata, indent=2) + "\n", encoding="utf-8")
+        write_json(exts, edata)
         print("Updated .vscode/extensions.json: recommends hediet.vscode-drawio")
 PYEOF
 else

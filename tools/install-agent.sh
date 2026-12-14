@@ -35,21 +35,22 @@ Usage:
 Safe to re-run: refreshes the skill in place. No sudo; writes only to
 directories under $HOME.
 EOF
-    exit 2
 }
+
+die() { echo "install-agent.sh: $*" >&2; exit 2; }
 
 while [ $# -gt 0 ]; do
     case "$1" in
-        --agent) AGENT="${2:-}"; shift 2 ;;
-        --dir)   CUSTOM_DIR="${2:-}"; shift 2 ;;
-        -h|--help) usage ;;
-        *) echo "install-agent.sh: unknown option: $1" >&2; usage ;;
+        --agent) [ $# -ge 2 ] || die "--agent needs a value"; AGENT=$2; shift 2 ;;
+        --dir)   [ $# -ge 2 ] || die "--dir needs a value"; CUSTOM_DIR=$2; shift 2 ;;
+        -h|--help) usage; exit 0 ;;
+        *) echo "install-agent.sh: unknown option: $1" >&2; usage >&2; exit 2 ;;
     esac
 done
 
-[ -n "$AGENT" ] && [ -n "$CUSTOM_DIR" ] && {
-    echo "install-agent.sh: use either --agent or --dir, not both" >&2; exit 2;
-}
+if [ -n "$AGENT" ] && [ -n "$CUSTOM_DIR" ]; then
+    die "use either --agent or --dir, not both"
+fi
 
 # --- download the skill (SKILL.md + scripts/) into a temp dir -------------
 TMP="$(mktemp -d)"
@@ -81,32 +82,26 @@ agent_dir() {
     esac
 }
 
-TARGETS=""
 if [ -n "$CUSTOM_DIR" ]; then
-    TARGETS="$CUSTOM_DIR"
-elif [ -n "$AGENT" ] && [ "$AGENT" != "all" ]; then
+    set -- "$CUSTOM_DIR"
+elif [ "$AGENT" = "all" ]; then
+    set -- "$(agent_dir opencode)" "$(agent_dir claude)" "$(agent_dir cursor)"
+elif [ -n "$AGENT" ]; then
     case "$AGENT" in
-        opencode|claude|cursor) TARGETS="$(agent_dir "$AGENT")" ;;
-        *) echo "install-agent.sh: unknown agent '$AGENT' (opencode|claude|cursor|all)" >&2; exit 2 ;;
+        opencode|claude|cursor) set -- "$(agent_dir "$AGENT")" ;;
+        *) die "unknown agent '$AGENT' (opencode|claude|cursor|all)" ;;
     esac
 else
     for a in opencode claude cursor; do
         d="$(agent_dir "$a")"
-        [ -d "$(dirname "$d")" ] && TARGETS="$TARGETS $d"
+        [ -d "$(dirname "$d")" ] && set -- "$@" "$d"
     done
-    if [ -z "$TARGETS" ] && [ "$AGENT" = "all" ]; then
-        for a in opencode claude cursor; do TARGETS="$TARGETS $(agent_dir "$a")"; done
-    fi
-    [ -z "$TARGETS" ] && {
-        echo "install-agent.sh: no agent detected." >&2
-        echo "Install opencode (https://opencode.ai), Claude Code or Cursor first," >&2
-        echo "or pick one explicitly:  bash install-agent.sh --agent opencode" >&2
-        exit 1;
-    }
+    [ $# -gt 0 ] || die "no agent detected. Install opencode (https://opencode.ai), Claude Code or Cursor first, or pick one explicitly: bash install-agent.sh --agent opencode"
 fi
 
 # --- install ----------------------------------------------------------------
-for target in $TARGETS; do
+echo "Installing drawio skill from jgraph/drawio-mcp@$DRAWIO_MCP_REF"
+for target in "$@"; do
     mkdir -p "$target"
     rm -rf "$target/drawio"
     cp -r "$SKILL" "$target/drawio"
