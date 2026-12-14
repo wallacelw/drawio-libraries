@@ -1,5 +1,14 @@
 # Changelog
 
+## [v5.5] - 2026-12-15
+
+### Changed
+
+- **Architecture examples cleaned up**: removed the outdated
+  `architecture-1.png` (stale service logos); the remaining example was
+  renamed to `architecture.png` and now renders at a 480 px width instead
+  of full size, matching the Workflow 2 GIF sizing
+
 ## [v5.4] - 2026-12-15
 
 ### Changed
