@@ -14,7 +14,7 @@ Jump to a category:
 
 ## AI (50)
 
-50 shapes — library file `color/HWC AI (color).xml`.
+50 shapes — library file `libraries/HWC AI.xml`.
 
 | Icon | Service | Description |
 |---|---|---|
@@ -71,7 +71,7 @@ Jump to a category:
 
 ## Analytics (18)
 
-18 shapes — library file `color/HWC Analytics (color).xml`.
+18 shapes — library file `libraries/HWC Analytics.xml`.
 
 | Icon | Service | Description |
 |---|---|---|
@@ -96,7 +96,7 @@ Jump to a category:
 
 ## Business Applications (31)
 
-31 shapes — library file `color/HWC Business Applications (color).xml`.
+31 shapes — library file `libraries/HWC Business Applications.xml`.
 
 | Icon | Service | Description |
 |---|---|---|
@@ -134,7 +134,7 @@ Jump to a category:
 
 ## Compute (17)
 
-17 shapes — library file `color/HWC Compute (color).xml`.
+17 shapes — library file `libraries/HWC Compute.xml`.
 
 | Icon | Service | Description |
 |---|---|---|
@@ -158,7 +158,7 @@ Jump to a category:
 
 ## Containers & Middleware (17)
 
-17 shapes — library file `color/HWC Containers & Middleware (color).xml`.
+17 shapes — library file `libraries/HWC Containers & Middleware.xml`.
 
 | Icon | Service | Description |
 |---|---|---|
@@ -182,7 +182,7 @@ Jump to a category:
 
 ## Content Delivery & Edge Computing (4)
 
-4 shapes — library file `color/HWC Content Delivery & Edge Computing (color).xml`.
+4 shapes — library file `libraries/HWC Content Delivery & Edge Computing.xml`.
 
 | Icon | Service | Description |
 |---|---|---|
@@ -193,7 +193,7 @@ Jump to a category:
 
 ## Databases (19)
 
-19 shapes — library file `color/HWC Databases (color).xml`.
+19 shapes — library file `libraries/HWC Databases.xml`.
 
 | Icon | Service | Description |
 |---|---|---|
@@ -219,7 +219,7 @@ Jump to a category:
 
 ## Developer Services (27)
 
-27 shapes — library file `color/HWC Developer Services (color).xml`.
+27 shapes — library file `libraries/HWC Developer Services.xml`.
 
 | Icon | Service | Description |
 |---|---|---|
@@ -253,7 +253,7 @@ Jump to a category:
 
 ## Huawei Cloud Stack (1)
 
-1 shapes — library file `color/HWC Huawei Cloud Stack (color).xml`.
+1 shapes — library file `libraries/HWC Huawei Cloud Stack.xml`.
 
 | Icon | Service | Description |
 |---|---|---|
@@ -261,7 +261,7 @@ Jump to a category:
 
 ## Media Services (8)
 
-8 shapes — library file `color/HWC Media Services (color).xml`.
+8 shapes — library file `libraries/HWC Media Services.xml`.
 
 | Icon | Service | Description |
 |---|---|---|
@@ -276,7 +276,7 @@ Jump to a category:
 
 ## Migration & O&M Management (22)
 
-22 shapes — library file `color/HWC Migration & O&M Management (color).xml`.
+22 shapes — library file `libraries/HWC Migration & O&M Management.xml`.
 
 | Icon | Service | Description |
 |---|---|---|
@@ -305,7 +305,7 @@ Jump to a category:
 
 ## Networking (15)
 
-15 shapes — library file `color/HWC Networking (color).xml`.
+15 shapes — library file `libraries/HWC Networking.xml`.
 
 | Icon | Service | Description |
 |---|---|---|
@@ -327,7 +327,7 @@ Jump to a category:
 
 ## Security (21)
 
-21 shapes — library file `color/HWC Security (color).xml`.
+21 shapes — library file `libraries/HWC Security.xml`.
 
 | Icon | Service | Description |
 |---|---|---|
@@ -355,7 +355,7 @@ Jump to a category:
 
 ## Storage (13)
 
-13 shapes — library file `color/HWC Storage (color).xml`.
+13 shapes — library file `libraries/HWC Storage.xml`.
 
 | Icon | Service | Description |
 |---|---|---|

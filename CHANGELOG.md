@@ -1,5 +1,21 @@
 # Changelog
 
+## [v5.4] - 2026-12-15
+
+### Changed
+
+- **`color/` renamed to `libraries/`** — the old name was a leftover from the
+  removed black-and-white *line* libraries. The `(color)` suffix was also
+  dropped from every library filename (`HWC AI (color).xml` →
+  `HWC AI.xml`), which cleans up the group names shown in the draw.io
+  Shapes panel. All tools, CI, release workflow, VS Code config and README
+  links updated; one-click install links now point at `@v5.4/libraries/`
+- **Workflow 2 GIFs fixed**: each GIF now sits inside its own step (the
+  install GIF used to float outside the list) and both render at a
+  consistent 480 px width instead of full size
+- **Repository structure section** (EN/PT) now documents every file and
+  folder in the project as an annotated tree, instead of a partial list
+
 ## [v5.3] - 2026-12-15
 
 ### Changed

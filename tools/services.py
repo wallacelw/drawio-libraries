@@ -64,7 +64,7 @@ def generate() -> str:
         lines.append(f"## {cat} ({len(entries)})")
         lines.append("")
         lines.append(f"{len(entries)} shapes — library file "
-                      f"`color/HWC {cat} (color).xml`.")
+                      f"`libraries/HWC {cat}.xml`.")
         lines.append("")
         lines.append("| Icon | Service | Description |")
         lines.append("|---|---|---|")

@@ -43,7 +43,7 @@ def build(repo: str, tag: str) -> dict:
     entries = []
     for out_name in sorted(libs):
         display = out_name.removeprefix("HWC ").removesuffix(".xml").strip()
-        cdn = f"https://cdn.jsdelivr.net/gh/{repo}@{tag}/color/{out_name}"
+        cdn = f"https://cdn.jsdelivr.net/gh/{repo}@{tag}/libraries/{out_name}"
         entries.append(
             {
                 "file": out_name,

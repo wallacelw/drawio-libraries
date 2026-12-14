@@ -26,7 +26,7 @@ jobs:
       - name: Pack release assets
         run: |
           mkdir -p dist
-          cp color/*.xml dist/
+          cp libraries/*.xml dist/
           cd dist && zip ../drawio-libraries-${{ github.ref_name }}.zip *.xml && cd ..
           ls -la dist/ *.zip
 

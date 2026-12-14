@@ -31,7 +31,7 @@ Open [app.diagrams.net](https://app.diagrams.net) with **all 15 libraries
 loaded at once** — each category appears as its own group in the left
 **Shapes** panel. Nothing to download or unzip:
 
-[**Add all libraries to draw.io**](https://app.diagrams.net/?splash=0&libs=0&clibs=Uhttps%3A%2F%2Fcdn.jsdelivr.net%2Fgh%2Fwallacelw%2Fdrawio-libraries%40v5.3%2Fcolor%2FHWC%20AI%20%28color%29.xml;Uhttps%3A%2F%2Fcdn.jsdelivr.net%2Fgh%2Fwallacelw%2Fdrawio-libraries%40v5.3%2Fcolor%2FHWC%20Analytics%20%28color%29.xml;Uhttps%3A%2F%2Fcdn.jsdelivr.net%2Fgh%2Fwallacelw%2Fdrawio-libraries%40v5.3%2Fcolor%2FHWC%20Business%20Applications%20%28color%29.xml;Uhttps%3A%2F%2Fcdn.jsdelivr.net%2Fgh%2Fwallacelw%2Fdrawio-libraries%40v5.3%2Fcolor%2FHWC%20Compute%20%28color%29.xml;Uhttps%3A%2F%2Fcdn.jsdelivr.net%2Fgh%2Fwallacelw%2Fdrawio-libraries%40v5.3%2Fcolor%2FHWC%20Containers%20%26%20Middleware%20%28color%29.xml;Uhttps%3A%2F%2Fcdn.jsdelivr.net%2Fgh%2Fwallacelw%2Fdrawio-libraries%40v5.3%2Fcolor%2FHWC%20Content%20Delivery%20%26%20Edge%20Computing%20%28color%29.xml;Uhttps%3A%2F%2Fcdn.jsdelivr.net%2Fgh%2Fwallacelw%2Fdrawio-libraries%40v5.3%2Fcolor%2FHWC%20Databases%20%28color%29.xml;Uhttps%3A%2F%2Fcdn.jsdelivr.net%2Fgh%2Fwallacelw%2Fdrawio-libraries%40v5.3%2Fcolor%2FHWC%20Developer%20Services%20%28color%29.xml;Uhttps%3A%2F%2Fcdn.jsdelivr.net%2Fgh%2Fwallacelw%2Fdrawio-libraries%40v5.3%2Fcolor%2FHWC%20Groups.xml;Uhttps%3A%2F%2Fcdn.jsdelivr.net%2Fgh%2Fwallacelw%2Fdrawio-libraries%40v5.3%2Fcolor%2FHWC%20Huawei%20Cloud%20Stack%20%28color%29.xml;Uhttps%3A%2F%2Fcdn.jsdelivr.net%2Fgh%2Fwallacelw%2Fdrawio-libraries%40v5.3%2Fcolor%2FHWC%20Media%20Services%20%28color%29.xml;Uhttps%3A%2F%2Fcdn.jsdelivr.net%2Fgh%2Fwallacelw%2Fdrawio-libraries%40v5.3%2Fcolor%2FHWC%20Migration%20%26%20O%26M%20Management%20%28color%29.xml;Uhttps%3A%2F%2Fcdn.jsdelivr.net%2Fgh%2Fwallacelw%2Fdrawio-libraries%40v5.3%2Fcolor%2FHWC%20Networking%20%28color%29.xml;Uhttps%3A%2F%2Fcdn.jsdelivr.net%2Fgh%2Fwallacelw%2Fdrawio-libraries%40v5.3%2Fcolor%2FHWC%20Security%20%28color%29.xml;Uhttps%3A%2F%2Fcdn.jsdelivr.net%2Fgh%2Fwallacelw%2Fdrawio-libraries%40v5.3%2Fcolor%2FHWC%20Storage%20%28color%29.xml)
+[**Add all libraries to draw.io**](https://app.diagrams.net/?splash=0&libs=0&clibs=Uhttps%3A%2F%2Fcdn.jsdelivr.net%2Fgh%2Fwallacelw%2Fdrawio-libraries%40v5.4%2Flibraries%2FHWC%20AI.xml;Uhttps%3A%2F%2Fcdn.jsdelivr.net%2Fgh%2Fwallacelw%2Fdrawio-libraries%40v5.4%2Flibraries%2FHWC%20Analytics.xml;Uhttps%3A%2F%2Fcdn.jsdelivr.net%2Fgh%2Fwallacelw%2Fdrawio-libraries%40v5.4%2Flibraries%2FHWC%20Business%20Applications.xml;Uhttps%3A%2F%2Fcdn.jsdelivr.net%2Fgh%2Fwallacelw%2Fdrawio-libraries%40v5.4%2Flibraries%2FHWC%20Compute.xml;Uhttps%3A%2F%2Fcdn.jsdelivr.net%2Fgh%2Fwallacelw%2Fdrawio-libraries%40v5.4%2Flibraries%2FHWC%20Containers%20%26%20Middleware.xml;Uhttps%3A%2F%2Fcdn.jsdelivr.net%2Fgh%2Fwallacelw%2Fdrawio-libraries%40v5.4%2Flibraries%2FHWC%20Content%20Delivery%20%26%20Edge%20Computing.xml;Uhttps%3A%2F%2Fcdn.jsdelivr.net%2Fgh%2Fwallacelw%2Fdrawio-libraries%40v5.4%2Flibraries%2FHWC%20Databases.xml;Uhttps%3A%2F%2Fcdn.jsdelivr.net%2Fgh%2Fwallacelw%2Fdrawio-libraries%40v5.4%2Flibraries%2FHWC%20Developer%20Services.xml;Uhttps%3A%2F%2Fcdn.jsdelivr.net%2Fgh%2Fwallacelw%2Fdrawio-libraries%40v5.4%2Flibraries%2FHWC%20Groups.xml;Uhttps%3A%2F%2Fcdn.jsdelivr.net%2Fgh%2Fwallacelw%2Fdrawio-libraries%40v5.4%2Flibraries%2FHWC%20Huawei%20Cloud%20Stack.xml;Uhttps%3A%2F%2Fcdn.jsdelivr.net%2Fgh%2Fwallacelw%2Fdrawio-libraries%40v5.4%2Flibraries%2FHWC%20Media%20Services.xml;Uhttps%3A%2F%2Fcdn.jsdelivr.net%2Fgh%2Fwallacelw%2Fdrawio-libraries%40v5.4%2Flibraries%2FHWC%20Migration%20%26%20O%26M%20Management.xml;Uhttps%3A%2F%2Fcdn.jsdelivr.net%2Fgh%2Fwallacelw%2Fdrawio-libraries%40v5.4%2Flibraries%2FHWC%20Networking.xml;Uhttps%3A%2F%2Fcdn.jsdelivr.net%2Fgh%2Fwallacelw%2Fdrawio-libraries%40v5.4%2Flibraries%2FHWC%20Security.xml;Uhttps%3A%2F%2Fcdn.jsdelivr.net%2Fgh%2Fwallacelw%2Fdrawio-libraries%40v5.4%2Flibraries%2FHWC%20Storage.xml)
 
 The link loads the libraries from [jsDelivr](https://www.jsdelivr.com/)
 pinned to the latest release tag, so it always serves the published version.
@@ -43,14 +43,16 @@ pinned to the latest release tag, so it always serves the published version.
 2. Download the latest release zip from the [Releases](../../releases) page
    and extract it.
 3. In draw.io, click **File > Open Library from > Device…** and open each XML
-   from the `color/` folder — a one-time setup (draw.io takes one file at a
-   time). Every category then appears as its own group in the Shapes panel.
+   from the `libraries/` folder — a one-time setup (draw.io takes one file
+   at a time). Every category then appears as its own group in the Shapes
+   panel.
+
+   <img src="img/drawio-install-library.gif" width="480" alt="Adding libraries to draw.io" />
+
 4. To remove a library later, click the **X** beside its name in the
    Shapes panel.
 
-   ![Removing a library from draw.io](img/drawio-remove-library.gif)
-
-![Adding libraries to draw.io](img/drawio-install-library.gif)
+   <img src="img/drawio-remove-library.gif" width="480" alt="Removing a library from draw.io" />
 
 ## 🧩 Workflow 3 — VS Code + your AI CLI (opencode or Claude Code)
 
@@ -146,17 +148,32 @@ inside them do not move when you resize the bounding rectangle. See
 ## 🛠 Repository structure and contributing
 
 ```
-src/icons/<Category>/<Service>.svg   # source SVG icons (editable)
-src/groups/<Group>.xml               # group shape templates
-src/manifest.json                    # icon order and metadata per library
-src/descriptions.json                # one-line description per service and group
-tools/extract.py                     # extract existing .xml libraries into src/
-tools/build.py                       # rebuild color/ from src/ (use --check to validate)
-tools/links.py                       # regenerate the one-click install links
-tools/services.py                    # regenerate SERVICES.md (use --check to validate)
-color/                               # generated draw.io libraries, one per category
-SERVICES.md                          # generated per-service catalog (icons + blurbs)
-.vscode/                             # draw.io extension and library config
+.
+├── libraries/                          # generated draw.io libraries — one XML per
+│                                       # category, plus HWC Groups.xml (the build output)
+├── src/                                # source of truth for everything in libraries/
+│   ├── icons/<Category>/<Service>.svg  # one SVG per service, grouped by category
+│   ├── groups/<Group>.xml              # group shape templates (mxGraphModel XML)
+│   ├── groups/manifest.json            # group order and metadata
+│   ├── manifest.json                   # icon order and metadata per library
+│   ├── libraries.json                  # which libraries exist and their category
+│   └── descriptions.json                # one-line description per service and group
+├── tools/
+│   ├── build.py                        # rebuild libraries/ from src/ (--check validates)
+│   ├── extract.py                      # extract existing .xml libraries back into src/
+│   ├── links.py                        # regenerate the one-click install links (--check)
+│   ├── services.py                     # regenerate SERVICES.md (--check validates)
+│   └── README.md                       # the round-trip workflow, step by step
+├── .github/workflows/                  # CI (validation + drift checks) and release
+│                                       # (publishes the XMLs + zip on v* tags)
+├── .vscode/                            # draw.io extension recommendation + the 15
+│                                       # custom libraries for Workflow 3
+├── img/                                # README screenshots and GIFs
+├── SERVICES.md                         # generated per-service catalog (icons + blurbs)
+├── README.md / README.pt.md           # this documentation (English / Português)
+├── CHANGELOG.md                        # release history
+├── LICENSE / NOTICE                    # MIT license + Huawei trademark notices
+└── .gitignore
 ```
 
 To add or update an icon: drop the SVG in `src/icons/<Category>/`, add it to

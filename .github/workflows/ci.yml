@@ -33,7 +33,7 @@ jobs:
           import glob, html, json, sys
           import xml.etree.ElementTree as ET
           failures = []
-          for path in sorted(glob.glob("color/*.xml")):
+          for path in sorted(glob.glob("libraries/*.xml")):
               raw = open(path, encoding="utf-8").read().strip()
               if not (raw.startswith("<mxlibrary>") and raw.endswith("</mxlibrary>")):
                   failures.append(f"{path}: missing <mxlibrary> wrapper")

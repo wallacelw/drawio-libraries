@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """Extract icons and groups from the draw.io XML libraries into a source tree.
 
-Reads color/*.xml (as described by src/libraries.json) and writes:
+Reads libraries/*.xml (as described by src/libraries.json) and writes:
   src/icons/<Category>/<Title>.svg   decoded SVG bytes, one file per icon
   src/manifest.json                  ordered per-category icon metadata
   src/groups/<Title>.xml             unescaped mxGraphModel XML blobs
@@ -13,7 +13,7 @@ import sys
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parent.parent
-COLOR = ROOT / "color"
+OUTDIR = ROOT / "libraries"
 SRC = ROOT / "src"
 LIBRARIES = SRC / "libraries.json"
 
@@ -57,7 +57,7 @@ def load_library(path: Path):
 
 
 def extract_icons(out_name: str, category: str):
-    entries = load_library(COLOR / out_name)
+    entries = load_library(OUTDIR / out_name)
     outdir = SRC / "icons" / category
     outdir.mkdir(parents=True, exist_ok=True)
     manifest = []
@@ -80,7 +80,7 @@ def extract_icons(out_name: str, category: str):
 
 
 def extract_groups(out_name: str):
-    entries = load_library(COLOR / out_name)
+    entries = load_library(OUTDIR / out_name)
     outdir = SRC / "groups"
     outdir.mkdir(parents=True, exist_ok=True)
     manifest = []

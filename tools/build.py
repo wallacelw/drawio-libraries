@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Rebuild the color/*.xml draw.io libraries from the src/ source tree.
+"""Rebuild the libraries/*.xml draw.io libraries from the src/ source tree.
 
 Usage:
   python3 tools/build.py          # write all libraries
@@ -11,7 +11,7 @@ import sys
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parent.parent
-COLOR = ROOT / "color"
+OUTDIR = ROOT / "libraries"
 SRC = ROOT / "src"
 LIBRARIES = SRC / "libraries.json"
 MANIFEST = SRC / "manifest.json"
@@ -68,9 +68,9 @@ def generate(libs: dict, manifest: dict) -> dict:
     outputs = {}
     for out_name, spec in libs.items():
         if spec["type"] == "icons":
-            outputs[COLOR / out_name] = build_icons(out_name, spec["category"], manifest)
+            outputs[OUTDIR / out_name] = build_icons(out_name, spec["category"], manifest)
         elif spec["type"] == "groups":
-            outputs[COLOR / out_name] = build_groups()
+            outputs[OUTDIR / out_name] = build_groups()
         else:
             sys.exit(f"unknown library type: {spec['type']}")
     return outputs
@@ -100,7 +100,7 @@ def main():
             sys.exit(1)
         print(f"OK: {len(outputs)} libraries match on-disk bytes.")
     else:
-        print(f"Wrote {len(outputs)} libraries to {COLOR}/")
+        print(f"Wrote {len(outputs)} libraries to {OUTDIR}/")
 
 
 if __name__ == "__main__":
