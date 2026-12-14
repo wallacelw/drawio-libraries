@@ -52,12 +52,16 @@ def generate() -> str:
     ]
     cats = [spec["category"] for spec in libs.values() if spec["type"] == "icons"]
     cats.sort()
-    lines.append(" | ".join(f"[{c}](#{github_slug(c)})" for c in cats))
+    lines.append(" | ".join(
+        f"[{c}](#{github_slug(f'{c} ({len(manifest['categories'][c])}')})"
+        for c in cats))
+    lines.append(f" | [Groups (container shapes)]"
+                 f"(#{github_slug('Groups (container shapes)')})")
     lines += ["", "---", ""]
 
     for cat in cats:
         entries = manifest["categories"][cat]
-        lines.append(f"## {cat}")
+        lines.append(f"## {cat} ({len(entries)})")
         lines.append("")
         lines.append(f"{len(entries)} shapes — library file "
                       f"`color/HWC {cat} (color).xml`.")
@@ -100,16 +104,17 @@ def generate() -> str:
 
 
 def readme_summary() -> str:
-    """Markdown bullets for the README contents section: one compact line
-    per library (link + shape count), language-neutral."""
+    """Markdown table rows for the README contents section: one row per
+    library (link + shape count), language-neutral. The header row is
+    supplied by each README in its own language."""
     libs = json.loads((SRC / "libraries.json").read_text(encoding="utf-8"))
     manifest = json.loads((SRC / "manifest.json").read_text(encoding="utf-8"))
     cats = sorted(spec["category"] for spec in libs.values() if spec["type"] == "icons")
     lines = []
     for cat in cats:
         n = len(manifest["categories"][cat])
-        lines.append(f"- [{cat}](./SERVICES.md#{github_slug(cat)}) — {n}")
-    lines.append("- [Groups](./SERVICES.md#groups-container-shapes) — 9")
+        lines.append(f"| [{cat}](./SERVICES.md#{github_slug(f'{cat} ({n})')}) | {n} |")
+    lines.append(f"| [Groups](./SERVICES.md#{github_slug('Groups (container shapes)')}) | 9 |")
     return "\n".join(lines)
 
 

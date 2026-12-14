@@ -1,5 +1,26 @@
 # Changelog
 
+## [v5.3] - 2026-12-15
+
+### Changed
+
+- **Library contents is now a table** (Library | Shapes) in both READMEs,
+  linking each row to its SERVICES.md section
+- SERVICES.md section headings now carry their shape counts (e.g.
+  `AI (50)`), shown in the jump bar and GitHub's outline
+- READMEs gained **CI / Release / License badges** and a **workflow picker
+  table** (web vs desktop vs VS Code) right after the intro
+- Workflow 2 now shows the remove-library GIF (previously an unreferenced
+  asset); both GIFs recompressed with minimal visual loss
+  (1.47 MB → 778 KB, 195 KB → 106 KB)
+
+### Added
+
+- `tools/links.py --check` — verifies the READMEs' add-all links match the
+  generated link for the latest tag; wired into CI (which now fetches full
+  history so `git describe` can resolve the tag). Stale install links now
+  fail the build instead of shipping 404s
+
 ## [v5.2] - 2026-12-15
 
 ### Changed

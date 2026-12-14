@@ -61,10 +61,32 @@ def main() -> None:
     ap.add_argument("--repo", default="huaweicloud-latam/drawio-libraries")
     ap.add_argument("--tag", default=None)
     ap.add_argument("--format", choices=["markdown", "json", "plain"], default="plain")
+    ap.add_argument("--check", action="store_true",
+                    help="verify the READMEs' add-all links match the generated one")
     args = ap.parse_args()
 
     tag = args.tag or latest_tag()
     data = build(args.repo, tag)
+
+    if args.check:
+        import re
+        expected = data["install_all"]
+        pattern = re.compile(
+            r"\[[^]]*\]\((https://app\.diagrams\.net/\?splash=0&libs=0&clibs=[^)]+)\)")
+        drift = []
+        for name in ("README.md", "README.pt.md"):
+            text = (ROOT / name).read_text(encoding="utf-8")
+            m = pattern.search(text)
+            if not m or m.group(1) != expected:
+                drift.append(name)
+        if drift:
+            print(f"DRIFT detected in: {', '.join(drift)}. The add-all link does "
+                  f"not match links.py output for {args.repo}@{tag}. "
+                  "Run: python tools/links.py --repo "
+                  f"{args.repo} --tag {tag} --format markdown")
+            sys.exit(1)
+        print(f"OK: README add-all links match {args.repo}@{tag}.")
+        return
 
     if args.format == "json":
         json.dump(data, sys.stdout, indent=2)

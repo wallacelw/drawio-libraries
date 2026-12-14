@@ -1,5 +1,9 @@
 # Bibliotecas de ícones de serviços Huawei Cloud para draw.io
 
+[![CI](https://github.com/wallacelw/drawio-libraries/actions/workflows/ci.yml/badge.svg)](https://github.com/wallacelw/drawio-libraries/actions/workflows/ci.yml)
+[![Release](https://img.shields.io/github/v/release/wallacelw/drawio-libraries)](https://github.com/wallacelw/drawio-libraries/releases)
+[![License: MIT](https://img.shields.io/badge/License-MIT-blue.svg)](./LICENSE)
+
 🌐 **Idioma**: [English](./README.md) | **Português**
 
 [draw.io](https://www.drawio.com/) é uma ferramenta multiplataforma livre e de
@@ -14,13 +18,21 @@ arquitetura. Todos os ícones são a arte colorida oficial do Console e das
 páginas de produto — veja todos os serviços em
 [SERVICES.md](./SERVICES.md) (em inglês).
 
+Escolha o fluxo que combina com seu jeito de desenhar:
+
+| Fluxo | Ideal para | Configuração |
+|---|---|---|
+| **1 — draw.io na web** | Diagramas rápidos, nada para instalar | Um clique |
+| **2 — draw.io Desktop** | Máquinas offline / sem internet | Download + importação única |
+| **3 — VS Code + CLI de IA** | Diagramas como código, gerados por IA | Extensão + agente |
+
 ## 🚀 Fluxo 1 — draw.io na web (um clique)
 
 Abra o [app.diagrams.net](https://app.diagrams.net) com **todas as 15
 bibliotecas carregadas de uma vez** — cada categoria aparece como seu próprio
 grupo no painel **Formas** à esquerda. Nada para baixar ou descompactar:
 
-[**Adicionar todas as bibliotecas ao draw.io**](https://app.diagrams.net/?splash=0&libs=0&clibs=Uhttps%3A%2F%2Fcdn.jsdelivr.net%2Fgh%2Fwallacelw%2Fdrawio-libraries%40v5.0%2Fcolor%2FHWC%20AI%20%28color%29.xml;Uhttps%3A%2F%2Fcdn.jsdelivr.net%2Fgh%2Fwallacelw%2Fdrawio-libraries%40v5.0%2Fcolor%2FHWC%20Analytics%20%28color%29.xml;Uhttps%3A%2F%2Fcdn.jsdelivr.net%2Fgh%2Fwallacelw%2Fdrawio-libraries%40v5.0%2Fcolor%2FHWC%20Business%20Applications%20%28color%29.xml;Uhttps%3A%2F%2Fcdn.jsdelivr.net%2Fgh%2Fwallacelw%2Fdrawio-libraries%40v5.0%2Fcolor%2FHWC%20Compute%20%28color%29.xml;Uhttps%3A%2F%2Fcdn.jsdelivr.net%2Fgh%2Fwallacelw%2Fdrawio-libraries%40v5.0%2Fcolor%2FHWC%20Containers%20%26%20Middleware%20%28color%29.xml;Uhttps%3A%2F%2Fcdn.jsdelivr.net%2Fgh%2Fwallacelw%2Fdrawio-libraries%40v5.0%2Fcolor%2FHWC%20Content%20Delivery%20%26%20Edge%20Computing%20%28color%29.xml;Uhttps%3A%2F%2Fcdn.jsdelivr.net%2Fgh%2Fwallacelw%2Fdrawio-libraries%40v5.0%2Fcolor%2FHWC%20Databases%20%28color%29.xml;Uhttps%3A%2F%2Fcdn.jsdelivr.net%2Fgh%2Fwallacelw%2Fdrawio-libraries%40v5.0%2Fcolor%2FHWC%20Developer%20Services%20%28color%29.xml;Uhttps%3A%2F%2Fcdn.jsdelivr.net%2Fgh%2Fwallacelw%2Fdrawio-libraries%40v5.0%2Fcolor%2FHWC%20Groups.xml;Uhttps%3A%2F%2Fcdn.jsdelivr.net%2Fgh%2Fwallacelw%2Fdrawio-libraries%40v5.0%2Fcolor%2FHWC%20Huawei%20Cloud%20Stack%20%28color%29.xml;Uhttps%3A%2F%2Fcdn.jsdelivr.net%2Fgh%2Fwallacelw%2Fdrawio-libraries%40v5.0%2Fcolor%2FHWC%20Media%20Services%20%28color%29.xml;Uhttps%3A%2F%2Fcdn.jsdelivr.net%2Fgh%2Fwallacelw%2Fdrawio-libraries%40v5.0%2Fcolor%2FHWC%20Migration%20%26%20O%26M%20Management%20%28color%29.xml;Uhttps%3A%2F%2Fcdn.jsdelivr.net%2Fgh%2Fwallacelw%2Fdrawio-libraries%40v5.0%2Fcolor%2FHWC%20Networking%20%28color%29.xml;Uhttps%3A%2F%2Fcdn.jsdelivr.net%2Fgh%2Fwallacelw%2Fdrawio-libraries%40v5.0%2Fcolor%2FHWC%20Security%20%28color%29.xml;Uhttps%3A%2F%2Fcdn.jsdelivr.net%2Fgh%2Fwallacelw%2Fdrawio-libraries%40v5.0%2Fcolor%2FHWC%20Storage%20%28color%29.xml)
+[**Adicionar todas as bibliotecas ao draw.io**](https://app.diagrams.net/?splash=0&libs=0&clibs=Uhttps%3A%2F%2Fcdn.jsdelivr.net%2Fgh%2Fwallacelw%2Fdrawio-libraries%40v5.3%2Fcolor%2FHWC%20AI%20%28color%29.xml;Uhttps%3A%2F%2Fcdn.jsdelivr.net%2Fgh%2Fwallacelw%2Fdrawio-libraries%40v5.3%2Fcolor%2FHWC%20Analytics%20%28color%29.xml;Uhttps%3A%2F%2Fcdn.jsdelivr.net%2Fgh%2Fwallacelw%2Fdrawio-libraries%40v5.3%2Fcolor%2FHWC%20Business%20Applications%20%28color%29.xml;Uhttps%3A%2F%2Fcdn.jsdelivr.net%2Fgh%2Fwallacelw%2Fdrawio-libraries%40v5.3%2Fcolor%2FHWC%20Compute%20%28color%29.xml;Uhttps%3A%2F%2Fcdn.jsdelivr.net%2Fgh%2Fwallacelw%2Fdrawio-libraries%40v5.3%2Fcolor%2FHWC%20Containers%20%26%20Middleware%20%28color%29.xml;Uhttps%3A%2F%2Fcdn.jsdelivr.net%2Fgh%2Fwallacelw%2Fdrawio-libraries%40v5.3%2Fcolor%2FHWC%20Content%20Delivery%20%26%20Edge%20Computing%20%28color%29.xml;Uhttps%3A%2F%2Fcdn.jsdelivr.net%2Fgh%2Fwallacelw%2Fdrawio-libraries%40v5.3%2Fcolor%2FHWC%20Databases%20%28color%29.xml;Uhttps%3A%2F%2Fcdn.jsdelivr.net%2Fgh%2Fwallacelw%2Fdrawio-libraries%40v5.3%2Fcolor%2FHWC%20Developer%20Services%20%28color%29.xml;Uhttps%3A%2F%2Fcdn.jsdelivr.net%2Fgh%2Fwallacelw%2Fdrawio-libraries%40v5.3%2Fcolor%2FHWC%20Groups.xml;Uhttps%3A%2F%2Fcdn.jsdelivr.net%2Fgh%2Fwallacelw%2Fdrawio-libraries%40v5.3%2Fcolor%2FHWC%20Huawei%20Cloud%20Stack%20%28color%29.xml;Uhttps%3A%2F%2Fcdn.jsdelivr.net%2Fgh%2Fwallacelw%2Fdrawio-libraries%40v5.3%2Fcolor%2FHWC%20Media%20Services%20%28color%29.xml;Uhttps%3A%2F%2Fcdn.jsdelivr.net%2Fgh%2Fwallacelw%2Fdrawio-libraries%40v5.3%2Fcolor%2FHWC%20Migration%20%26%20O%26M%20Management%20%28color%29.xml;Uhttps%3A%2F%2Fcdn.jsdelivr.net%2Fgh%2Fwallacelw%2Fdrawio-libraries%40v5.3%2Fcolor%2FHWC%20Networking%20%28color%29.xml;Uhttps%3A%2F%2Fcdn.jsdelivr.net%2Fgh%2Fwallacelw%2Fdrawio-libraries%40v5.3%2Fcolor%2FHWC%20Security%20%28color%29.xml;Uhttps%3A%2F%2Fcdn.jsdelivr.net%2Fgh%2Fwallacelw%2Fdrawio-libraries%40v5.3%2Fcolor%2FHWC%20Storage%20%28color%29.xml)
 
 O link carrega as bibliotecas do [jsDelivr](https://www.jsdelivr.com/)
 fixadas na tag da versão mais recente, então ele sempre serve a versão
@@ -38,6 +50,8 @@ publicada.
    Formas.
 4. Para remover uma biblioteca depois, clique no **X** ao lado do nome dela no
    painel de Formas.
+
+   ![Removendo uma biblioteca do draw.io](img/drawio-remove-library.gif)
 
 ![Adicionando bibliotecas ao draw.io](img/drawio-install-library.gif)
 
@@ -109,21 +123,23 @@ arquitetura.** A lista completa — cada serviço com seu ícone e uma
 descrição de uma linha — está em [SERVICES.md](./SERVICES.md) (em
 inglês).
 
-- [AI](./SERVICES.md#ai) — 50
-- [Analytics](./SERVICES.md#analytics) — 18
-- [Business Applications](./SERVICES.md#business-applications) — 31
-- [Compute](./SERVICES.md#compute) — 17
-- [Containers & Middleware](./SERVICES.md#containers--middleware) — 17
-- [Content Delivery & Edge Computing](./SERVICES.md#content-delivery--edge-computing) — 4
-- [Databases](./SERVICES.md#databases) — 19
-- [Developer Services](./SERVICES.md#developer-services) — 27
-- [Huawei Cloud Stack](./SERVICES.md#huawei-cloud-stack) — 1
-- [Media Services](./SERVICES.md#media-services) — 8
-- [Migration & O&M Management](./SERVICES.md#migration--om-management) — 22
-- [Networking](./SERVICES.md#networking) — 15
-- [Security](./SERVICES.md#security) — 21
-- [Storage](./SERVICES.md#storage) — 13
-- [Groups](./SERVICES.md#groups-container-shapes) — 9
+| Biblioteca | Formas |
+|---|---|
+| [AI](./SERVICES.md#ai-50) | 50 |
+| [Analytics](./SERVICES.md#analytics-18) | 18 |
+| [Business Applications](./SERVICES.md#business-applications-31) | 31 |
+| [Compute](./SERVICES.md#compute-17) | 17 |
+| [Containers & Middleware](./SERVICES.md#containers--middleware-17) | 17 |
+| [Content Delivery & Edge Computing](./SERVICES.md#content-delivery--edge-computing-4) | 4 |
+| [Databases](./SERVICES.md#databases-19) | 19 |
+| [Developer Services](./SERVICES.md#developer-services-27) | 27 |
+| [Huawei Cloud Stack](./SERVICES.md#huawei-cloud-stack-1) | 1 |
+| [Media Services](./SERVICES.md#media-services-8) | 8 |
+| [Migration & O&M Management](./SERVICES.md#migration--om-management-22) | 22 |
+| [Networking](./SERVICES.md#networking-15) | 15 |
+| [Security](./SERVICES.md#security-21) | 21 |
+| [Storage](./SERVICES.md#storage-13) | 13 |
+| [Groups](./SERVICES.md#groups-container-shapes) | 9 |
 
 ## 🗂 Grupos (formas de contêiner)
 

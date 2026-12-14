@@ -7,11 +7,12 @@ catalog services come from the official product pages.
 
 Jump to a category:
 
-[AI](#ai) | [Analytics](#analytics) | [Business Applications](#business-applications) | [Compute](#compute) | [Containers & Middleware](#containers--middleware) | [Content Delivery & Edge Computing](#content-delivery--edge-computing) | [Databases](#databases) | [Developer Services](#developer-services) | [Huawei Cloud Stack](#huawei-cloud-stack) | [Media Services](#media-services) | [Migration & O&M Management](#migration--om-management) | [Networking](#networking) | [Security](#security) | [Storage](#storage)
+[AI](#ai-50) | [Analytics](#analytics-18) | [Business Applications](#business-applications-31) | [Compute](#compute-17) | [Containers & Middleware](#containers--middleware-17) | [Content Delivery & Edge Computing](#content-delivery--edge-computing-4) | [Databases](#databases-19) | [Developer Services](#developer-services-27) | [Huawei Cloud Stack](#huawei-cloud-stack-1) | [Media Services](#media-services-8) | [Migration & O&M Management](#migration--om-management-22) | [Networking](#networking-15) | [Security](#security-21) | [Storage](#storage-13)
+ | [Groups (container shapes)](#groups-container-shapes)
 
 ---
 
-## AI
+## AI (50)
 
 50 shapes — library file `color/HWC AI (color).xml`.
 
@@ -68,7 +69,7 @@ Jump to a category:
 | <img src="src/icons/AI/Video%20Fingerprinting%20%28VFP%29.svg" width="24" height="24" alt="Video Fingerprinting (VFP)" /> | **Video Fingerprinting (VFP)** | Fingerprints video to identify and deduplicate content |
 | <img src="src/icons/AI/Video%20Ingestion%20and%20Analysis%20Service%20%28VIAS%29.svg" width="24" height="24" alt="Video Ingestion and Analysis Service (VIAS)" /> | **Video Ingestion and Analysis Service (VIAS)** | Real-time analysis of camera video streams |
 
-## Analytics
+## Analytics (18)
 
 18 shapes — library file `color/HWC Analytics (color).xml`.
 
@@ -93,7 +94,7 @@ Jump to a category:
 | <img src="src/icons/Analytics/MapReduce%20Service%20%28MRS%29.svg" width="24" height="24" alt="MapReduce Service (MRS)" /> | **MapReduce Service (MRS)** | Run open source analytics workloads on high-availability big data clusters |
 | <img src="src/icons/Analytics/Trusted%20Intelligent%20Computing%20Service%20%28TICS%29.svg" width="24" height="24" alt="Trusted Intelligent Computing Service (TICS)" /> | **Trusted Intelligent Computing Service (TICS)** | Federated analytics across parties without sharing raw data |
 
-## Business Applications
+## Business Applications (31)
 
 31 shapes — library file `color/HWC Business Applications (color).xml`.
 
@@ -131,7 +132,7 @@ Jump to a category:
 | <img src="src/icons/Business%20Applications/WeLink.svg" width="24" height="24" alt="WeLink" /> | **WeLink** | Digital collaborative office platform |
 | <img src="src/icons/Business%20Applications/Workspace.svg" width="24" height="24" alt="Workspace" /> | **Workspace** | Secure, efficient, and out-of-the-box virtual desktops on the cloud |
 
-## Compute
+## Compute (17)
 
 17 shapes — library file `color/HWC Compute (color).xml`.
 
@@ -155,7 +156,7 @@ Jump to a category:
 | <img src="src/icons/Compute/Image%20Management%20Service%20%28IMS%29.svg" width="24" height="24" alt="Image Management Service (IMS)" /> | **Image Management Service (IMS)** | Create and deploy servers faster with images |
 | <img src="src/icons/Compute/KooPhone.svg" width="24" height="24" alt="KooPhone" /> | **KooPhone** | Cloud phone with native app experience on any device |
 
-## Containers & Middleware
+## Containers & Middleware (17)
 
 17 shapes — library file `color/HWC Containers & Middleware (color).xml`.
 
@@ -179,7 +180,7 @@ Jump to a category:
 | <img src="src/icons/Containers%20%26%20Middleware/SoftWare%20Repository%20for%20Container%20%28SWR%29.svg" width="24" height="24" alt="SoftWare Repository for Container (SWR)" /> | **SoftWare Repository for Container (SWR)** | Manage your container images easily |
 | <img src="src/icons/Containers%20%26%20Middleware/Ubiquitous%20Cloud%20Native%20Service%20%28UCS%29.svg" width="24" height="24" alt="Ubiquitous Cloud Native Service (UCS)" /> | **Ubiquitous Cloud Native Service (UCS)** | Extend cloud native to where your business goes |
 
-## Content Delivery & Edge Computing
+## Content Delivery & Edge Computing (4)
 
 4 shapes — library file `color/HWC Content Delivery & Edge Computing (color).xml`.
 
@@ -190,7 +191,7 @@ Jump to a category:
 | <img src="src/icons/Content%20Delivery%20%26%20Edge%20Computing/Intelligent%20EdgeCloud%20%28IEC%29.svg" width="24" height="24" alt="Intelligent EdgeCloud (IEC)" /> | **Intelligent EdgeCloud (IEC)** | Deploy cloud services near you for low latency |
 | <img src="src/icons/Content%20Delivery%20%26%20Edge%20Computing/Whole%20Site%20Acceleration%20%28WSA%29.svg" width="24" height="24" alt="Whole Site Acceleration (WSA)" /> | **Whole Site Acceleration (WSA)** | Speed up customer access to both your static and dynamic content |
 
-## Databases
+## Databases (19)
 
 19 shapes — library file `color/HWC Databases (color).xml`.
 
@@ -216,7 +217,7 @@ Jump to a category:
 | <img src="src/icons/Databases/Relational%20Database%20Service%20%28RDS%29.svg" width="24" height="24" alt="Relational Database Service (RDS)" /> | **Relational Database Service (RDS)** | Managed relational databases without the ops burden |
 | <img src="src/icons/Databases/TaurusDB.svg" width="24" height="24" alt="TaurusDB" /> | **TaurusDB** | A MySQL-compatible enterprise-grade database |
 
-## Developer Services
+## Developer Services (27)
 
 27 shapes — library file `color/HWC Developer Services (color).xml`.
 
@@ -250,7 +251,7 @@ Jump to a category:
 | <img src="src/icons/Developer%20Services/Mobile%20App%20Test.svg" width="24" height="24" alt="Mobile App Test" /> | **Mobile App Test** | Real-device cloud testing for mobile apps |
 | <img src="src/icons/Developer%20Services/ServiceStage.svg" width="24" height="24" alt="ServiceStage" /> | **ServiceStage** | A one-stop PaaS service for enterprises |
 
-## Huawei Cloud Stack
+## Huawei Cloud Stack (1)
 
 1 shapes — library file `color/HWC Huawei Cloud Stack (color).xml`.
 
@@ -258,7 +259,7 @@ Jump to a category:
 |---|---|---|
 | <img src="src/icons/Huawei%20Cloud%20Stack/Huawei%20Cloud%20Stack%20%28HCS%29.svg" width="24" height="24" alt="Huawei Cloud Stack (HCS)" /> | **Huawei Cloud Stack (HCS)** | An on-premises, full-stack cloud |
 
-## Media Services
+## Media Services (8)
 
 8 shapes — library file `color/HWC Media Services (color).xml`.
 
@@ -273,7 +274,7 @@ Jump to a category:
 | <img src="src/icons/Media%20Services/Video%20Ingestion%20Service%20%28VIS%29.svg" width="24" height="24" alt="Video Ingestion Service (VIS)" /> | **Video Ingestion Service (VIS)** | Ingests camera and device video streams to the cloud |
 | <img src="src/icons/Media%20Services/Video%20On-Demand%20%28VOD%29.svg" width="24" height="24" alt="Video On-Demand (VOD)" /> | **Video On-Demand (VOD)** | Enjoy a secure, smooth, and customizable VOD service |
 
-## Migration & O&M Management
+## Migration & O&M Management (22)
 
 22 shapes — library file `color/HWC Migration & O&M Management (color).xml`.
 
@@ -302,7 +303,7 @@ Jump to a category:
 | <img src="src/icons/Migration%20%26%20O%26M%20Management/Server%20Migration%20Service%20%28SMS%29.svg" width="24" height="24" alt="Server Migration Service (SMS)" /> | **Server Migration Service (SMS)** | Migrate servers in IDC or other clouds to Huawei Cloud |
 | <img src="src/icons/Migration%20%26%20O%26M%20Management/Simple%20Message%20Notification%20%28SMN%29.svg" width="24" height="24" alt="Simple Message Notification (SMN)" /> | **Simple Message Notification (SMN)** | Send messages to email addresses, phone numbers, and HTTP/HTTPS servers at scale |
 
-## Networking
+## Networking (15)
 
 15 shapes — library file `color/HWC Networking (color).xml`.
 
@@ -324,7 +325,7 @@ Jump to a category:
 | <img src="src/icons/Networking/Virtual%20Private%20Network%20%28VPN%29.svg" width="24" height="24" alt="Virtual Private Network (VPN)" /> | **Virtual Private Network (VPN)** | Connect your local data center to the cloud through secure and reliable IPsec connections |
 | <img src="src/icons/Networking/VPC%20Endpoint%20%28VPCEP%29.svg" width="24" height="24" alt="VPC Endpoint (VPCEP)" /> | **VPC Endpoint (VPCEP)** | Set up private connections between VPCs |
 
-## Security
+## Security (21)
 
 21 shapes — library file `color/HWC Security (color).xml`.
 
@@ -352,7 +353,7 @@ Jump to a category:
 | <img src="src/icons/Security/Trusted%20Cross-Chain%20Service%20%28TCS%29.svg" width="24" height="24" alt="Trusted Cross-Chain Service (TCS)" /> | **Trusted Cross-Chain Service (TCS)** | Trusted cross-chain transactions between blockchains |
 | <img src="src/icons/Security/Web%20Application%20Firewall%20%28WAF%29.svg" width="24" height="24" alt="Web Application Firewall (WAF)" /> | **Web Application Firewall (WAF)** | Shield web apps and websites against emerging threats 24/7 |
 
-## Storage
+## Storage (13)
 
 13 shapes — library file `color/HWC Storage (color).xml`.
 

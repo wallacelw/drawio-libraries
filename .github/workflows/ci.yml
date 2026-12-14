@@ -11,6 +11,8 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0  # links.py --check needs tags for `git describe`
 
       - uses: actions/setup-python@v5
         with:
@@ -21,6 +23,9 @@ jobs:
 
       - name: Regenerate service catalog and check for drift
         run: python tools/services.py --check
+
+      - name: Check README install links against links.py
+        run: python tools/links.py --repo wallacelw/drawio-libraries --check
 
       - name: Validate library XML files
         run: |
