@@ -1,5 +1,25 @@
 # Changelog
 
+## [v5.6] - 2026-12-15
+
+### Added
+
+- **`tools/install-agent.sh`** — one-liner that installs the official
+  draw.io skill (from `jgraph/drawio-mcp`, pinned to a commit) into your AI
+  coding agent's skills directory. Auto-detects opencode, Claude Code and
+  Cursor; `--agent`/`--dir` flags cover other agents. Idempotent, no sudo,
+  writes only under `$HOME`
+
+### Changed
+
+- **Workflow 3 refactored** (EN/PT): opencode is now explicitly the
+  documented example with other skill/MCP-capable agents supported; setup
+  is three crisp steps (editor → shapes in the editor → shapes in the
+  agent via the one-liner); agent-specific extras (opencode MCP config,
+  Claude Code plugin route, generic agents) moved to an "Agent notes"
+  subsection; the shapes-available-to-agents list now includes
+  `tools/links.py --format json` for CDN URLs
+
 ## [v5.5] - 2026-12-15
 
 ### Changed

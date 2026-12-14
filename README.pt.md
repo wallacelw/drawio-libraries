@@ -24,7 +24,7 @@ Escolha o fluxo que combina com seu jeito de desenhar:
 |---|---|---|
 | **1 — draw.io na web** | Diagramas rápidos, nada para instalar | Um clique |
 | **2 — draw.io Desktop** | Máquinas offline / sem internet | Download + importação única |
-| **3 — VS Code + CLI de IA** | Diagramas como código, gerados por IA | Extensão + agente |
+| **3 — VS Code + agente de IA** | Diagramas como código, gerados por IA | Extensão + uma linha |
 
 ## 🚀 Fluxo 1 — draw.io na web (um clique)
 
@@ -56,60 +56,82 @@ publicada.
 
    <img src="img/drawio-remove-library.gif" width="480" alt="Removendo uma biblioteca do draw.io" />
 
-## 🧩 Fluxo 3 — VS Code + seu CLI de IA (opencode ou Claude Code)
+## 🧩 Fluxo 3 — VS Code + seu agente de código com IA
 
-O editor e o agente são ferramentas separadas que se encontram no arquivo
-`.drawio`: o VS Code renderiza o diagrama, e seu agente de código — opencode
-ou Claude Code, sem GitHub Copilot — cria e edita o arquivo.
+Desenhe arquiteturas Huawei Cloud conversando com seu agente de código. O
+editor e o agente são ferramentas separadas que se encontram no arquivo
+`.drawio`: o VS Code renderiza, o agente escreve e edita. **opencode é o
+exemplo documentado — qualquer agente com suporte a skills/MCP serve**
+(Claude Code, Cursor e outros).
 
 ### Configuração única
 
-1. **Editor**: instale a extensão
+1. **Editor** — instale a extensão
    [Draw.io Integration](https://marketplace.visualstudio.com/items?itemName=hediet.vscode-drawio)
-   (`hediet.vscode-drawio`) — o VS Code oferece automaticamente via
-   recomendação de extensões do workspace. Arquivos `.drawio` abrem como
-   diagramas editáveis, e o XML do diagrama continua sendo texto simples,
-   com diff e merge como qualquer arquivo.
-2. **Formas**: o `.vscode/settings.json` versionado carrega as 15 bibliotecas
-   por categoria na barra lateral de formas do editor — cada categoria
-   aparece como seu próprio grupo, sem configuração manual.
-3. **Agente** — escolha um:
-   - **opencode**: instale o CLI em [opencode.ai](https://opencode.ai),
-     adicione a extensão oficial do VS Code (`sst-dev.opencode`, abre o
-     opencode em um terminal dividido com `Ctrl+Esc`) — ou simplesmente
-     execute `opencode` no terminal integrado. Depois dê a ele a skill
-     drawio: copie a pasta da
-     [skill drawio](https://github.com/jgraph/drawio-mcp/tree/main/plugins/claude-code)
-     para `~/.config/opencode/skills/drawio/`. Opcionalmente adicione o
-     servidor de ferramentas `@drawio/mcp` ao seu `opencode.json` para que os
-     diagramas também abram no navegador:
+   (`hediet.vscode-drawio`); o VS Code sugere automaticamente via
+   recomendação do workspace. Arquivos `.drawio` abrem como abas visuais
+   mas continuam sendo XML em texto puro por baixo — diffs e merges
+   funcionam como em qualquer código.
 
-     ```json
-     "mcp_servers": {
-       "drawio": { "type": "local", "command": ["npx", "-y", "@drawio/mcp"] }
-     }
-     ```
+2. **Formas no editor** — nada a fazer: o `.vscode/settings.json` do
+   repositório carrega as 15 bibliotecas na barra de formas, cada
+   categoria como seu próprio grupo. Para seus próprios projetos, copie
+   o `.vscode/` junto.
 
-   - **Claude Code**: execute `claude` no terminal integrado (ou instale a
-     extensão do VS Code) e adicione o plugin drawio:
+3. **Formas no agente** — dê ao agente o conhecimento de draw.io com uma
+   linha. Instala a skill oficial de
+   [draw.io](https://github.com/jgraph/drawio-mcp/tree/main/plugins/claude-code)
+   (instruções de criação de diagramas + busca de formas) em todo agente
+   detectado — opencode, Claude Code, Cursor — e pode ser executado de
+   novo sem problemas:
 
-     ```
-     /plugin marketplace add jgraph/drawio-mcp
-     /plugin install drawio@drawio
-     ```
+   ```sh
+   curl -fsSL https://cdn.jsdelivr.net/gh/wallacelw/drawio-libraries@main/tools/install-agent.sh | bash
+   ```
 
-### Como funcionam juntos
+   Para escolher um agente ou um diretório de skills personalizado:
+   `bash -s -- --agent claude` ou `--dir ~/.gemini/skills`.
 
-- Peça um diagrama ao agente — *"crie um .drawio de uma arquitetura Huawei
-  Cloud: um ELB na frente de dois servidores ECS, RDS atrás deles e um
-  cluster MRS"*. Ele escreve o arquivo `.drawio` e o abre; a extensão
-  renderiza em uma aba do editor.
-- Itere no chat: o agente edita o XML do diagrama e o diagrama aberto
-  atualiza conforme o arquivo muda — diffs e reviews funcionam como código.
-- O agente pode usar as formas deste repositório diretamente:
-  `src/icons/<Categoria>/<Serviço>.svg` são SVGs simples que ele pode
-  embutir, e `src/groups/*.xml` são modelos de contêiner prontos (incluindo o
-  cluster MRS) que ele pode copiar para os diagramas.
+### Usando
+
+Peça um diagrama em linguagem natural — *"crie um .drawio de uma
+arquitetura Huawei Cloud: um ELB na frente de dois servidores ECS, RDS
+atrás deles e um cluster MRS"*. O agente escreve o arquivo, a extensão
+renderiza, e iterar no chat atualiza o diagrama conforme o XML muda.
+
+O agente pode usar as formas deste repositório diretamente:
+
+- `src/icons/<Categoria>/<Serviço>.svg` — SVGs puros que ele pode embutir
+- `src/groups/*.xml` — modelos de contêiner prontos (incluindo o cluster
+  MRS) que ele pode copiar para os diagramas
+- `python3 tools/links.py --format json` — URLs de CDN para cada
+  biblioteca, para projetos que não carregam as formas
+
+### Notas por agente
+
+- **opencode** — execute `opencode` no terminal integrado, ou adicione a
+  extensão `sst-dev.opencode` do VS Code (abre em um terminal dividido
+  com `Ctrl+Esc`). Opcional — abra os diagramas também no navegador
+  adicionando o servidor de ferramentas `@drawio/mcp` ao seu
+  `opencode.json`:
+
+  ```json
+  "mcp_servers": {
+    "drawio": { "type": "local", "command": ["npx", "-y", "@drawio/mcp"] }
+  }
+  ```
+
+- **Claude Code** — execute `claude` no terminal integrado. Como
+  alternativa à skill, a rota de plugin também funciona:
+
+  ```
+  /plugin marketplace add jgraph/drawio-mcp
+  /plugin install drawio@drawio
+  ```
+
+- **Outros agentes** — a skill é markdown puro (`SKILL.md`): aponte
+  qualquer agente para a pasta instalada, ou configure `npx -y
+  @drawio/mcp` como servidor MCP.
 
 ## 🌟 Exemplo de arquitetura
 
@@ -166,6 +188,7 @@ lista completa em [SERVICES.md](./SERVICES.md#groups-container-shapes).
 │   ├── extract.py                      # extrai bibliotecas .xml existentes de volta para src/
 │   ├── links.py                        # regenera os links de instalação (--check valida)
 │   ├── services.py                     # regenera o SERVICES.md (--check valida)
+│   ├── install-agent.sh                # uma linha: skill de draw.io no seu agente de IA
 │   └── README.md                       # o fluxo de ida e volta, passo a passo
 ├── .github/workflows/                  # CI (validação + drift) e release
 │                                       # (publica os XMLs + zip em tags v*)

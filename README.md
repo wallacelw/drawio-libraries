@@ -23,7 +23,7 @@ Pick the workflow that fits how you draw:
 |---|---|---|
 | **1 — draw.io on the web** | Quick diagrams, nothing to install | One click |
 | **2 — draw.io Desktop** | Offline / air-gapped machines | Download + import once |
-| **3 — VS Code + AI CLI** | Diagrams as code, AI-generated | Extension + agent |
+| **3 — VS Code + AI agent** | Diagrams as code, AI-generated | Extension + one-liner |
 
 ## 🚀 Workflow 1 — draw.io on the web (one click)
 
@@ -54,58 +54,80 @@ pinned to the latest release tag, so it always serves the published version.
 
    <img src="img/drawio-remove-library.gif" width="480" alt="Removing a library from draw.io" />
 
-## 🧩 Workflow 3 — VS Code + your AI CLI (opencode or Claude Code)
+## 🧩 Workflow 3 — VS Code + your AI coding agent
 
-The editor and the agent are separate tools that meet on the `.drawio` file:
-VS Code renders the diagram, and your coding agent — opencode or Claude Code,
-no GitHub Copilot involved — creates and edits it.
+Draw Huawei Cloud architectures by chatting with your coding agent. The
+editor and the agent are separate tools that meet on the `.drawio` file:
+VS Code renders it, the agent writes and edits it. **opencode is the
+documented example — any skill/MCP-capable agent works** (Claude Code,
+Cursor, and others).
 
 ### One-time setup
 
-1. **Editor**: install the
+1. **Editor** — install the
    [Draw.io Integration](https://marketplace.visualstudio.com/items?itemName=hediet.vscode-drawio)
-   extension (`hediet.vscode-drawio`) — VS Code offers it automatically via
-   the workspace extension recommendation. `.drawio` files open as editable
-   diagrams, and the diagram XML stays plain text, so it diffs and merges
-   like any other file.
-2. **Shapes**: the committed `.vscode/settings.json` loads all 15
-   per-category libraries into the editor's shape sidebar — each category
-   appears as its own group, with no manual library setup.
-3. **Agent** — pick one:
-   - **opencode**: install the CLI from [opencode.ai](https://opencode.ai),
-     add the official VS Code extension (`sst-dev.opencode`, opens opencode
-     in a split terminal with `Ctrl+Esc`) — or simply run `opencode` in the
-     integrated terminal. Then give it the drawio skill: copy the
-     [drawio skill](https://github.com/jgraph/drawio-mcp/tree/main/plugins/claude-code)
-     folder into `~/.config/opencode/skills/drawio/`. Optionally add the
-     `@drawio/mcp` tool server to your `opencode.json` to have diagrams also
-     open in the browser:
+   extension (`hediet.vscode-drawio`); VS Code suggests it automatically
+   from the workspace recommendation. `.drawio` files open as visual tabs
+   while staying plain-text XML underneath, so diffs and merges work like
+   any code file.
 
-     ```json
-     "mcp_servers": {
-       "drawio": { "type": "local", "command": ["npx", "-y", "@drawio/mcp"] }
-     }
-     ```
+2. **Shapes in the editor** — nothing to do: the committed
+   `.vscode/settings.json` loads all 15 libraries into the shape sidebar,
+   each category as its own group. For your own projects, copy `.vscode/`
+   along.
 
-   - **Claude Code**: run `claude` in the integrated terminal (or install its
-     VS Code extension) and add the drawio plugin:
+3. **Shapes in the agent** — give the agent draw.io know-how with one
+   line. It installs the official
+   [draw.io skill](https://github.com/jgraph/drawio-mcp/tree/main/plugins/claude-code)
+   (diagram-authoring instructions plus shape search) into every agent it
+   detects — opencode, Claude Code, Cursor — and is safe to re-run:
 
-     ```
-     /plugin marketplace add jgraph/drawio-mcp
-     /plugin install drawio@drawio
-     ```
+   ```sh
+   curl -fsSL https://cdn.jsdelivr.net/gh/wallacelw/drawio-libraries@main/tools/install-agent.sh | bash
+   ```
 
-### How it plays together
+   To target one agent or a custom skills directory:
+   `bash -s -- --agent claude` or `--dir ~/.gemini/skills`.
 
-- Ask the agent for a diagram — *"create a .drawio of a Huawei Cloud
-  architecture: an ELB in front of two ECS servers, RDS behind them, and an
-  MRS cluster"*. It writes the `.drawio` file and opens it; the extension
-  renders it in an editor tab.
-- Iterate in chat: the agent edits the diagram XML and the open diagram
-  refreshes as the file changes — diffs and reviews work like code.
-- The agent can use this repo's shapes directly: `src/icons/<Category>/<Service>.svg`
-  are plain SVGs it can embed, and `src/groups/*.xml` are ready-made
-  container templates (including the MRS cluster) it can copy into diagrams.
+### Using it
+
+Ask for a diagram in plain language — *"create a .drawio of a Huawei
+Cloud architecture: an ELB in front of two ECS servers, RDS behind them,
+and an MRS cluster"*. The agent writes the file, the extension renders
+it, and iterating in chat refreshes the diagram as the XML changes.
+
+The agent can use this repo's shapes directly:
+
+- `src/icons/<Category>/<Service>.svg` — plain SVGs it can embed
+- `src/groups/*.xml` — ready-made container templates (including the MRS
+  cluster) it can copy into diagrams
+- `python3 tools/links.py --format json` — CDN URLs for every library,
+  for projects that don't carry the shapes
+
+### Agent notes
+
+- **opencode** — run `opencode` in the integrated terminal, or add the
+  `sst-dev.opencode` VS Code extension (opens in a split terminal with
+  `Ctrl+Esc`). Optional — have diagrams also open in a browser by adding
+  the `@drawio/mcp` tool server to your `opencode.json`:
+
+  ```json
+  "mcp_servers": {
+    "drawio": { "type": "local", "command": ["npx", "-y", "@drawio/mcp"] }
+  }
+  ```
+
+- **Claude Code** — run `claude` in the integrated terminal. As an
+  alternative to the skill, the plugin route also works:
+
+  ```
+  /plugin marketplace add jgraph/drawio-mcp
+  /plugin install drawio@drawio
+  ```
+
+- **Other agents** — the skill is plain markdown (`SKILL.md`): point any
+  agent at the installed folder, or wire `npx -y @drawio/mcp` as an MCP
+  server.
 
 ## 🌟 Architecture example
 
@@ -161,6 +183,7 @@ inside them do not move when you resize the bounding rectangle. See
 │   ├── extract.py                      # extract existing .xml libraries back into src/
 │   ├── links.py                        # regenerate the one-click install links (--check)
 │   ├── services.py                     # regenerate SERVICES.md (--check validates)
+│   ├── install-agent.sh                # one-liner: draw.io skill into your AI agent
 │   └── README.md                       # the round-trip workflow, step by step
 ├── .github/workflows/                  # CI (validation + drift checks) and release
 │                                       # (publishes the XMLs + zip on v* tags)
