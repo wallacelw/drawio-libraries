@@ -1,5 +1,22 @@
 # Changelog
 
+## [v5.1] - 2026-12-15
+
+### Added
+
+- **[SERVICES.md](./SERVICES.md)** — generated per-service catalog: all 263
+  icons with inline artwork and a one-line description each (official product
+  page blurbs where available, hand-written one-liners for the rest), plus
+  the 9 groups. Regenerate with `tools/services.py`, drift-checked in CI
+- `src/descriptions.json` — description data behind SERVICES.md
+
+### Changed
+
+- README (EN/PT) refactored: tighter intro, and **Library contents** now
+  lists every service by category (with counts), each category linking to
+  its SERVICES.md section
+- Repository structure section documents the new data file and generator
+
 ## [v5.0] - 2026-12-15
 
 ### Changed

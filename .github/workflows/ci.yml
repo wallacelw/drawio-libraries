@@ -19,6 +19,9 @@ jobs:
       - name: Rebuild libraries and check for drift
         run: python tools/build.py --check
 
+      - name: Regenerate service catalog and check for drift
+        run: python tools/services.py --check
+
       - name: Validate library XML files
         run: |
           python - <<'EOF'

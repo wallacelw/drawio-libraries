@@ -2,19 +2,19 @@
 
 🌐 **Idioma**: [English](./README.md) | **Português**
 
-[draw.io](https://www.drawio.com/) é um software multiplataforma livre e de
-código aberto para desenho de gráficos, desenvolvido em HTML5 e JavaScript. Sua
-interface pode ser usada para criar diagramas como fluxogramas, wireframes,
-diagramas UML, organogramas e diagramas de rede.
-
-Com as bibliotecas fornecidas você pode desenhar arquiteturas de sistemas
+[draw.io](https://www.drawio.com/) é uma ferramenta multiplataforma livre e de
+código aberto para diagramas, que roda no navegador ou no desktop. Com as
+bibliotecas deste repositório você pode desenhar arquiteturas de sistemas
 [Huawei Cloud](https://www.huaweicloud.com/intl/pt-br/).
 
-As bibliotecas são organizadas por categoria de serviço (Computação, Redes,
-Bancos de dados, Analytics etc.), além de uma biblioteca de **Grupos** com
-formas de contêiner de arquitetura (Huawei Cloud, Região, AZ, VPC, Sub-rede,
-Security Group, CCE, AS Group e o **cluster MRS**). Todos os ícones são os
-ícones coloridos que você vê no Console e nas páginas de produto.
+As 15 bibliotecas espelham o [catálogo oficial de
+produtos](https://www.huaweicloud.com/intl/en-us/product/): 14 categorias de
+serviço (Computação, Redes, Bancos de dados, Analytics etc.) mais uma
+biblioteca de **Grupos** com formas de contêiner de arquitetura (Huawei
+Cloud, Região, AZ, VPC, Sub-rede, Security Group, CCE, AS Group e o **cluster
+MRS**). Todos os ícones são os ícones coloridos que você vê no Console e nas
+páginas de produto — navegue por todos os serviços, com ícone e descrição de
+uma linha, em [SERVICES.md](./SERVICES.md) (em inglês).
 
 > ℹ️ As antigas bibliotecas em **linha** (preto e branco) foram removidas na
 > v4.0.
@@ -109,21 +109,25 @@ ou Claude Code, sem GitHub Copilot — cria e edita o arquivo.
 
 ## 📚 Conteúdo das bibliotecas
 
-- **AI (color)** — 50 formas
-- **Analytics (color)** — 18 formas
-- **Business Applications (color)** — 31 formas
-- **Compute (color)** — 17 formas
-- **Containers & Middleware (color)** — 17 formas
-- **Content Delivery & Edge Computing (color)** — 4 formas
-- **Databases (color)** — 19 formas
-- **Developer Services (color)** — 27 formas
-- **Groups** — 9 formas
-- **Huawei Cloud Stack (color)** — 1 forma
-- **Media Services (color)** — 8 formas
-- **Migration & O&M Management (color)** — 22 formas
-- **Networking (color)** — 15 formas
-- **Security (color)** — 21 formas
-- **Storage (color)** — 13 formas
+Todos os 263 serviços, agrupados por categoria — o
+[SERVICES.md](./SERVICES.md) (em inglês) adiciona o ícone e uma
+descrição de uma linha para cada serviço.
+
+- **[AI](./SERVICES.md#ai) (50)** — Automatic Speech Recognition (ASR), Card OCR, Celebrity Recognition (ROC), City Intelligent Twins (iCityS), CloudRobo, Conversational Bot Service (CBS), Domain OCR, DRIS, e-Government Intelligent Twin, EI Health, EI Industrial, Face Recognition Service (FRS), General OCR, GeoGenius, Graph Engine Service (GES), HiLens, Identity Verification Solution (IVS), Image, Image Search, Image Tagging, Intelligent PhoneBot, Intelligent QABot (CBSQA), Intelligent Quality Inspection Speech Analysis (CBSSA), Intelligent Voice Assistant (CBSC), Long Audio Transcription (ASRC), ModelArts, ModelArts Studio (MaaS), ModelArts Versatile, Moderation, Moderation (Image), Moderation (Text), NLP Customization (NLPC), NLP Fundamentals (NLPF), NLP Language Generation (NLPG), NLP Language Understanding (NLPU), Octopus, Optical Character Recognition (OCR), Pangu Large Models, Real-time Automatic Speech Recognition (RASR), Receipt OCR, Recommender System (RES), Smart OCR, Speech Interaction Service (SIS), Text to Speech (TTS), TrafficGo, Video Content Moderation (VCM), Video Content Processing (VCP), Video Content Tagging (VCT), Video Fingerprinting (VFP), Video Ingestion and Analysis Service (VIAS)
+- **[Analytics](./SERVICES.md#analytics) (18)** — AI DataLake, Cloud Search Service (CSS), Cloud Stream Service (CS), CloudTable, Data Ingestion Service (DIS), Data Lake Insight (DLI), Data Lake Visualization (DLV), DataArts Fabric, DataArts Insight (Modern BI), DataArts Studio, FlexusInsight, FlexusSearch, GaussDB(DWS), KooSearch, LakeFormation, Log Analysis Service (LOG), MapReduce Service (MRS), Trusted Intelligent Computing Service (TICS)
+- **[Business Applications](./SERVICES.md#business-applications) (31)** — CloudSite, Customer Engagement Center (CEC), Domains, Edge Data Center Management (EDCM), Enterprise Mail, Enterprise Self-Service Management (ESM), Exchange Data Space (EDS), FlexusMeeting, Global SIM Link (GSL), InnoStage Workbench (HaydnCSF), IoT Analytics, IoT Communication, IoT Device Access (IoTDA), IoT Device Management (IoTDM), IoT Edge, IoT Stage, Kaitian Enterprise Workbench (MSSE), Kaitian Integrated Workbench (MSSI), KooDrive, KooMap, KooMessage, LiteOS, Meeting, Message & SMS (MSGSMS), Private Number, ROMA Connect, ROMA Exchange, Trademark, Voice Call, WeLink, Workspace
+- **[Compute](./SERVICES.md#compute) (17)** — Auto Scaling (AS), Bare Metal Server (BMS), Cloud Phone (CPH), CloudDC, Dedicated Cloud (DeC), Dedicated Computing Cluster (DCC), Dedicated Host (DeH), Elastic Cloud Server (ECS), Flexus, FlexusL, FlexusX, FPGA Accelerated Cloud Server (FACS), FunctionGraph, GPU Accelerated Cloud Server (GACS), Huawei Cloud EulerOS, Image Management Service (IMS), KooPhone
+- **[Containers & Middleware](./SERVICES.md#containers--middleware) (17)** — API Gateway (APIG), Application Service Mesh (ASM), CCE Autopilot, Cloud Container Engine (CCE), Cloud Container Instance (CCI), Cloud Service Engine (CSE), Distributed Message Service (DMS), Distributed Message Service (DMS) for RocketMQ, EventGrid (EG), FlexusCCI, Intelligent EdgeFabric (IEF), Kafka, Memcached (deprecated), Multi-Site High Availability Service (MAS), RabbitMQ, SoftWare Repository for Container (SWR), Ubiquitous Cloud Native Service (UCS)
+- **[Content Delivery & Edge Computing](./SERVICES.md#content-delivery--edge-computing) (4)** — CloudPond (IES), Content Delivery Network (CDN), Intelligent EdgeCloud (IEC), Whole Site Acceleration (WSA)
+- **[Databases](./SERVICES.md#databases) (19)** — Data Admin Service (DAS), Data Replication Service (DRS), Database and Application Migration (UGO), Distributed Cache Service (DCS) for Redis, Distributed Database Middleware (DDM), Document Database Service (DDS), FlexusRDS, GaussDB, GeminiDB, GeminiDB for Cassandra, GeminiDB for Influx, GeminiDB for Mongo, GeminiDB for Redis, RDS for MariaDB, RDS for MySQL, RDS for PostgreSQL, RDS for SQL Server, Relational Database Service (RDS), TaurusDB
+- **[Developer Services](./SERVICES.md#developer-services) (27)** — APIHub, AppGallery Connect, Cloud Application Engine (CAE), CodeArts, CodeArts Artifact, CodeArts Board, CodeArts Build, CodeArts Check, CodeArts Defect, CodeArts Deploy, CodeArts Doer, CodeArts Governance, CodeArts IDE, CodeArts IDE Online, CodeArts Link, CodeArts Modeling, CodeArts PerfTest, CodeArts Pipeline, CodeArts Release, CodeArts Repo, CodeArts Req, CodeArts TestPlan, HMS Core, Huawei Cloud Astro Zero, Mirrors, Mobile App Test, ServiceStage
+- **[Huawei Cloud Stack](./SERVICES.md#huawei-cloud-stack) (1)** — Huawei Cloud Stack (HCS)
+- **[Media Services](./SERVICES.md#media-services) (8)** — FlexusMetastudio, Industry Video Management (IVM), Live, Media Processing Center (MPC), Meta Studio, SparkRTC, Video Ingestion Service (VIS), Video On-Demand (VOD)
+- **[Migration & O&M Management](./SERVICES.md#migration--om-management) (22)** — Application Operation Management (AOM), Application Performance Management (APM), Cloud Data Migration (CDM), Cloud Eye Service (CES), Cloud Operations Center (COC), Cloud Trace Service (CTS), Config (RMS), IAM Identity Center, Identity and Access Management (IAM), Log Tank Service (LTS), MgC Edge, Migration Center (MgC), Object Migration Service (OMS), OneAccess, Optimization Advisor (OA), Organizations, OrgID, Resource Access Manager (RAM), Resource Formation Service (RFS), Resource Governance Center (RGC), Server Migration Service (SMS), Simple Message Notification (SMN)
+- **[Networking](./SERVICES.md#networking) (15)** — Cloud Connect (CC), Cloud Managed Network (CMN), Direct Connect, Domain Name Service (DNS), Elastic IP (EIP), Elastic Load Balance (ELB), Enterprise Connect (EC), Enterprise Router (ER), Enterprise Switch (ESW), Global Accelerator (GA), NAT Gateway, Software-Defined WAN (SDWAN), Virtual Private Cloud (VPC), Virtual Private Network (VPN), VPC Endpoint (VPCEP)
+- **[Security](./SERVICES.md#security) (21)** — Advanced Anti-DDoS (AAD) (deprecated), Anti-DDoS, Blockchain Service (BCS), Cloud Bastion Host (CBH), Cloud Certificate Manager (CCM), Cloud Firewall (CFW), CodeArts Inspector, Compliance Compass, Container Security Service (CGS), Data Encryption Workshop (DEW), Data Security Center (DSC), Database Security Service (DBSS), Edge Security (EdgeSec), Host Security Service (HSS), Key Management Service (KMS), Managed Detection and Response (MDR), Managed Threat Detector (MTD), Network Detection and Response (NDR), SecMaster, Trusted Cross-Chain Service (TCS), Web Application Firewall (WAF)
+- **[Storage](./SERVICES.md#storage) (13)** — Cloud Backup and Recovery (CBR), Cloud Server Backup Service (CSBS) (deprecated), Cloud Storage Gateway (CSG), Data Express Service (DES), Data Workshop (DWR), Dedicated Distributed Storage Service (DSS), Elastic Volume Service (EVS), Map Data Service (MapDS), Object Storage Service (OBS), Scalable File Service (SFS), Scalable File Service (SFS) Turbo, Storage Disaster Recovery Service (SDRS), Volume Backup Service (VBS) (deprecated)
+- **[Groups](./SERVICES.md#groups-container-shapes) (9)** — Huawei Cloud, Region, Availability Zone (AZ), Virtual Private Cloud (VPC), Subnet, Security Group, Cloud Container Engine (CCE), Auto Scaling Group (AS Group), MRS Cluster
 
 ## 🗂 Grupos (formas de contêiner)
 
@@ -140,17 +144,21 @@ colocados dentro deles não se movem quando você redimensiona o retângulo.
 src/icons/<Categoria>/<Serviço>.svg   # ícones SVG de origem (editáveis)
 src/groups/<Grupo>.xml                 # modelos de formas de grupo
 src/manifest.json                     # ordem e metadados dos ícones por biblioteca
+src/descriptions.json                 # descrição de uma linha por serviço e grupo
 tools/extract.py                      # extrai as bibliotecas .xml existentes para src/
 tools/build.py                        # reconstrói color/ a partir de src/ (use --check para validar)
 tools/links.py                        # regenera os links de instalação com um clique
+tools/services.py                     # regenera o SERVICES.md (use --check para validar)
 color/                                # bibliotecas draw.io geradas, uma por categoria
+SERVICES.md                           # catálogo por serviço gerado (ícones + descrições)
 .vscode/                              # configuração da extensão draw.io e da biblioteca
 ```
 
 Para adicionar ou atualizar um ícone: coloque o SVG em `src/icons/<Categoria>/`,
-adicione-o ao `src/manifest.json`, execute `python3 tools/build.py` e abra um
-pull request. Mantenha os SVGs quadrados (viewBox 72×72 recomendado) e use o
-nome oficial do serviço como título.
+adicione-o ao `src/manifest.json` (e ao `src/descriptions.json`), execute
+`python3 tools/build.py` e `python3 tools/services.py` e abra um pull request.
+Mantenha os SVGs quadrados (viewBox 72×72 recomendado) e use o nome oficial do
+serviço como título.
 
 ## 📄 Licença e avisos
 
