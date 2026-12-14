@@ -1,8 +1,9 @@
 #!/usr/bin/env python3
 """Generate one-click install links for the README.
 
-Each link opens app.diagrams.net with a library loaded straight from the
-jsDelivr CDN (pinned to a release tag). Multiple libraries are joined with
+Each link opens app.diagrams.net with a library loaded straight from
+GitHub via raw.githubusercontent.com (pinned to a release tag). Multiple
+libraries are joined with
 `;U` in the `clibs` URL parameter, which draw.io splits and loads in order.
 
 Usage:
@@ -43,7 +44,7 @@ def build(repo: str, tag: str) -> dict:
     entries = []
     for out_name in sorted(libs):
         display = out_name.removeprefix("HWC ").removesuffix(".xml").strip()
-        cdn = f"https://cdn.jsdelivr.net/gh/{repo}@{tag}/libraries/{out_name}"
+        cdn = f"https://raw.githubusercontent.com/{repo}/{tag}/libraries/{out_name}"
         entries.append(
             {
                 "file": out_name,
@@ -98,7 +99,7 @@ def main() -> None:
         return
 
     for e in data["libraries"]:
-        print(f"{e['name']}\n  CDN:     {e['cdn']}\n  OneClick: {e['oneclick']}")
+        print(f"{e['name']}\n  URL:     {e['cdn']}\n  OneClick: {e['oneclick']}")
     print(f"\nInstall all:\n  {data['install_all']}")
 
 

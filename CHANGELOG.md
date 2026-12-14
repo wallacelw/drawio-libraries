@@ -1,5 +1,33 @@
 # Changelog
 
+## [v5.7] - 2026-12-15
+
+### Added
+
+- **`tools/install-shapes.sh`** — one-liner that installs the shapes into
+  any project workspace: the 15 libraries, all 263 SVG icons and the 9
+  group templates land in `drawio-shapes/`, and the script wires up
+  `.vscode/settings.json` (`hediet.vscode-drawio.customLibraries`, merged
+  and deduplicated, existing keys preserved) plus the
+  `hediet.vscode-drawio` recommendation. Installs the latest release by
+  default (`--ref` pins a version, `--dir` renames the directory),
+  idempotent, no sudo, pipe-safe — one command serving both the VS Code
+  extension and the AI agent
+
+### Changed
+
+- **Workflow 3 restructured** (EN/PT): editor and agent are now
+  prerequisites (assumed configured, with the install-agent.sh one-liner
+  shown for the agent); the main step is the new install-shapes
+  one-liner; VS Code + opencode is declared the documented combo with a
+  disclaimer that other combinations are valid
+- **jsDelivr replaced with GitHub directly** — no third-party CDN in any
+  documented path anymore: `tools/links.py` now emits
+  `raw.githubusercontent.com` URLs (verified: HTTP 200, CORS `*`), the
+  README add-all links and the install-agent.sh one-liner follow, and
+  Workflow 1 wording no longer mentions the CDN. Tarballs were already
+  served by codeload.github.com
+
 ## [v5.6] - 2026-12-15
 
 ### Added

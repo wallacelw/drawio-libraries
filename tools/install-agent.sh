@@ -6,7 +6,7 @@
 # create and edit .drawio diagrams on request.
 #
 # Usage:
-#   curl -fsSL https://cdn.jsdelivr.net/gh/wallacelw/drawio-libraries@main/tools/install-agent.sh | bash
+#   curl -fsSL https://raw.githubusercontent.com/wallacelw/drawio-libraries/main/tools/install-agent.sh | bash
 #
 #   bash install-agent.sh                    # auto-detect installed agents
 #   bash install-agent.sh --agent opencode   # opencode | claude | cursor | all

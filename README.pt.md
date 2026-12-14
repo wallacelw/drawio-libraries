@@ -24,7 +24,7 @@ Escolha o fluxo que combina com seu jeito de desenhar:
 |---|---|---|
 | **1 — draw.io na web** | Diagramas rápidos, nada para instalar | Um clique |
 | **2 — draw.io Desktop** | Máquinas offline / sem internet | Download + importação única |
-| **3 — VS Code + agente de IA** | Diagramas como código, gerados por IA | Extensão + uma linha |
+| **3 — VS Code + agente de IA** | Diagramas como código, gerados por IA | Editor + agente + uma linha |
 
 ## 🚀 Fluxo 1 — draw.io na web (um clique)
 
@@ -32,9 +32,9 @@ Abra o [app.diagrams.net](https://app.diagrams.net) com **todas as 15
 bibliotecas carregadas de uma vez** — cada categoria aparece como seu próprio
 grupo no painel **Formas** à esquerda. Nada para baixar ou descompactar:
 
-[**Adicionar todas as bibliotecas ao draw.io**](https://app.diagrams.net/?splash=0&libs=0&clibs=Uhttps%3A%2F%2Fcdn.jsdelivr.net%2Fgh%2Fwallacelw%2Fdrawio-libraries%40v5.6%2Flibraries%2FHWC%20AI.xml;Uhttps%3A%2F%2Fcdn.jsdelivr.net%2Fgh%2Fwallacelw%2Fdrawio-libraries%40v5.6%2Flibraries%2FHWC%20Analytics.xml;Uhttps%3A%2F%2Fcdn.jsdelivr.net%2Fgh%2Fwallacelw%2Fdrawio-libraries%40v5.6%2Flibraries%2FHWC%20Business%20Applications.xml;Uhttps%3A%2F%2Fcdn.jsdelivr.net%2Fgh%2Fwallacelw%2Fdrawio-libraries%40v5.6%2Flibraries%2FHWC%20Compute.xml;Uhttps%3A%2F%2Fcdn.jsdelivr.net%2Fgh%2Fwallacelw%2Fdrawio-libraries%40v5.6%2Flibraries%2FHWC%20Containers%20%26%20Middleware.xml;Uhttps%3A%2F%2Fcdn.jsdelivr.net%2Fgh%2Fwallacelw%2Fdrawio-libraries%40v5.6%2Flibraries%2FHWC%20Content%20Delivery%20%26%20Edge%20Computing.xml;Uhttps%3A%2F%2Fcdn.jsdelivr.net%2Fgh%2Fwallacelw%2Fdrawio-libraries%40v5.6%2Flibraries%2FHWC%20Databases.xml;Uhttps%3A%2F%2Fcdn.jsdelivr.net%2Fgh%2Fwallacelw%2Fdrawio-libraries%40v5.6%2Flibraries%2FHWC%20Developer%20Services.xml;Uhttps%3A%2F%2Fcdn.jsdelivr.net%2Fgh%2Fwallacelw%2Fdrawio-libraries%40v5.6%2Flibraries%2FHWC%20Groups.xml;Uhttps%3A%2F%2Fcdn.jsdelivr.net%2Fgh%2Fwallacelw%2Fdrawio-libraries%40v5.6%2Flibraries%2FHWC%20Huawei%20Cloud%20Stack.xml;Uhttps%3A%2F%2Fcdn.jsdelivr.net%2Fgh%2Fwallacelw%2Fdrawio-libraries%40v5.6%2Flibraries%2FHWC%20Media%20Services.xml;Uhttps%3A%2F%2Fcdn.jsdelivr.net%2Fgh%2Fwallacelw%2Fdrawio-libraries%40v5.6%2Flibraries%2FHWC%20Migration%20%26%20O%26M%20Management.xml;Uhttps%3A%2F%2Fcdn.jsdelivr.net%2Fgh%2Fwallacelw%2Fdrawio-libraries%40v5.6%2Flibraries%2FHWC%20Networking.xml;Uhttps%3A%2F%2Fcdn.jsdelivr.net%2Fgh%2Fwallacelw%2Fdrawio-libraries%40v5.6%2Flibraries%2FHWC%20Security.xml;Uhttps%3A%2F%2Fcdn.jsdelivr.net%2Fgh%2Fwallacelw%2Fdrawio-libraries%40v5.6%2Flibraries%2FHWC%20Storage.xml)
+[**Adicionar todas as bibliotecas ao draw.io**](https://app.diagrams.net/?splash=0&libs=0&clibs=Uhttps%3A%2F%2Fraw.githubusercontent.com%2Fwallacelw%2Fdrawio-libraries%2Fv5.7%2Flibraries%2FHWC%20AI.xml;Uhttps%3A%2F%2Fraw.githubusercontent.com%2Fwallacelw%2Fdrawio-libraries%2Fv5.7%2Flibraries%2FHWC%20Analytics.xml;Uhttps%3A%2F%2Fraw.githubusercontent.com%2Fwallacelw%2Fdrawio-libraries%2Fv5.7%2Flibraries%2FHWC%20Business%20Applications.xml;Uhttps%3A%2F%2Fraw.githubusercontent.com%2Fwallacelw%2Fdrawio-libraries%2Fv5.7%2Flibraries%2FHWC%20Compute.xml;Uhttps%3A%2F%2Fraw.githubusercontent.com%2Fwallacelw%2Fdrawio-libraries%2Fv5.7%2Flibraries%2FHWC%20Containers%20%26%20Middleware.xml;Uhttps%3A%2F%2Fraw.githubusercontent.com%2Fwallacelw%2Fdrawio-libraries%2Fv5.7%2Flibraries%2FHWC%20Content%20Delivery%20%26%20Edge%20Computing.xml;Uhttps%3A%2F%2Fraw.githubusercontent.com%2Fwallacelw%2Fdrawio-libraries%2Fv5.7%2Flibraries%2FHWC%20Databases.xml;Uhttps%3A%2F%2Fraw.githubusercontent.com%2Fwallacelw%2Fdrawio-libraries%2Fv5.7%2Flibraries%2FHWC%20Developer%20Services.xml;Uhttps%3A%2F%2Fraw.githubusercontent.com%2Fwallacelw%2Fdrawio-libraries%2Fv5.7%2Flibraries%2FHWC%20Groups.xml;Uhttps%3A%2F%2Fraw.githubusercontent.com%2Fwallacelw%2Fdrawio-libraries%2Fv5.7%2Flibraries%2FHWC%20Huawei%20Cloud%20Stack.xml;Uhttps%3A%2F%2Fraw.githubusercontent.com%2Fwallacelw%2Fdrawio-libraries%2Fv5.7%2Flibraries%2FHWC%20Media%20Services.xml;Uhttps%3A%2F%2Fraw.githubusercontent.com%2Fwallacelw%2Fdrawio-libraries%2Fv5.7%2Flibraries%2FHWC%20Migration%20%26%20O%26M%20Management.xml;Uhttps%3A%2F%2Fraw.githubusercontent.com%2Fwallacelw%2Fdrawio-libraries%2Fv5.7%2Flibraries%2FHWC%20Networking.xml;Uhttps%3A%2F%2Fraw.githubusercontent.com%2Fwallacelw%2Fdrawio-libraries%2Fv5.7%2Flibraries%2FHWC%20Security.xml;Uhttps%3A%2F%2Fraw.githubusercontent.com%2Fwallacelw%2Fdrawio-libraries%2Fv5.7%2Flibraries%2FHWC%20Storage.xml)
 
-O link carrega as bibliotecas do [jsDelivr](https://www.jsdelivr.com/)
+O link carrega as bibliotecas direto do [GitHub](https://github.com/wallacelw/drawio-libraries)
 fixadas na tag da versão mais recente, então ele sempre serve a versão
 publicada.
 
@@ -60,52 +60,66 @@ publicada.
 
 Desenhe arquiteturas Huawei Cloud conversando com seu agente de código. O
 editor e o agente são ferramentas separadas que se encontram no arquivo
-`.drawio`: o VS Code renderiza, o agente escreve e edita. **opencode é o
-exemplo documentado — qualquer agente com suporte a skills/MCP serve**
-(Claude Code, Cursor e outros).
+`.drawio`: o VS Code renderiza, o agente escreve e edita.
 
-### Configuração única
+> **A combinação documentada é VS Code + [opencode](https://opencode.ai)** —
+> os passos abaixo a usam. Outras combinações funcionam igualmente bem:
+> Claude Code, Cursor ou qualquer agente com suporte a skills/MCP no
+> lugar do opencode, e qualquer editor que abra arquivos `.drawio` no
+> lugar do VS Code.
 
-1. **Editor** — instale a extensão
+### Pré-requisitos (uma vez)
+
+Editor e agente já devem estar configurados:
+
+1. **Editor** — VS Code com a extensão
    [Draw.io Integration](https://marketplace.visualstudio.com/items?itemName=hediet.vscode-drawio)
-   (`hediet.vscode-drawio`); o VS Code sugere automaticamente via
-   recomendação do workspace. Arquivos `.drawio` abrem como abas visuais
+   (`hediet.vscode-drawio`). Arquivos `.drawio` abrem como abas visuais
    mas continuam sendo XML em texto puro por baixo — diffs e merges
    funcionam como em qualquer código.
 
-2. **Formas no editor** — nada a fazer: o `.vscode/settings.json` do
-   repositório carrega as 15 bibliotecas na barra de formas, cada
-   categoria como seu próprio grupo. Para seus próprios projetos, copie
-   o `.vscode/` junto.
-
-3. **Formas no agente** — dê ao agente o conhecimento de draw.io com uma
-   linha. Instala a skill oficial de
+2. **Agente** — opencode com a skill oficial de
    [draw.io](https://github.com/jgraph/drawio-mcp/tree/main/plugins/claude-code)
-   (instruções de criação de diagramas + busca de formas) em todo agente
-   detectado — opencode, Claude Code, Cursor — e pode ser executado de
-   novo sem problemas:
+   (instruções de criação de diagramas + busca de formas). Uma linha
+   instala em todo agente detectado — opencode, Claude Code, Cursor — e
+   pode ser executada de novo sem problemas:
 
    ```sh
-   curl -fsSL https://cdn.jsdelivr.net/gh/wallacelw/drawio-libraries@main/tools/install-agent.sh | bash
+   curl -fsSL https://raw.githubusercontent.com/wallacelw/drawio-libraries/main/tools/install-agent.sh | bash
    ```
 
-   Para escolher um agente ou um diretório de skills personalizado:
-   `bash -s -- --agent claude` ou `--dir ~/.gemini/skills`.
+### Instale as formas no seu workspace
+
+Uma linha na raiz do seu projeto — as mesmas formas para o editor e o
+agente:
+
+```sh
+curl -fsSL https://raw.githubusercontent.com/wallacelw/drawio-libraries/main/tools/install-shapes.sh | bash
+```
+
+Baixa o release mais recente para `drawio-shapes/` e configura o VS Code:
+
+- `drawio-shapes/libraries/` — as 15 bibliotecas draw.io, mescladas no
+  `.vscode/settings.json` (`hediet.vscode-drawio.customLibraries`),
+  então cada categoria aparece como seu próprio grupo na barra de formas
+- `drawio-shapes/icons/<Categoria>/<Serviço>.svg` — os 263 SVGs puros
+  que seu agente pode embutir em qualquer lugar
+- `drawio-shapes/groups/` — os 9 modelos de contêiner que seu agente
+  pode copiar para os diagramas
+- `.vscode/extensions.json` — recomenda `hediet.vscode-drawio` se faltar
+
+Pode executar de novo (atualiza para o release mais recente). `--ref <tag>`
+fixa uma versão, `--dir <nome>` muda o diretório de instalação. Sem sudo;
+escreve apenas dentro do seu projeto.
 
 ### Usando
 
 Peça um diagrama em linguagem natural — *"crie um .drawio de uma
 arquitetura Huawei Cloud: um ELB na frente de dois servidores ECS, RDS
-atrás deles e um cluster MRS"*. O agente escreve o arquivo, a extensão
-renderiza, e iterar no chat atualiza o diagrama conforme o XML muda.
-
-O agente pode usar as formas deste repositório diretamente:
-
-- `src/icons/<Categoria>/<Serviço>.svg` — SVGs puros que ele pode embutir
-- `src/groups/*.xml` — modelos de contêiner prontos (incluindo o cluster
-  MRS) que ele pode copiar para os diagramas
-- `python3 tools/links.py --format json` — URLs de CDN para cada
-  biblioteca, para projetos que não carregam as formas
+atrás deles e um cluster MRS"*. O agente escreve o arquivo usando as
+formas em `drawio-shapes/`, a extensão renderiza, e iterar no chat
+atualiza o diagrama conforme o XML muda. Recarregue a janela do VS Code
+uma vez após instalar para as novas configurações terem efeito.
 
 ### Notas por agente
 
@@ -189,6 +203,7 @@ lista completa em [SERVICES.md](./SERVICES.md#groups-container-shapes).
 │   ├── links.py                        # regenera os links de instalação (--check valida)
 │   ├── services.py                     # regenera o SERVICES.md (--check valida)
 │   ├── install-agent.sh                # uma linha: skill de draw.io no seu agente de IA
+│   ├── install-shapes.sh               # uma linha: formas no seu workspace (editor + agente)
 │   └── README.md                       # o fluxo de ida e volta, passo a passo
 ├── .github/workflows/                  # CI (validação + drift) e release
 │                                       # (publica os XMLs + zip em tags v*)
