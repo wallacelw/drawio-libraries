@@ -130,7 +130,7 @@ else
             DETECTED=1
         fi
     done
-    [ $# -gt 0 ] || die "no agent detected. Install opencode (https://opencode.ai), Claude Code or Cursor first, or pick one explicitly: bash install-agent.sh --agent opencode"
+    [ $# -gt 0 ] || die "no agent detected. Install opencode (https://opencode.ai/terminal), Claude Code or Cursor first, then re-run"
 fi
 
 agent_name() {
