@@ -1,5 +1,31 @@
 # Changelog
 
+## [v5.13] - 2026-12-16
+
+### Changed
+
+- **`tools/install-shapes.sh` redesigned around its two jobs** — the
+  plan opens with "This script does two things" and shows the full
+  `drawio-shapes/` tree (per-category icon counts) before anything is
+  written:
+  1. `drawio-shapes/` into the project (per project) — libraries/,
+     icons/, groups/, plus a `.version` marker and a `.sha256`
+     integrity manifest
+  2. VS Code — the Draw.io Integration extension is now actually
+     installed via the `code` CLI, user-level, once per machine
+     (later runs detect it and skip; without the CLI only the
+     workspace recommendation is added), plus the workspace's
+     settings.json/extensions.json wiring
+- **Version-aware, idempotent updates and repairs** — re-running
+  compares `.version` with the latest release and upgrades when
+  outdated, with a real file-level diff (updated/added/removed
+  counts; files removed upstream are deleted while user extras are
+  preserved); verifies every file against `.sha256` and offers to
+  restore modified or missing ones; up-to-date, healthy runs end with
+  "Everything is up to date — nothing to do" and exit 0. The markers
+  travel with the project, so a project on a new machine only
+  triggers what is missing (typically the VS Code extension)
+
 ## [v5.12] - 2026-12-16
 
 ### Removed
