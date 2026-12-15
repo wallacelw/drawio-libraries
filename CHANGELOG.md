@@ -1,5 +1,23 @@
 # Changelog
 
+## [v5.11] - 2026-12-16
+
+### Changed
+
+- **`tools/install-agent.sh` scoped to existing agents** — it installs
+  the draw.io skill only into agents already on the system: `--agent`
+  now refuses an agent that is not installed (clean error, nothing
+  created) and `--agent all` is gone (the default already covers every
+  detected agent). It never installs agents and never creates agent
+  directories; other install routes (e.g. the Claude Code plugin
+  marketplace) remain available to the user directly
+- **Workflow 3 restructured into four steps** (EN/PT): 1. Editor
+  (VS Code + Draw.io Integration), 2. Agent (opencode —
+  opencode.ai/terminal — or the agent you already have), 3. Skill
+  (the install-agent one-liner, into existing agents), 4. Shapes (the
+  install-shapes one-liner); the workflow picker now reads
+  "Editor + agent + two one-liners"
+
 ## [v5.10] - 2026-12-16
 
 ### Changed

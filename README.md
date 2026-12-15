@@ -25,7 +25,7 @@ Pick the workflow that fits how you draw:
 |---|---|---|
 | **1 — draw.io on the web** | Quick diagrams, nothing to install | One click |
 | **2 — draw.io Desktop** | Offline / air-gapped machines | Download + import once |
-| **3 — VS Code + AI agent** | Diagrams as code, AI-generated | Editor + agent + one-liner |
+| **3 — VS Code + AI agent** | Diagrams as code, AI-generated | Editor + agent + two one-liners |
 
 ## 🚀 Workflow 1 — draw.io on the web (one click)
 
@@ -33,7 +33,7 @@ Open [app.diagrams.net](https://app.diagrams.net) with **all 16 libraries
 loaded at once** — each category appears as its own group in the left
 **Shapes** panel. Nothing to download or unzip:
 
-[**Add all libraries to draw.io**](https://app.diagrams.net/?splash=0&libs=0&clibs=Uhttps%3A%2F%2Fraw.githubusercontent.com%2Fwallacelw%2Fdrawio-libraries%2Fv5.10%2Flibraries%2FHWC%20AI.xml;Uhttps%3A%2F%2Fraw.githubusercontent.com%2Fwallacelw%2Fdrawio-libraries%2Fv5.10%2Flibraries%2FHWC%20Analytics.xml;Uhttps%3A%2F%2Fraw.githubusercontent.com%2Fwallacelw%2Fdrawio-libraries%2Fv5.10%2Flibraries%2FHWC%20Business%20Applications.xml;Uhttps%3A%2F%2Fraw.githubusercontent.com%2Fwallacelw%2Fdrawio-libraries%2Fv5.10%2Flibraries%2FHWC%20Compute.xml;Uhttps%3A%2F%2Fraw.githubusercontent.com%2Fwallacelw%2Fdrawio-libraries%2Fv5.10%2Flibraries%2FHWC%20Containers%20%26%20Middleware.xml;Uhttps%3A%2F%2Fraw.githubusercontent.com%2Fwallacelw%2Fdrawio-libraries%2Fv5.10%2Flibraries%2FHWC%20Content%20Delivery%20%26%20Edge%20Computing.xml;Uhttps%3A%2F%2Fraw.githubusercontent.com%2Fwallacelw%2Fdrawio-libraries%2Fv5.10%2Flibraries%2FHWC%20Databases.xml;Uhttps%3A%2F%2Fraw.githubusercontent.com%2Fwallacelw%2Fdrawio-libraries%2Fv5.10%2Flibraries%2FHWC%20Developer%20Services.xml;Uhttps%3A%2F%2Fraw.githubusercontent.com%2Fwallacelw%2Fdrawio-libraries%2Fv5.10%2Flibraries%2FHWC%20General.xml;Uhttps%3A%2F%2Fraw.githubusercontent.com%2Fwallacelw%2Fdrawio-libraries%2Fv5.10%2Flibraries%2FHWC%20Groups.xml;Uhttps%3A%2F%2Fraw.githubusercontent.com%2Fwallacelw%2Fdrawio-libraries%2Fv5.10%2Flibraries%2FHWC%20Huawei%20Cloud%20Stack.xml;Uhttps%3A%2F%2Fraw.githubusercontent.com%2Fwallacelw%2Fdrawio-libraries%2Fv5.10%2Flibraries%2FHWC%20Media%20Services.xml;Uhttps%3A%2F%2Fraw.githubusercontent.com%2Fwallacelw%2Fdrawio-libraries%2Fv5.10%2Flibraries%2FHWC%20Migration%20%26%20O%26M%20Management.xml;Uhttps%3A%2F%2Fraw.githubusercontent.com%2Fwallacelw%2Fdrawio-libraries%2Fv5.10%2Flibraries%2FHWC%20Networking.xml;Uhttps%3A%2F%2Fraw.githubusercontent.com%2Fwallacelw%2Fdrawio-libraries%2Fv5.10%2Flibraries%2FHWC%20Security.xml;Uhttps%3A%2F%2Fraw.githubusercontent.com%2Fwallacelw%2Fdrawio-libraries%2Fv5.10%2Flibraries%2FHWC%20Storage.xml)
+[**Add all libraries to draw.io**](https://app.diagrams.net/?splash=0&libs=0&clibs=Uhttps%3A%2F%2Fraw.githubusercontent.com%2Fwallacelw%2Fdrawio-libraries%2Fv5.11%2Flibraries%2FHWC%20AI.xml;Uhttps%3A%2F%2Fraw.githubusercontent.com%2Fwallacelw%2Fdrawio-libraries%2Fv5.11%2Flibraries%2FHWC%20Analytics.xml;Uhttps%3A%2F%2Fraw.githubusercontent.com%2Fwallacelw%2Fdrawio-libraries%2Fv5.11%2Flibraries%2FHWC%20Business%20Applications.xml;Uhttps%3A%2F%2Fraw.githubusercontent.com%2Fwallacelw%2Fdrawio-libraries%2Fv5.11%2Flibraries%2FHWC%20Compute.xml;Uhttps%3A%2F%2Fraw.githubusercontent.com%2Fwallacelw%2Fdrawio-libraries%2Fv5.11%2Flibraries%2FHWC%20Containers%20%26%20Middleware.xml;Uhttps%3A%2F%2Fraw.githubusercontent.com%2Fwallacelw%2Fdrawio-libraries%2Fv5.11%2Flibraries%2FHWC%20Content%20Delivery%20%26%20Edge%20Computing.xml;Uhttps%3A%2F%2Fraw.githubusercontent.com%2Fwallacelw%2Fdrawio-libraries%2Fv5.11%2Flibraries%2FHWC%20Databases.xml;Uhttps%3A%2F%2Fraw.githubusercontent.com%2Fwallacelw%2Fdrawio-libraries%2Fv5.11%2Flibraries%2FHWC%20Developer%20Services.xml;Uhttps%3A%2F%2Fraw.githubusercontent.com%2Fwallacelw%2Fdrawio-libraries%2Fv5.11%2Flibraries%2FHWC%20General.xml;Uhttps%3A%2F%2Fraw.githubusercontent.com%2Fwallacelw%2Fdrawio-libraries%2Fv5.11%2Flibraries%2FHWC%20Groups.xml;Uhttps%3A%2F%2Fraw.githubusercontent.com%2Fwallacelw%2Fdrawio-libraries%2Fv5.11%2Flibraries%2FHWC%20Huawei%20Cloud%20Stack.xml;Uhttps%3A%2F%2Fraw.githubusercontent.com%2Fwallacelw%2Fdrawio-libraries%2Fv5.11%2Flibraries%2FHWC%20Media%20Services.xml;Uhttps%3A%2F%2Fraw.githubusercontent.com%2Fwallacelw%2Fdrawio-libraries%2Fv5.11%2Flibraries%2FHWC%20Migration%20%26%20O%26M%20Management.xml;Uhttps%3A%2F%2Fraw.githubusercontent.com%2Fwallacelw%2Fdrawio-libraries%2Fv5.11%2Flibraries%2FHWC%20Networking.xml;Uhttps%3A%2F%2Fraw.githubusercontent.com%2Fwallacelw%2Fdrawio-libraries%2Fv5.11%2Flibraries%2FHWC%20Security.xml;Uhttps%3A%2F%2Fraw.githubusercontent.com%2Fwallacelw%2Fdrawio-libraries%2Fv5.11%2Flibraries%2FHWC%20Storage.xml)
 
 The link loads the libraries straight from [GitHub](https://github.com/wallacelw/drawio-libraries)
 pinned to the latest release tag, so it always serves the published version.
@@ -67,9 +67,7 @@ VS Code renders it, the agent writes and edits it.
 > Code, Cursor or any skill/MCP-capable agent in place of opencode, and
 > any editor that opens `.drawio` files in place of VS Code.
 
-### Prerequisites (one-time)
-
-Editor and agent are assumed to be set up already:
+### Setup (one-time)
 
 1. **Editor** — VS Code with the
    [Draw.io Integration](https://marketplace.visualstudio.com/items?itemName=hediet.vscode-drawio)
@@ -77,42 +75,44 @@ Editor and agent are assumed to be set up already:
    while staying plain-text XML underneath, so diffs and merges work like
    any code file.
 
-2. **Agent** — opencode with the official
+2. **Agent** — install [opencode](https://opencode.ai/terminal), or use
+   the agent you already have (Claude Code, Cursor and other
+   skill-capable agents work too).
+
+3. **Skill** — give the agent draw.io know-how. One line installs the
+   official
    [draw.io skill](https://github.com/jgraph/drawio-mcp/tree/main/plugins/claude-code)
-   (diagram-authoring instructions plus shape search). One line installs
-   it into every agent it detects — opencode, Claude Code, Cursor —
-   asking once per agent, and is safe to re-run:
+   (diagram-authoring instructions plus shape search) into the agents
+   already on your system, asking once per agent. Safe to re-run:
 
    ```sh
    curl -fsSL https://raw.githubusercontent.com/wallacelw/drawio-libraries/main/tools/install-agent.sh | bash
    ```
 
-### Install the shapes into your workspace
+4. **Shapes** — one line from your project root installs the same
+   shapes for the editor and the agent:
 
-One line from your project root — the same shapes for the editor and
-the agent:
+   ```sh
+   curl -fsSL https://raw.githubusercontent.com/wallacelw/drawio-libraries/main/tools/install-shapes.sh | bash
+   ```
 
-```sh
-curl -fsSL https://raw.githubusercontent.com/wallacelw/drawio-libraries/main/tools/install-shapes.sh | bash
-```
+   It shows a plan and asks for confirmation (`--yes` skips the prompt
+   for automation), then downloads the latest release into
+   `drawio-shapes/` and wires up VS Code:
 
-It shows a plan and asks for confirmation (`--yes` skips the prompt
-for automation), then downloads the latest release into `drawio-shapes/`
-and wires up VS Code:
+   - `drawio-shapes/libraries/` — the 16 draw.io libraries, merged into
+     `.vscode/settings.json` (`hediet.vscode-drawio.customLibraries`),
+     so every category shows as its own group in the shapes sidebar
+   - `drawio-shapes/icons/<Category>/<Service>.svg` — the 276 plain
+     SVGs your agent can embed anywhere
+   - `drawio-shapes/groups/` — the 11 container templates your agent
+     can copy into diagrams
+   - `.vscode/extensions.json` — recommends `hediet.vscode-drawio` if
+     missing
 
-- `drawio-shapes/libraries/` — the 16 draw.io libraries, merged into
-  `.vscode/settings.json` (`hediet.vscode-drawio.customLibraries`), so
-  every category shows as its own group in the shapes sidebar
-- `drawio-shapes/icons/<Category>/<Service>.svg` — the 276 plain SVGs
-  your agent can embed anywhere
-- `drawio-shapes/groups/` — the 11 container templates your agent can
-  copy into diagrams
-- `.vscode/extensions.json` — recommends `hediet.vscode-drawio` if
-  missing
-
-Safe to re-run (refreshes to the latest release). `--ref <tag>` pins a
-version, `--dir <name>` changes the install directory. No sudo; writes
-only inside your project.
+   Safe to re-run (refreshes to the latest release). `--ref <tag>` pins
+   a version, `--dir <name>` changes the install directory. No sudo;
+   writes only inside your project.
 
 ### Using it
 

@@ -2,14 +2,16 @@
 # install-agent.sh — give your AI coding agent draw.io diagram know-how.
 #
 # Installs the official draw.io skill (SKILL.md + helper scripts) from
-# jgraph/drawio-mcp into your agent's skills directory, so the agent can
-# create and edit .drawio diagrams on request.
+# jgraph/drawio-mcp into the AI coding agents already installed on your
+# system, so the agent can create and edit .drawio diagrams on request.
+# It never installs agents and never creates agent directories — for
+# other agents or install routes, use their own installation method.
 #
 # Usage:
 #   curl -fsSL https://raw.githubusercontent.com/wallacelw/drawio-libraries/main/tools/install-agent.sh | bash
 #
-#   bash install-agent.sh                    # auto-detect installed agents
-#   bash install-agent.sh --agent opencode   # opencode | claude | cursor | all
+#   bash install-agent.sh                    # every agent already installed
+#   bash install-agent.sh --agent opencode   # opencode | claude | cursor
 #   bash install-agent.sh --dir ~/my-agent/skills   # any other agent
 #   bash install-agent.sh --yes              # skip the confirmation prompts
 #
@@ -40,14 +42,17 @@ install-agent.sh — install the official draw.io skill (jgraph/drawio-mcp)
 into your AI coding agent's skills directory.
 
 Usage:
-  bash install-agent.sh                    # auto-detect installed agents
-  bash install-agent.sh --agent opencode   # opencode | claude | cursor | all
+  bash install-agent.sh                    # every agent already installed
+  bash install-agent.sh --agent opencode   # opencode | claude | cursor
   bash install-agent.sh --dir ~/my-agent/skills   # any other agent
   bash install-agent.sh --yes              # skip the confirmation prompts
 
-Shows what it found (and whether the skill is already installed) and
-asks once per agent before touching anything. Safe to re-run: refreshes
-the skill in place. No sudo; writes only to directories under $HOME.
+Installs only into agents already on the system (--agent refuses an
+agent that is not installed; nothing is created). For other agents or
+install routes, use their own installation method. Shows what it found
+(and whether the skill is already installed) and asks once per agent
+before touching anything. Safe to re-run: refreshes the skill in
+place. No sudo; writes only to directories under $HOME.
 EOF
 }
 
@@ -107,13 +112,15 @@ agent_dir() {
 DETECTED=""
 if [ -n "$CUSTOM_DIR" ]; then
     set -- "$CUSTOM_DIR"
-elif [ "$AGENT" = "all" ]; then
-    set -- "$(agent_dir opencode)" "$(agent_dir claude)" "$(agent_dir cursor)"
-    DETECTED=0
 elif [ -n "$AGENT" ]; then
     case "$AGENT" in
-        opencode|claude|cursor) set -- "$(agent_dir "$AGENT")" ;;
-        *) die "unknown agent '$AGENT' (opencode|claude|cursor|all)" ;;
+        opencode|claude|cursor)
+            d="$(agent_dir "$AGENT")"
+            [ -d "$(dirname "$d")" ] || \
+                die "$AGENT is not installed on this system — install the agent first, then re-run (this script only installs the skill into existing agents)"
+            set -- "$d"
+            ;;
+        *) die "unknown agent '$AGENT' (opencode|claude|cursor)" ;;
     esac
 else
     for a in opencode claude cursor; do
@@ -148,8 +155,6 @@ sub "  source: jgraph/drawio-mcp@$DRAWIO_MCP_REF (pinned)"
 echo
 if [ -n "$DETECTED" ]; then
     echo "  Detected agents:"
-elif [ "$AGENT" = "all" ]; then
-    echo "  Targets (--agent all):"
 else
     echo "  Target:"
 fi
