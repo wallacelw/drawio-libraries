@@ -22,3 +22,10 @@ The `libraries/*.xml` draw.io libraries are generated from the `src/` source tre
    ```sh
    python3 tools/build.py --check
    ```
+
+5. **Render** the group shapes to `img/groups/` for SERVICES.md (use
+   `--check` to validate without writing):
+
+   ```sh
+   python3 tools/render-groups.py
+   ```

@@ -108,8 +108,8 @@
     "Dedicated Host (DeH)": "Ensure performance by keeping compute resources isolated",
     "Elastic Cloud Server (ECS)": "Get your own secure, scalable virtual servers in the cloud",
     "Flexus": "Next-generation products with transcendent performance and experience",
-    "FlexusL": "Flexus L instance — simple, cost-effective cloud server",
-    "FlexusX": "Flexus X instance — performance-tuned cloud server",
+    "FlexusL": "Flexus L instance \u2014 simple, cost-effective cloud server",
+    "FlexusX": "Flexus X instance \u2014 performance-tuned cloud server",
     "FPGA Accelerated Cloud Server (FACS)": "FPGA-accelerated instances for custom compute workloads",
     "FunctionGraph": "Run your code without provisioning or managing servers",
     "GPU Accelerated Cloud Server (GACS)": "Get servers with excellent floating-point performance",
@@ -118,7 +118,7 @@
     "KooPhone": "Cloud phone with native app experience on any device",
     "API Gateway (APIG)": "Build, manage, and deploy APIs at any scale",
     "Application Service Mesh (ASM)": "Managed service mesh for microservices traffic control",
-    "CCE Autopilot": "Serverless Kubernetes — focus on workloads, not nodes",
+    "CCE Autopilot": "Serverless Kubernetes \u2014 focus on workloads, not nodes",
     "Cloud Container Engine (CCE)": "Experience enterprise-class, managed Kubernetes service",
     "Cloud Container Instance (CCI)": "Build applications efficiently with serverless containers",
     "Cloud Service Engine (CSE)": "Cover microservice application registration, discovery, configuration management, and governance",
@@ -262,7 +262,20 @@
     "Scalable File Service (SFS)": "Enjoy fully hosted NAS file systems",
     "Scalable File Service (SFS) Turbo": "Enjoy high-bandwidth, low-latency access to fully-hosted shared file systems",
     "Storage Disaster Recovery Service (SDRS)": "Cross-AZ disaster protection for workloads",
-    "Volume Backup Service (VBS) (deprecated)": "Back up cloud disks on running servers"
+    "Volume Backup Service (VBS) (deprecated)": "Back up cloud disks on running servers",
+    "Internet": "Public internet boundary",
+    "On-Premises Data Center": "Customer datacenter outside the cloud",
+    "User": "Single end user",
+    "Users": "Group of end users",
+    "Office": "Office or headquarters location",
+    "Laptop": "End-user laptop",
+    "Mobile Device": "Smartphone or tablet",
+    "Server": "Generic server",
+    "Router": "Generic network router",
+    "Firewall": "Generic network firewall",
+    "Database": "Generic database",
+    "Storage": "Generic storage",
+    "Generic Cloud": "Any cloud or third-party cloud"
   },
   "groups": {
     "Huawei Cloud": "Top-level cloud boundary for architecture diagrams",
@@ -273,6 +286,8 @@
     "Security Group": "Stateful virtual firewall for instances",
     "Cloud Container Engine (CCE)": "Kubernetes cluster boundary",
     "Auto Scaling Group (AS Group)": "Scaling group boundary for instances",
-    "MRS Cluster": "MapReduce cluster with Master / Core / Task node groups"
+    "MRS Cluster": "MapReduce cluster boundary",
+    "Enterprise DC": "Customer-owned datacenter boundary for hybrid architectures (Direct Connect/VPN into the VPC)",
+    "Huawei Cloud Stack (HCS)": "On-premises Huawei Cloud Stack deployment boundary"
   }
 }

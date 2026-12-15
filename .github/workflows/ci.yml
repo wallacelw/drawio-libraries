@@ -24,6 +24,9 @@ jobs:
       - name: Regenerate service catalog and check for drift
         run: python tools/services.py --check
 
+      - name: Regenerate group renderings and check for drift
+        run: python tools/render-groups.py --check
+
       - name: Check README install links against links.py
         run: python tools/links.py --repo wallacelw/drawio-libraries --check
 

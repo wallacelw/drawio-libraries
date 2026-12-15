@@ -1,13 +1,15 @@
 # Service catalog
 
 Every shape shipped in the [Huawei Cloud draw.io libraries](./README.md),
-with its icon and a one-line description. Icons are the official color
-artwork from the Huawei Cloud console and product pages; descriptions for
-catalog services come from the official product pages.
+with its icon and a one-line description. Catalog icons are the official
+color artwork from the Huawei Cloud console and product pages; the
+vendor-agnostic General icons are original artwork under the MIT
+License. Descriptions for catalog services come from the official
+product pages.
 
 Jump to a category:
 
-[AI](#ai-50) | [Analytics](#analytics-18) | [Business Applications](#business-applications-31) | [Compute](#compute-17) | [Containers & Middleware](#containers--middleware-17) | [Content Delivery & Edge Computing](#content-delivery--edge-computing-4) | [Databases](#databases-19) | [Developer Services](#developer-services-27) | [Huawei Cloud Stack](#huawei-cloud-stack-1) | [Media Services](#media-services-8) | [Migration & O&M Management](#migration--om-management-22) | [Networking](#networking-15) | [Security](#security-21) | [Storage](#storage-13)
+[AI](#ai-50) | [Analytics](#analytics-18) | [Business Applications](#business-applications-31) | [Compute](#compute-17) | [Containers & Middleware](#containers--middleware-17) | [Content Delivery & Edge Computing](#content-delivery--edge-computing-4) | [Databases](#databases-19) | [Developer Services](#developer-services-27) | [General](#general-13) | [Huawei Cloud Stack](#huawei-cloud-stack-1) | [Media Services](#media-services-8) | [Migration & O&M Management](#migration--om-management-22) | [Networking](#networking-15) | [Security](#security-21) | [Storage](#storage-13)
  | [Groups (container shapes)](#groups-container-shapes)
 
 ---
@@ -251,6 +253,26 @@ Jump to a category:
 | <img src="src/icons/Developer%20Services/Mobile%20App%20Test.svg" width="24" height="24" alt="Mobile App Test" /> | **Mobile App Test** | Real-device cloud testing for mobile apps |
 | <img src="src/icons/Developer%20Services/ServiceStage.svg" width="24" height="24" alt="ServiceStage" /> | **ServiceStage** | A one-stop PaaS service for enterprises |
 
+## General (13)
+
+13 shapes — library file `libraries/HWC General.xml`.
+
+| Icon | Service | Description |
+|---|---|---|
+| <img src="src/icons/General/Internet.svg" width="24" height="24" alt="Internet" /> | **Internet** | Public internet boundary |
+| <img src="src/icons/General/On-Premises%20Data%20Center.svg" width="24" height="24" alt="On-Premises Data Center" /> | **On-Premises Data Center** | Customer datacenter outside the cloud |
+| <img src="src/icons/General/User.svg" width="24" height="24" alt="User" /> | **User** | Single end user |
+| <img src="src/icons/General/Users.svg" width="24" height="24" alt="Users" /> | **Users** | Group of end users |
+| <img src="src/icons/General/Office.svg" width="24" height="24" alt="Office" /> | **Office** | Office or headquarters location |
+| <img src="src/icons/General/Laptop.svg" width="24" height="24" alt="Laptop" /> | **Laptop** | End-user laptop |
+| <img src="src/icons/General/Mobile%20Device.svg" width="24" height="24" alt="Mobile Device" /> | **Mobile Device** | Smartphone or tablet |
+| <img src="src/icons/General/Server.svg" width="24" height="24" alt="Server" /> | **Server** | Generic server |
+| <img src="src/icons/General/Router.svg" width="24" height="24" alt="Router" /> | **Router** | Generic network router |
+| <img src="src/icons/General/Firewall.svg" width="24" height="24" alt="Firewall" /> | **Firewall** | Generic network firewall |
+| <img src="src/icons/General/Database.svg" width="24" height="24" alt="Database" /> | **Database** | Generic database |
+| <img src="src/icons/General/Storage.svg" width="24" height="24" alt="Storage" /> | **Storage** | Generic storage |
+| <img src="src/icons/General/Generic%20Cloud.svg" width="24" height="24" alt="Generic Cloud" /> | **Generic Cloud** | Any cloud or third-party cloud |
+
 ## Huawei Cloud Stack (1)
 
 1 shapes — library file `libraries/HWC Huawei Cloud Stack.xml`.
@@ -375,22 +397,77 @@ Jump to a category:
 
 ## Groups (container shapes)
 
-Architecture container shapes from the `HWC Groups` library. Groups are
-intentionally *not* containers: icons placed inside them do not move when
-you resize the bounding rectangle.
+Architecture container shapes from the `HWC Groups` library — rendered
+below as they appear in draw.io. Groups are intentionally *not*
+containers: icons placed inside them do not move when you resize the
+bounding rectangle.
 
-| Shape | Description |
-|---|---|
-| **Huawei Cloud** | Top-level cloud boundary for architecture diagrams |
-| **Region** | Geographic region boundary |
-| **Availability Zone (AZ)** | Physical zone with independent power, network, and facilities |
-| **Virtual Private Cloud (VPC)** | Isolated virtual network boundary |
-| **Subnet** | Segment of a VPC IP address space |
-| **Security Group** | Stateful virtual firewall for instances |
-| **Cloud Container Engine (CCE)** | Kubernetes cluster boundary |
-| **Auto Scaling Group (AS Group)** | Scaling group boundary for instances |
-| **MRS Cluster** | MapReduce cluster with Master / Core / Task node groups |
+### Huawei Cloud
+
+<img src="img/groups/Huawei%20Cloud.svg" width="320" alt="Huawei Cloud group shape" />
+
+Top-level cloud boundary for architecture diagrams
+
+### Region
+
+<img src="img/groups/Region.svg" width="320" alt="Region group shape" />
+
+Geographic region boundary
+
+### Availability Zone (AZ)
+
+<img src="img/groups/Availability%20Zone%20%28AZ%29.svg" width="320" alt="Availability Zone (AZ) group shape" />
+
+Physical zone with independent power, network, and facilities
+
+### Virtual Private Cloud (VPC)
+
+<img src="img/groups/Virtual%20Private%20Cloud%20%28VPC%29.svg" width="320" alt="Virtual Private Cloud (VPC) group shape" />
+
+Isolated virtual network boundary
+
+### Subnet
+
+<img src="img/groups/Subnet.svg" width="320" alt="Subnet group shape" />
+
+Segment of a VPC IP address space
+
+### Security Group
+
+<img src="img/groups/Security%20Group.svg" width="320" alt="Security Group group shape" />
+
+Stateful virtual firewall for instances
+
+### Enterprise DC
+
+<img src="img/groups/Enterprise%20DC.svg" width="320" alt="Enterprise DC group shape" />
+
+Customer-owned datacenter boundary for hybrid architectures (Direct Connect/VPN into the VPC)
+
+### Huawei Cloud Stack (HCS)
+
+<img src="img/groups/Huawei%20Cloud%20Stack%20%28HCS%29.svg" width="320" alt="Huawei Cloud Stack (HCS) group shape" />
+
+On-premises Huawei Cloud Stack deployment boundary
+
+### Cloud Container Engine (CCE)
+
+<img src="img/groups/Cloud%20Container%20Engine%20%28CCE%29.svg" width="320" alt="Cloud Container Engine (CCE) group shape" />
+
+Kubernetes cluster boundary
+
+### Auto Scaling Group (AS Group)
+
+<img src="img/groups/Auto%20Scaling%20Group%20%28AS%20Group%29.svg" width="320" alt="Auto Scaling Group (AS Group) group shape" />
+
+Scaling group boundary for instances
+
+### MRS Cluster
+
+<img src="img/groups/MRS%20Cluster.svg" width="320" alt="MRS Cluster group shape" />
+
+MapReduce cluster boundary
 
 ---
 
-*263 service icons in 14 categories plus 9 groups. Regenerate with `python3 tools/services.py`.*
+*276 service icons in 15 categories plus 11 groups. Regenerate with `python3 tools/services.py`.*

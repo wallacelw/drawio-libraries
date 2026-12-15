@@ -43,9 +43,11 @@ def generate() -> str:
         "# Service catalog",
         "",
         "Every shape shipped in the [Huawei Cloud draw.io libraries](./README.md),",
-        "with its icon and a one-line description. Icons are the official color",
-        "artwork from the Huawei Cloud console and product pages; descriptions for",
-        "catalog services come from the official product pages.",
+        "with its icon and a one-line description. Catalog icons are the official",
+        "color artwork from the Huawei Cloud console and product pages; the",
+        "vendor-agnostic General icons are original artwork under the MIT",
+        "License. Descriptions for catalog services come from the official",
+        "product pages.",
         "",
         "Jump to a category:",
         "",
@@ -80,17 +82,25 @@ def generate() -> str:
     lines += [
         "## Groups (container shapes)",
         "",
-        "Architecture container shapes from the `HWC Groups` library. Groups are",
-        "intentionally *not* containers: icons placed inside them do not move when",
-        "you resize the bounding rectangle.",
+        "Architecture container shapes from the `HWC Groups` library — rendered",
+        "below as they appear in draw.io. Groups are intentionally *not*",
+        "containers: icons placed inside them do not move when you resize the",
+        "bounding rectangle.",
         "",
-        "| Shape | Description |",
-        "|---|---|",
     ]
     for g in groups:
-        d = descs["groups"].get(g["title"], "").replace("|", "\\|")
-        lines.append(f"| **{g['title']}** | {d} |")
-    lines.append("")
+        d = descs["groups"].get(g["title"], "")
+        path = urllib.parse.quote(f"img/groups/{g['title']}.svg", safe="/-_.")
+        width = 480 if g["w"] > 200 else 320
+        alt = g["title"].replace('"', "'")
+        lines += [
+            f"### {g['title']}",
+            "",
+            f'<img src="{path}" width="{width}" alt="{alt} group shape" />',
+            "",
+            d,
+            "",
+        ]
 
     total = sum(len(v) for v in manifest["categories"].values())
     lines += [
@@ -114,7 +124,8 @@ def readme_summary() -> str:
     for cat in cats:
         n = len(manifest["categories"][cat])
         lines.append(f"| [{cat}](./SERVICES.md#{github_slug(f'{cat} ({n})')}) | {n} |")
-    lines.append(f"| [Groups](./SERVICES.md#{github_slug('Groups (container shapes)')}) | 9 |")
+    n_groups = len(json.loads((SRC / "groups" / "manifest.json").read_text(encoding="utf-8")))
+    lines.append(f"| [Groups](./SERVICES.md#{github_slug('Groups (container shapes)')}) | {n_groups} |")
     return "\n".join(lines)
 
 

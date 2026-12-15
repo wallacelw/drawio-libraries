@@ -10,8 +10,8 @@
 #   bash install-shapes.sh --ref v5.7      # pin a tag, branch or commit
 #   bash install-shapes.sh --dir my-shapes # custom install directory
 #
-# Installs libraries/ (15 draw.io libraries), icons/ (263 SVGs by category)
-# and groups/ (9 container templates), then wires up .vscode/settings.json
+# Installs libraries/ (16 draw.io libraries), icons/ (276 SVGs by category)
+# and groups/ (11 container templates), then wires up .vscode/settings.json
 # (hediet.vscode-drawio.customLibraries) and .vscode/extensions.json.
 # Safe to re-run (refreshes in place). No sudo; writes only under the
 # current directory.

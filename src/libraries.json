@@ -31,6 +31,10 @@
     "type": "icons",
     "category": "Developer Services"
   },
+  "HWC General.xml": {
+    "type": "icons",
+    "category": "General"
+  },
   "HWC Groups.xml": {
     "type": "groups"
   },

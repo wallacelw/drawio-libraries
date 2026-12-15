@@ -1874,6 +1874,99 @@
         "h": 40,
         "aspect": "fixed"
       }
+    ],
+    "General": [
+      {
+        "title": "Internet",
+        "file": "Internet.svg",
+        "w": 40.0,
+        "h": 40,
+        "aspect": "fixed"
+      },
+      {
+        "title": "On-Premises Data Center",
+        "file": "On-Premises Data Center.svg",
+        "w": 40.0,
+        "h": 40,
+        "aspect": "fixed"
+      },
+      {
+        "title": "User",
+        "file": "User.svg",
+        "w": 40.0,
+        "h": 40,
+        "aspect": "fixed"
+      },
+      {
+        "title": "Users",
+        "file": "Users.svg",
+        "w": 40.0,
+        "h": 40,
+        "aspect": "fixed"
+      },
+      {
+        "title": "Office",
+        "file": "Office.svg",
+        "w": 40.0,
+        "h": 40,
+        "aspect": "fixed"
+      },
+      {
+        "title": "Laptop",
+        "file": "Laptop.svg",
+        "w": 40.0,
+        "h": 40,
+        "aspect": "fixed"
+      },
+      {
+        "title": "Mobile Device",
+        "file": "Mobile Device.svg",
+        "w": 40.0,
+        "h": 40,
+        "aspect": "fixed"
+      },
+      {
+        "title": "Server",
+        "file": "Server.svg",
+        "w": 40.0,
+        "h": 40,
+        "aspect": "fixed"
+      },
+      {
+        "title": "Router",
+        "file": "Router.svg",
+        "w": 40.0,
+        "h": 40,
+        "aspect": "fixed"
+      },
+      {
+        "title": "Firewall",
+        "file": "Firewall.svg",
+        "w": 40.0,
+        "h": 40,
+        "aspect": "fixed"
+      },
+      {
+        "title": "Database",
+        "file": "Database.svg",
+        "w": 40.0,
+        "h": 40,
+        "aspect": "fixed"
+      },
+      {
+        "title": "Storage",
+        "file": "Storage.svg",
+        "w": 40.0,
+        "h": 40,
+        "aspect": "fixed"
+      },
+      {
+        "title": "Generic Cloud",
+        "file": "Generic Cloud.svg",
+        "w": 40.0,
+        "h": 40,
+        "aspect": "fixed"
+      }
     ]
   }
 }

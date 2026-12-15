@@ -11,11 +11,13 @@ diagramming tool that runs in the browser or on the desktop. With the
 libraries in this repo you can draw [Huawei Cloud](https://www.huaweicloud.com/intl/en-us/)
 system architectures.
 
-The 15 libraries mirror the official
+The 16 libraries mirror the official
 [product catalog](https://www.huaweicloud.com/intl/en-us/product/): 14
-service categories plus a **Groups** library with architecture container
-shapes. All icons are the official color artwork from the Console and
-product pages — see [SERVICES.md](./SERVICES.md) for every service.
+service categories plus a **General** category of vendor-agnostic icons
+(Internet, on-premises DC, users, devices, generic infrastructure) and a
+**Groups** library with architecture container shapes. Catalog icons are
+the official color artwork from the Console and product pages — see
+[SERVICES.md](./SERVICES.md) for every service.
 
 Pick the workflow that fits how you draw:
 
@@ -27,11 +29,11 @@ Pick the workflow that fits how you draw:
 
 ## 🚀 Workflow 1 — draw.io on the web (one click)
 
-Open [app.diagrams.net](https://app.diagrams.net) with **all 15 libraries
+Open [app.diagrams.net](https://app.diagrams.net) with **all 16 libraries
 loaded at once** — each category appears as its own group in the left
 **Shapes** panel. Nothing to download or unzip:
 
-[**Add all libraries to draw.io**](https://app.diagrams.net/?splash=0&libs=0&clibs=Uhttps%3A%2F%2Fraw.githubusercontent.com%2Fwallacelw%2Fdrawio-libraries%2Fv5.8%2Flibraries%2FHWC%20AI.xml;Uhttps%3A%2F%2Fraw.githubusercontent.com%2Fwallacelw%2Fdrawio-libraries%2Fv5.8%2Flibraries%2FHWC%20Analytics.xml;Uhttps%3A%2F%2Fraw.githubusercontent.com%2Fwallacelw%2Fdrawio-libraries%2Fv5.8%2Flibraries%2FHWC%20Business%20Applications.xml;Uhttps%3A%2F%2Fraw.githubusercontent.com%2Fwallacelw%2Fdrawio-libraries%2Fv5.8%2Flibraries%2FHWC%20Compute.xml;Uhttps%3A%2F%2Fraw.githubusercontent.com%2Fwallacelw%2Fdrawio-libraries%2Fv5.8%2Flibraries%2FHWC%20Containers%20%26%20Middleware.xml;Uhttps%3A%2F%2Fraw.githubusercontent.com%2Fwallacelw%2Fdrawio-libraries%2Fv5.8%2Flibraries%2FHWC%20Content%20Delivery%20%26%20Edge%20Computing.xml;Uhttps%3A%2F%2Fraw.githubusercontent.com%2Fwallacelw%2Fdrawio-libraries%2Fv5.8%2Flibraries%2FHWC%20Databases.xml;Uhttps%3A%2F%2Fraw.githubusercontent.com%2Fwallacelw%2Fdrawio-libraries%2Fv5.8%2Flibraries%2FHWC%20Developer%20Services.xml;Uhttps%3A%2F%2Fraw.githubusercontent.com%2Fwallacelw%2Fdrawio-libraries%2Fv5.8%2Flibraries%2FHWC%20Groups.xml;Uhttps%3A%2F%2Fraw.githubusercontent.com%2Fwallacelw%2Fdrawio-libraries%2Fv5.8%2Flibraries%2FHWC%20Huawei%20Cloud%20Stack.xml;Uhttps%3A%2F%2Fraw.githubusercontent.com%2Fwallacelw%2Fdrawio-libraries%2Fv5.8%2Flibraries%2FHWC%20Media%20Services.xml;Uhttps%3A%2F%2Fraw.githubusercontent.com%2Fwallacelw%2Fdrawio-libraries%2Fv5.8%2Flibraries%2FHWC%20Migration%20%26%20O%26M%20Management.xml;Uhttps%3A%2F%2Fraw.githubusercontent.com%2Fwallacelw%2Fdrawio-libraries%2Fv5.8%2Flibraries%2FHWC%20Networking.xml;Uhttps%3A%2F%2Fraw.githubusercontent.com%2Fwallacelw%2Fdrawio-libraries%2Fv5.8%2Flibraries%2FHWC%20Security.xml;Uhttps%3A%2F%2Fraw.githubusercontent.com%2Fwallacelw%2Fdrawio-libraries%2Fv5.8%2Flibraries%2FHWC%20Storage.xml)
+[**Add all libraries to draw.io**](https://app.diagrams.net/?splash=0&libs=0&clibs=Uhttps%3A%2F%2Fraw.githubusercontent.com%2Fwallacelw%2Fdrawio-libraries%2Fv5.9%2Flibraries%2FHWC%20AI.xml;Uhttps%3A%2F%2Fraw.githubusercontent.com%2Fwallacelw%2Fdrawio-libraries%2Fv5.9%2Flibraries%2FHWC%20Analytics.xml;Uhttps%3A%2F%2Fraw.githubusercontent.com%2Fwallacelw%2Fdrawio-libraries%2Fv5.9%2Flibraries%2FHWC%20Business%20Applications.xml;Uhttps%3A%2F%2Fraw.githubusercontent.com%2Fwallacelw%2Fdrawio-libraries%2Fv5.9%2Flibraries%2FHWC%20Compute.xml;Uhttps%3A%2F%2Fraw.githubusercontent.com%2Fwallacelw%2Fdrawio-libraries%2Fv5.9%2Flibraries%2FHWC%20Containers%20%26%20Middleware.xml;Uhttps%3A%2F%2Fraw.githubusercontent.com%2Fwallacelw%2Fdrawio-libraries%2Fv5.9%2Flibraries%2FHWC%20Content%20Delivery%20%26%20Edge%20Computing.xml;Uhttps%3A%2F%2Fraw.githubusercontent.com%2Fwallacelw%2Fdrawio-libraries%2Fv5.9%2Flibraries%2FHWC%20Databases.xml;Uhttps%3A%2F%2Fraw.githubusercontent.com%2Fwallacelw%2Fdrawio-libraries%2Fv5.9%2Flibraries%2FHWC%20Developer%20Services.xml;Uhttps%3A%2F%2Fraw.githubusercontent.com%2Fwallacelw%2Fdrawio-libraries%2Fv5.9%2Flibraries%2FHWC%20General.xml;Uhttps%3A%2F%2Fraw.githubusercontent.com%2Fwallacelw%2Fdrawio-libraries%2Fv5.9%2Flibraries%2FHWC%20Groups.xml;Uhttps%3A%2F%2Fraw.githubusercontent.com%2Fwallacelw%2Fdrawio-libraries%2Fv5.9%2Flibraries%2FHWC%20Huawei%20Cloud%20Stack.xml;Uhttps%3A%2F%2Fraw.githubusercontent.com%2Fwallacelw%2Fdrawio-libraries%2Fv5.9%2Flibraries%2FHWC%20Media%20Services.xml;Uhttps%3A%2F%2Fraw.githubusercontent.com%2Fwallacelw%2Fdrawio-libraries%2Fv5.9%2Flibraries%2FHWC%20Migration%20%26%20O%26M%20Management.xml;Uhttps%3A%2F%2Fraw.githubusercontent.com%2Fwallacelw%2Fdrawio-libraries%2Fv5.9%2Flibraries%2FHWC%20Networking.xml;Uhttps%3A%2F%2Fraw.githubusercontent.com%2Fwallacelw%2Fdrawio-libraries%2Fv5.9%2Flibraries%2FHWC%20Security.xml;Uhttps%3A%2F%2Fraw.githubusercontent.com%2Fwallacelw%2Fdrawio-libraries%2Fv5.9%2Flibraries%2FHWC%20Storage.xml)
 
 The link loads the libraries straight from [GitHub](https://github.com/wallacelw/drawio-libraries)
 pinned to the latest release tag, so it always serves the published version.
@@ -97,12 +99,12 @@ curl -fsSL https://raw.githubusercontent.com/wallacelw/drawio-libraries/main/too
 It downloads the latest release into `drawio-shapes/` and wires up
 VS Code:
 
-- `drawio-shapes/libraries/` — the 15 draw.io libraries, merged into
+- `drawio-shapes/libraries/` — the 16 draw.io libraries, merged into
   `.vscode/settings.json` (`hediet.vscode-drawio.customLibraries`), so
   every category shows as its own group in the shapes sidebar
-- `drawio-shapes/icons/<Category>/<Service>.svg` — the 263 plain SVGs
+- `drawio-shapes/icons/<Category>/<Service>.svg` — the 276 plain SVGs
   your agent can embed anywhere
-- `drawio-shapes/groups/` — the 9 container templates your agent can
+- `drawio-shapes/groups/` — the 11 container templates your agent can
   copy into diagrams
 - `.vscode/extensions.json` — recommends `hediet.vscode-drawio` if
   missing
@@ -126,7 +128,8 @@ after installing so the new settings take effect.
 
 ## 📚 Library contents
 
-**263 service icons across 14 categories, plus 9 architecture groups.**
+**276 icons: 263 Huawei Cloud service icons across 14 categories, 13
+vendor-agnostic General icons, plus 11 architecture groups.**
 The full list — every service with its icon and a one-line description —
 is in [SERVICES.md](./SERVICES.md).
 
@@ -140,21 +143,26 @@ is in [SERVICES.md](./SERVICES.md).
 | [Content Delivery & Edge Computing](./SERVICES.md#content-delivery--edge-computing-4) | 4 |
 | [Databases](./SERVICES.md#databases-19) | 19 |
 | [Developer Services](./SERVICES.md#developer-services-27) | 27 |
+| [General](./SERVICES.md#general-13) | 13 |
 | [Huawei Cloud Stack](./SERVICES.md#huawei-cloud-stack-1) | 1 |
 | [Media Services](./SERVICES.md#media-services-8) | 8 |
 | [Migration & O&M Management](./SERVICES.md#migration--om-management-22) | 22 |
 | [Networking](./SERVICES.md#networking-15) | 15 |
 | [Security](./SERVICES.md#security-21) | 21 |
 | [Storage](./SERVICES.md#storage-13) | 13 |
-| [Groups](./SERVICES.md#groups-container-shapes) | 9 |
+| [Groups](./SERVICES.md#groups-container-shapes) | 11 |
 
 ## 🗂 Groups (container shapes)
 
-The **HWC Groups** library provides 9 architecture container shapes —
-from **Huawei Cloud** and **Region** down to **VPC**, **Subnet** and the
-**MRS cluster**. Groups are intentionally *not* containers: icons placed
+The **HWC Groups** library provides 11 architecture container shapes —
+the network hierarchy (**Huawei Cloud**, **Region**, **AZ**, **VPC**,
+**Subnet**, **Security Group**), hybrid boundaries (**Enterprise DC**,
+**HCS**), and
+cluster boundaries (**CCE**, **AS**, **MRS**) — all uniform 160x120
+containers. Groups are intentionally *not* containers: icons placed
 inside them do not move when you resize the bounding rectangle. See
-[SERVICES.md](./SERVICES.md#groups-container-shapes) for the full list.
+[SERVICES.md](./SERVICES.md#groups-container-shapes) for every group
+rendered as it appears in draw.io.
 
 ## 🛠 Repository structure and contributing
 
@@ -174,14 +182,15 @@ inside them do not move when you resize the bounding rectangle. See
 │   ├── extract.py                      # extract existing .xml libraries back into src/
 │   ├── links.py                        # regenerate the one-click install links (--check)
 │   ├── services.py                     # regenerate SERVICES.md (--check validates)
+│   ├── render-groups.py                # render group shapes to img/groups/ (--check)
 │   ├── install-agent.sh                # one-liner: draw.io skill into your AI agent
 │   ├── install-shapes.sh               # one-liner: shapes into your workspace (editor + agent)
 │   └── README.md                       # the round-trip workflow, step by step
 ├── .github/workflows/                  # CI (validation + drift checks) and release
 │                                       # (publishes the XMLs + zip on v* tags)
-├── .vscode/                            # draw.io extension recommendation + the 15
+├── .vscode/                            # draw.io extension recommendation + the 16
 │                                       # custom libraries for Workflow 3
-├── img/                                # README screenshots and GIFs
+├── img/                                # README media + group renderings (groups/)
 ├── SERVICES.md                         # generated per-service catalog (icons + blurbs)
 ├── README.md / README.pt.md           # this documentation (English / Português)
 ├── CHANGELOG.md                        # release history
@@ -192,8 +201,8 @@ inside them do not move when you resize the bounding rectangle. See
 To add or update an icon: drop the SVG in `src/icons/<Category>/`, add it to
 `src/manifest.json` (and `src/descriptions.json`), run `python3 tools/build.py`
 and `python3 tools/services.py`, and open a pull request. Please keep SVGs
-square (72×72 viewBox recommended) and use the official service name as the
-title.
+square (40×40 viewBox, matching the set) and use the official service name
+as the title.
 
 ## 📄 License and notices
 
@@ -203,8 +212,9 @@ License — see [LICENSE](./LICENSE).
 Icon artwork and service names are © Huawei Technologies Co., Ltd. They are
 collected from Huawei Cloud public product pages and redistributed here for
 architecture-diagram interoperability, with no claim of ownership or official
-endorsement. **Huawei Cloud** and the service names are trademarks of Huawei —
-see [NOTICE](./NOTICE).
+endorsement — except the 13 vendor-agnostic **General** icons, which are
+original artwork licensed under the MIT License. **Huawei Cloud** and the
+service names are trademarks of Huawei — see [NOTICE](./NOTICE).
 
 ## 📝 Changelog
 

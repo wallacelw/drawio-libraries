@@ -41,6 +41,11 @@
       "file": "${workspaceFolder}/libraries/HWC Developer Services.xml"
     },
     {
+      "entryId": "hwc-general",
+      "libName": "HWC General",
+      "file": "${workspaceFolder}/libraries/HWC General.xml"
+    },
+    {
       "entryId": "hwc-groups",
       "libName": "HWC Groups",
       "file": "${workspaceFolder}/libraries/HWC Groups.xml"

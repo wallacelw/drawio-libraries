@@ -1,5 +1,31 @@
 # Changelog
 
+## [v5.9] - 2026-12-16
+
+### Added
+
+- **General category** — 13 new vendor-agnostic icons in a new `HWC
+  General` library: Internet, On-Premises Data Center, User, Users,
+  Office, Laptop, Mobile Device, Server, Router, Firewall, Database,
+  Storage and Generic Cloud. Rounded-square tiles in a single neutral
+  slate with white glyphs, all exactly 40x40 fixed aspect like the rest
+  of the set — the elements outside Huawei Cloud's scope without
+  representing any vendor
+- **2 new groups** (11 total): Enterprise DC (badged with the new
+  On-Premises Data Center icon) and Huawei Cloud Stack (HCS)
+- **MRS Cluster simplified** to a plain container (badge + boundary
+  box); all 11 groups are now uniform 160x120 containers
+- **Group renderings in SERVICES.md** — every group shape now appears
+  rendered as in draw.io, via the new `tools/render-groups.py`
+  (mxGraphModel to SVG, with a `--check` drift guard wired into CI)
+
+### Changed
+
+- Size audit: all 276 icons are exactly 40x40 fixed aspect; all 11
+  groups are uniform 160x120 containers
+- READMEs updated for the new counts and the General category framing
+  (14 official categories + 1 vendor-agnostic)
+
 ## [v5.8] - 2026-12-15
 
 ### Changed
