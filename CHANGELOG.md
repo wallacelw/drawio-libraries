@@ -1,5 +1,24 @@
 # Changelog
 
+## [v5.10] - 2026-12-16
+
+### Changed
+
+- **Both installers redesigned for the terminal** — a review-then-confirm
+  flow with aligned step-by-step progress and real numbers throughout
+  (resolved release, tarball size, file counts per directory, per-agent
+  install state):
+  - `tools/install-shapes.sh` shows a plan (download/install/update,
+    existing-installation state) and asks one confirmation before
+    touching anything; `--yes` skips the prompt for automation
+  - `tools/install-agent.sh` lists every detected agent with its skills
+    path and current state (new / already installed) and asks once per
+    agent tool; declined agents are skipped, `--yes` takes all
+- Idempotency re-verified end to end: re-runs refresh in place
+  (byte-identical skill, no duplicate sidebar entries, stale managed
+  entries cleaned); colors degrade when redirected or `NO_COLOR` is
+  set; prompts read `/dev/tty` so they work through `curl | bash`
+
 ## [v5.9] - 2026-12-16
 
 ### Added
