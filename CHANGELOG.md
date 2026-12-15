@@ -1,5 +1,18 @@
 # Changelog
 
+## [v5.12] - 2026-12-16
+
+### Removed
+
+- **`tools/install-agent.sh` deleted** — the draw.io skill install now
+  follows the official documentation instead of a custom script, the
+  same way the agent step points to opencode's own site. Workflow 3
+  step 3 (Skill) links the official draw.io MCP server and plugins
+  documentation (drawio.com/docs/manual/generate/drawio-mcp-server/),
+  which covers every assistant: the draw.io plugin/skill for opencode
+  and Claude Code, the hosted MCP App Server, and the `npx @drawio/mcp`
+  tool server. The workflow picker reads "Editor + agent + one-liner"
+
 ## [v5.11] - 2026-12-16
 
 ### Changed
