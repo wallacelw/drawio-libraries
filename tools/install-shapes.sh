@@ -3,11 +3,13 @@
 # current project, for the Draw.io Integration VS Code extension and
 # for your AI coding agent (opencode, Claude Code, Cursor, ...).
 #
-# It does two things:
-#   1. installs the drawio-shapes/ package into the project (per project)
-#   2. sets up VS Code: the extension (user-level, installed once per
-#      machine — later runs detect it and skip) and this workspace's
-#      .vscode/settings.json + .vscode/extensions.json (per project)
+# It first CHECKS VS Code and reports whether the extension is installed,
+# suggesting the marketplace link if not — it never installs the
+# extension itself. Then it asks for two things:
+#   1. wire up this project for the extension (.vscode/settings.json +
+#      .vscode/extensions.json) — only offered when the extension is
+#      really installed
+#   2. install the drawio-shapes/ package into the project (per project)
 #
 # Version-aware and idempotent — safe to re-run in any project at any
 # time; it detects what is already done and only changes what is needed:
@@ -16,18 +18,19 @@
 #   - every installed file is verified against drawio-shapes/.sha256;
 #     modified or missing files are offered for restore, extra files
 #     are left alone
-#   - VS Code steps that are already done are reported and skipped
+#   - steps that are already done are reported and skipped
 #
 # Usage (from your project root):
 #   curl -fsSL https://raw.githubusercontent.com/wallacelw/drawio-libraries/main/tools/install-shapes.sh | bash
 #
 #   bash install-shapes.sh                  # latest release -> ./drawio-shapes
-#   bash install-shapes.sh --ref v5.13     # pin a tag, branch or commit
-#   bash install-shapes.sh --dir my-shapes # custom install directory
-#   bash install-shapes.sh --yes           # skip the confirmation prompt
+#   bash install-shapes.sh --ref v5.13      # pin a tag, branch or commit
+#   bash install-shapes.sh --dir my-shapes  # custom install directory
+#   bash install-shapes.sh --yes            # skip the confirmation prompts
 #
-# Shows a plan and asks for confirmation before touching anything.
-# No sudo; writes only under the current directory.
+# Shows a plan and asks twice — the wiring first (only when the extension
+# is installed), then the package — before touching anything; --yes
+# skips both prompts. No sudo; writes only under the current directory.
 set -eu
 
 # Deterministic ordering everywhere (sort/comm agree, manifests are
@@ -54,30 +57,33 @@ install-shapes.sh — install the Huawei Cloud draw.io shapes into the
 current project, for the Draw.io Integration VS Code extension and
 for your AI coding agent.
 
-It does two things:
-  1. installs the drawio-shapes/ package into the project (per project):
+It first CHECKS VS Code and reports whether the extension is installed,
+suggesting the marketplace link if not — it never installs the
+extension itself. Then it asks for two things:
+  1. wire up this project for the extension (.vscode/settings.json +
+     .vscode/extensions.json) — only offered when the extension is
+     really installed
+  2. install the drawio-shapes/ package into the project (per project):
      libraries/ (16 draw.io libraries), icons/ (276 SVGs by category),
      groups/ (11 container templates), plus a .version marker and a
      .sha256 integrity manifest
-  2. sets up VS Code: the Draw.io Integration extension (user-level,
-     installed once per machine — later runs detect it and skip) and
-     this workspace's .vscode/settings.json + .vscode/extensions.json
 
 Version-aware and idempotent — safe to re-run in any project at any
 time; it detects what is already done and only changes what is needed:
   - drawio-shapes/ outdated      -> safely upgrades to the latest release
   - files modified or missing     -> offers to restore them (verified
                                     against the .sha256 manifest)
-  - VS Code already configured   -> reported and skipped
+  - steps already done            -> reported and skipped
 
 Usage (from your project root):
   bash install-shapes.sh                  # latest release -> ./drawio-shapes
   bash install-shapes.sh --ref v5.13     # pin a tag, branch or commit
   bash install-shapes.sh --dir my-shapes # custom install directory
-  bash install-shapes.sh --yes           # skip the confirmation prompt
+  bash install-shapes.sh --yes           # skip the confirmation prompts
 
-Shows a plan and asks for confirmation before touching anything.
-No sudo; writes only under the current directory.
+Shows a plan and asks twice — the wiring first (only when the extension
+is installed), then the package — before touching anything; --yes
+skips both prompts. No sudo; writes only under the current directory.
 EOF
 }
 
@@ -363,6 +369,38 @@ else
     end "$REF (pinned via --ref)"
 fi
 
+# --- VS Code check (report only — the script never installs the extension) ----
+VSCODE_CLI="$(command -v code 2>/dev/null || command -v code-insiders 2>/dev/null || true)"
+EXT="no-cli"
+if [ -n "$VSCODE_CLI" ]; then
+    if "$VSCODE_CLI" --list-extensions 2>/dev/null | grep -Eq '^hediet\.vscode-drawio(@|$)'; then
+        EXT="installed"
+    else
+        EXT="missing"
+    fi
+fi
+MARKET="https://marketplace.visualstudio.com/items?itemName=hediet.vscode-drawio"
+
+echo
+sub "  VS Code check (report only — the script never installs the extension):"
+if [ -n "$VSCODE_CLI" ]; then
+    sub "    environment — \`code\` CLI detected"
+else
+    sub "    environment — \`code\` CLI not found (VS Code not detected on PATH)"
+fi
+case "$EXT" in
+    installed)
+        sub "    extension   — hediet.vscode-drawio installed ✓" ;;
+    missing)
+        sub "    extension   — hediet.vscode-drawio NOT installed"
+        sub "    → install it yourself, if you want the editor integration: $MARKET"
+        sub "      (re-run this script after installing it to wire up this workspace)" ;;
+    *)
+        sub "    extension   — cannot check without the \`code\` CLI"
+        sub "    → if you use VS Code, install the extension yourself: $MARKET"
+        sub "      (re-run this script after installing it to wire up this workspace)" ;;
+esac
+
 # --- existing installation: version marker + integrity -------------------------
 INSTALLED=""
 [ -f "$DIR/.version" ] && INSTALLED="$(cat "$DIR/.version")"
@@ -446,17 +484,7 @@ elif [ -f "$DIR/.sha256" ]; then
     PKG_TOTAL=$(wc -l < "$DIR/.sha256" | tr -d ' ')
 fi
 
-# --- VS Code state --------------------------------------------------------------
-VSCODE_CLI="$(command -v code 2>/dev/null || command -v code-insiders 2>/dev/null || true)"
-EXT="no-cli"; EXT_ACT=0
-if [ -n "$VSCODE_CLI" ]; then
-    if "$VSCODE_CLI" --list-extensions 2>/dev/null | grep -Eq '^hediet\.vscode-drawio(@|$)'; then
-        EXT="installed"
-    else
-        EXT="missing"; EXT_ACT=1
-    fi
-fi
-
+# --- workspace wiring status (needs the staged package when updating) -----------
 PY_OK=0
 command -v python3 >/dev/null 2>&1 && PY_OK=1
 SETTINGS="nopython"; WEXP=0; WMISS=0; WSTALE=0; WUSER=0; REC="nopython"
@@ -474,120 +502,153 @@ if [ "$PY_OK" = 1 ]; then
         esac
     done
 fi
-WIRE_ACT=0
-[ "$SETTINGS" = "ok" ] || WIRE_ACT=1
-[ "$REC" = "yes" ] || WIRE_ACT=1
+WIRE_PENDING=0
+[ "$SETTINGS" = "ok" ] || WIRE_PENDING=1
+[ "$REC" = "yes" ] || WIRE_PENDING=1
+# Wiring is offered only when the extension is really installed.
+WIRE_OFFERED=0
+[ "$WIRE_PENDING" = 1 ] && [ "$EXT" = "installed" ] && WIRE_OFFERED=1
+PKG_PENDING=0
+[ "$PKG" != "uptodate" ] && PKG_PENDING=1
 
 # --- nothing to do? ---------------------------------------------------------------
-ACTIONS=0
-[ "$PKG" != "uptodate" ] && ACTIONS=1
-[ "$EXT_ACT" = 1 ] && ACTIONS=1
-[ "$WIRE_ACT" = 1 ] && ACTIONS=1
-if [ "$ACTIONS" = 0 ]; then
+if [ "$PKG_PENDING" = 0 ] && [ "$WIRE_PENDING" = 0 ]; then
     echo
     ok "Everything is up to date — nothing to do."
     if [ "$HAVE_SUM" = 1 ]; then
-        sub "  1) $DIR/ @ $REF — $PKG_TOTAL files verified against .sha256"
+        sub "  $DIR/ @ $REF — $PKG_TOTAL files verified against .sha256"
     else
-        sub "  1) $DIR/ @ $REF (integrity manifest not available)"
+        sub "  $DIR/ @ $REF (integrity manifest not available)"
     fi
-    sub "  2) VS Code — extension installed · settings.json wired"
-    sub "     ($WEXP libraries) · extensions.json recommends hediet.vscode-drawio"
+    sub "  .vscode/settings.json wired ($WEXP libraries) ·"
+    sub "  .vscode/extensions.json recommends hediet.vscode-drawio"
     [ "$EXTRA_N" -gt 0 ] && sub "  note: $EXTRA_N extra file(s) in $DIR/ are not from the package (left alone)"
+    exit 0
+fi
+if [ "$PKG_PENDING" = 0 ] && [ "$WIRE_OFFERED" = 0 ]; then
+    # wiring needed, but the extension is not installed — nothing to prompt
+    echo
+    sub "  1) VS Code wiring — skipped: the extension is not installed (see the check above)"
+    if [ "$HAVE_SUM" = 1 ]; then
+        sub "  2) $DIR/ @ $REF — up to date · $PKG_TOTAL files verified (nothing to do)"
+    else
+        sub "  2) $DIR/ @ $REF — up to date (nothing to do)"
+    fi
+    echo
+    ok "Nothing to do — install the extension and re-run to wire up this workspace."
     exit 0
 fi
 
 # --- plan -------------------------------------------------------------------------
 echo
-hdr "  This script does two things:"
-sub "    1) install the $DIR/ shape package into this project (per project)"
-sub "    2) set up VS Code: the extension (user-level, once per machine)"
-sub "       and this workspace's settings (per project)"
+hdr "  It asks for two things:"
+sub "    1) wire up this project for the extension (.vscode/, per project)"
+sub "    2) install the $DIR/ package into this project (per project)"
 echo
 
+sub "  1) VS Code wiring:"
+if [ "$WIRE_OFFERED" = 1 ]; then
+    case "$SETTINGS" in
+        ok)
+            sub "     .vscode/settings.json — already wired ($WEXP libraries) — nothing to do" ;;
+        absent)
+            sub "     .vscode/settings.json — not configured → will add $WEXP library entries" ;;
+        refresh)
+            sub "     .vscode/settings.json — will refresh: add $WMISS missing, remove $WSTALE stale → $WEXP correct"
+            [ "$WUSER" -gt 0 ] && sub "       (your $WUSER custom entries are kept)" ;;
+        unparsable)
+            sub "     .vscode/settings.json — could not parse → will print a manual snippet" ;;
+        *)
+            sub "     .vscode/settings.json — python3 not found → will print a manual snippet" ;;
+    esac
+    case "$REC" in
+        yes)
+            sub "     .vscode/extensions.json — already recommends hediet.vscode-drawio — nothing to do" ;;
+        no)
+            sub "     .vscode/extensions.json — will recommend hediet.vscode-drawio" ;;
+        *)
+            sub "     .vscode/extensions.json — could not handle automatically → manual" ;;
+    esac
+elif [ "$WIRE_PENDING" = 0 ]; then
+    sub "     already wired ($WEXP libraries) — nothing to do"
+else
+    sub "     skipped — the extension is not installed (see the check above);"
+    sub "     re-run this script after installing it"
+fi
+echo
+
+sub "  2) this project:"
 case "$PKG" in
     new)
-        sub "  1) $DIR/ — new install @ $REF. It will contain:"
+        sub "     $DIR/ — new install @ $REF. It will contain:"
         show_tree "$STAGE"
         ;;
     update)
-        sub "  1) $DIR/ — update ${INSTALLED:-existing install (no version marker)} → $REF:"
+        sub "     $DIR/ — update ${INSTALLED:-existing install (no version marker)} → $REF:"
         if [ -f "$DIR/.sha256" ]; then
-            sub "     $PKG_TOTAL files: $CH_N updated · $AD_N added · $RM_N removed (from the release)"
+            sub "       $PKG_TOTAL files: $CH_N updated · $AD_N added · $RM_N removed (from the release)"
         else
-            sub "     full refresh (previous install has no integrity manifest)"
+            sub "       full refresh (previous install has no integrity manifest)"
         fi
         if [ "$MOD_N" -gt 0 ]; then
-            sub "     ⚠ $MOD_N locally modified file(s) will be reset to the released version:"
-            print_list "$MOD_LIST" "       "
+            sub "       ⚠ $MOD_N locally modified file(s) will be reset to the released version:"
+            print_list "$MOD_LIST" "         "
         fi
-        [ "$MISS_N" -gt 0 ] && sub "     $MISS_N missing file(s) will be restored"
-        [ "$EXTRA_N" -gt 0 ] && sub "     $EXTRA_N extra file(s) not from the package — left alone"
+        [ "$MISS_N" -gt 0 ] && sub "       $MISS_N missing file(s) will be restored"
+        [ "$EXTRA_N" -gt 0 ] && sub "       $EXTRA_N extra file(s) not from the package — left alone"
         show_tree "$STAGE"
         ;;
     repair)
-        sub "  1) $DIR/ @ $REF — up to date, but the integrity check found:"
+        sub "     $DIR/ @ $REF — up to date, but the integrity check found:"
         if [ "$MOD_N" -gt 0 ]; then
-            sub "     ⚠ $MOD_N modified file(s) — will be restored:"
-            print_list "$MOD_LIST" "       "
+            sub "       ⚠ $MOD_N modified file(s) — will be restored:"
+            print_list "$MOD_LIST" "         "
         fi
         if [ "$MISS_N" -gt 0 ]; then
-            sub "     $MISS_N missing file(s) — will be restored:"
-            print_list "$MISS_LIST" "       "
+            sub "       $MISS_N missing file(s) — will be restored:"
+            print_list "$MISS_LIST" "         "
         fi
-        [ "$EXTRA_N" -gt 0 ] && sub "     $EXTRA_N extra file(s) not from the package — left alone"
+        [ "$EXTRA_N" -gt 0 ] && sub "       $EXTRA_N extra file(s) not from the package — left alone"
         ;;
     uptodate)
-        sub "  1) $DIR/ @ $REF — up to date · $PKG_TOTAL files verified (nothing to do)"
+        if [ "$HAVE_SUM" = 1 ]; then
+            sub "     $DIR/ @ $REF — up to date · $PKG_TOTAL files verified (nothing to do)"
+        else
+            sub "     $DIR/ @ $REF — up to date · integrity manifest not available (nothing to do)"
+        fi
         ;;
 esac
 
-echo
-sub "  2) VS Code:"
-if [ "$EXT" = "installed" ]; then
-    sub "     • extension (user-level, done once per machine, then skipped):"
-    sub "       hediet.vscode-drawio — already installed — nothing to do"
-elif [ "$EXT" = "missing" ]; then
-    sub "     • extension (user-level, done once per machine, then skipped):"
-    sub "       hediet.vscode-drawio — not installed → will install via the \`code\` CLI"
-else
-    sub "     • extension (user-level, done once per machine, then skipped):"
-    sub "       \`code\` CLI not found — will only add the workspace recommendation;"
-    sub "       install the extension from the VS Code marketplace once"
-fi
-sub "     • this workspace (per project):"
-case "$SETTINGS" in
-    ok)
-        sub "       .vscode/settings.json — already wired ($WEXP libraries) — nothing to do" ;;
-    absent)
-        sub "       .vscode/settings.json — not configured → will add $WEXP library entries" ;;
-    refresh)
-        sub "       .vscode/settings.json — will refresh: add $WMISS missing, remove $WSTALE stale → $WEXP correct"
-        [ "$WUSER" -gt 0 ] && sub "       (your $WUSER custom entries are kept)" ;;
-    unparsable)
-        sub "       .vscode/settings.json — could not parse → will print a manual snippet" ;;
-    *)
-        sub "       .vscode/settings.json — python3 not found → will print a manual snippet" ;;
-esac
-case "$REC" in
-    yes)
-        sub "       .vscode/extensions.json — already recommends hediet.vscode-drawio — nothing to do" ;;
-    no)
-        sub "       .vscode/extensions.json — will recommend hediet.vscode-drawio" ;;
-    *)
-        sub "       .vscode/extensions.json — could not handle automatically → manual" ;;
-esac
-
-echo
-if [ -z "$YES" ]; then
-    confirm "Proceed?" || { echo; echo "Aborted — nothing was changed."; exit 1; }
+# --- prompt 1: wiring (only when the extension is really installed) ---------------
+DO_WIRE=0
+WIRE_DEFERRED=0
+if [ "$WIRE_OFFERED" = 1 ]; then
     echo
+    if [ -n "$YES" ] || confirm "Wire up VS Code for this project? (.vscode/settings.json + .vscode/extensions.json)"; then
+        DO_WIRE=1
+    else
+        sub "  Skipped — .vscode/ left unchanged."
+    fi
 fi
 
-# --- apply 1) the package -----------------------------------------------------------
-if [ "$PKG" != "uptodate" ]; then
+# --- prompt 2: the package ----------------------------------------------------------
+DO_PROJ=0
+if [ "$PKG_PENDING" = 1 ]; then
     echo
-    hdr "  1) $DIR/"
+    case "$PKG" in
+        new)     Q="Install $DIR/ @ $REF into this project?" ;;
+        update)  Q="Update $DIR/ to $REF in this project?" ;;
+        repair)  Q="Restore the modified/missing $DIR/ files in this project?" ;;
+    esac
+    if [ -n "$YES" ] || confirm "$Q"; then
+        DO_PROJ=1
+    else
+        sub "  Skipped — $DIR/ left unchanged."
+    fi
+fi
+
+# --- apply: package first, then wiring ----------------------------------------------
+if [ "$DO_PROJ" = 1 ]; then
     case "$PKG" in
         new)
             begin "  Installing"
@@ -632,25 +693,8 @@ if [ "$PKG" != "uptodate" ]; then
         end "$PKG_TOTAL files OK"
     fi
 fi
-
-# --- apply 2) VS Code ------------------------------------------------------------------
-if [ "$EXT_ACT" = 1 ] || [ "$WIRE_ACT" = 1 ]; then
-    echo
-    hdr "  2) VS Code"
-    if [ "$EXT" = "installed" ]; then
-        begin "  Extension"
-        end "hediet.vscode-drawio already installed — skipped (done once per machine)"
-    elif [ "$EXT" = "missing" ]; then
-        begin "  Extension"
-        if "$VSCODE_CLI" --install-extension hediet.vscode-drawio >/dev/null 2>&1; then
-            end "hediet.vscode-drawio installed (user-level — done once per machine; later runs skip)"
-        else
-            echo
-            echo "  warning: the \`code\` CLI could not install hediet.vscode-drawio —" >&2
-            echo "  install it from the VS Code marketplace once" >&2
-        fi
-    fi
-    if [ "$WIRE_ACT" = 1 ]; then
+if [ "$DO_WIRE" = 1 ]; then
+    if [ "$PKG_PENDING" = 0 ] || [ "$DO_PROJ" = 1 ]; then
         begin "  Wiring workspace"
         if [ "$PY_OK" = 1 ]; then
             WIRE="$(python3 "$TMP/wire.py" "$DIR" apply "$DIR")"
@@ -670,14 +714,55 @@ if [ "$EXT_ACT" = 1 ] || [ "$WIRE_ACT" = 1 ]; then
             echo "and add \"hediet.vscode-drawio\" to .vscode/extensions.json recommendations." >&2
             end "manual (snippet above)"
         fi
+    else
+        sub "  Wiring deferred — $DIR/ was not installed; re-run and install the"
+        sub "  files to complete the VS Code wiring."
+        WIRE_DEFERRED=1
     fi
 fi
 
 # --- done ------------------------------------------------------------------------------
+APPLIED=0
+[ "$DO_PROJ" = 1 ] && APPLIED=1
+[ "$DO_WIRE" = 1 ] && [ "$WIRE_DEFERRED" = 0 ] && APPLIED=1
+if [ "$APPLIED" != 1 ]; then
+    echo
+    echo "Aborted — nothing was changed."
+    exit 1
+fi
+
 echo
 ok "Done — $REPO@$REF"
+if [ "$EXT" = "installed" ]; then
+    if [ "$DO_WIRE" = 1 ] && [ "$WIRE_DEFERRED" = 0 ]; then
+        sub "  VS Code — extension installed · workspace wired"
+    elif [ "$WIRE_DEFERRED" = 1 ]; then
+        sub "  VS Code — extension installed · wiring deferred (re-run after installing $DIR/)"
+    elif [ "$WIRE_OFFERED" = 1 ]; then
+        sub "  VS Code — extension installed · wiring skipped (declined)"
+    else
+        sub "  VS Code — extension installed · workspace already wired"
+    fi
+elif [ "$EXT" = "missing" ]; then
+    sub "  VS Code — extension NOT installed (install it yourself: $MARKET); wiring skipped"
+else
+    sub "  VS Code — not detected (no \`code\` CLI); wiring skipped — $MARKET"
+fi
+if [ "$DO_PROJ" = 1 ]; then
+    if [ "$PKG_TOTAL" -gt 0 ]; then
+        sub "  $DIR/ @ $REF — $PKG_TOTAL files verified"
+    else
+        sub "  $DIR/ @ $REF — installed"
+    fi
+    if [ "$DO_WIRE" = 1 ] && [ "$WIRE_DEFERRED" = 0 ]; then
+        sub "     reload the VS Code window; the HWC groups appear in the shapes sidebar"
+    fi
+    sub "     your agent finds the shapes under $DIR/"
+elif [ "$PKG_PENDING" = 0 ]; then
+    sub "  $DIR/ — already up to date"
+else
+    sub "  $DIR/ — not changed (skipped)"
+fi
 sub "  Re-run this script any time, in any project: it detects the installed"
 sub "  version, updates when a newer release exists, restores modified or"
 sub "  missing files, and skips what is already done."
-sub "  Reload the VS Code window; the HWC groups appear in the shapes sidebar,"
-sub "  and your agent finds the shapes under $DIR/."

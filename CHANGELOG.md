@@ -1,5 +1,27 @@
 # Changelog
 
+## [v5.14] - 2026-12-16
+
+### Changed
+
+- **`tools/install-shapes.sh` realigned around check → two prompts**:
+  - the script CHECKS VS Code first and reports whether the
+    environment has the `code` CLI and whether the Draw.io
+    Integration extension is installed; when it is not, it prints
+    the marketplace link so you can install it yourself — the
+    script never installs the extension (the v5.13
+    `code --install-extension` step is gone)
+  - prompt 1 is the workspace wiring (.vscode/settings.json +
+    .vscode/extensions.json) and appears ONLY when the extension is
+    really installed; otherwise the wiring step is skipped entirely
+    with the suggestion above
+  - prompt 2 is the drawio-shapes/ package (install / update /
+    restore wording per detected state), after the version and
+    integrity comparison
+  - each prompt is accepted or refused independently; wiring
+    accepted + package declined defers the wiring with a note, so
+    settings never point at missing files
+
 ## [v5.13] - 2026-12-16
 
 ### Changed

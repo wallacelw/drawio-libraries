@@ -34,7 +34,7 @@ Abra o [app.diagrams.net](https://app.diagrams.net) com **todas as 16
 bibliotecas carregadas de uma vez** — cada categoria aparece como seu próprio
 grupo no painel **Formas** à esquerda. Nada para baixar ou descompactar:
 
-[**Adicionar todas as bibliotecas ao draw.io**](https://app.diagrams.net/?splash=0&libs=0&clibs=Uhttps%3A%2F%2Fraw.githubusercontent.com%2Fwallacelw%2Fdrawio-libraries%2Fv5.13%2Flibraries%2FHWC%20AI.xml;Uhttps%3A%2F%2Fraw.githubusercontent.com%2Fwallacelw%2Fdrawio-libraries%2Fv5.13%2Flibraries%2FHWC%20Analytics.xml;Uhttps%3A%2F%2Fraw.githubusercontent.com%2Fwallacelw%2Fdrawio-libraries%2Fv5.13%2Flibraries%2FHWC%20Business%20Applications.xml;Uhttps%3A%2F%2Fraw.githubusercontent.com%2Fwallacelw%2Fdrawio-libraries%2Fv5.13%2Flibraries%2FHWC%20Compute.xml;Uhttps%3A%2F%2Fraw.githubusercontent.com%2Fwallacelw%2Fdrawio-libraries%2Fv5.13%2Flibraries%2FHWC%20Containers%20%26%20Middleware.xml;Uhttps%3A%2F%2Fraw.githubusercontent.com%2Fwallacelw%2Fdrawio-libraries%2Fv5.13%2Flibraries%2FHWC%20Content%20Delivery%20%26%20Edge%20Computing.xml;Uhttps%3A%2F%2Fraw.githubusercontent.com%2Fwallacelw%2Fdrawio-libraries%2Fv5.13%2Flibraries%2FHWC%20Databases.xml;Uhttps%3A%2F%2Fraw.githubusercontent.com%2Fwallacelw%2Fdrawio-libraries%2Fv5.13%2Flibraries%2FHWC%20Developer%20Services.xml;Uhttps%3A%2F%2Fraw.githubusercontent.com%2Fwallacelw%2Fdrawio-libraries%2Fv5.13%2Flibraries%2FHWC%20General.xml;Uhttps%3A%2F%2Fraw.githubusercontent.com%2Fwallacelw%2Fdrawio-libraries%2Fv5.13%2Flibraries%2FHWC%20Groups.xml;Uhttps%3A%2F%2Fraw.githubusercontent.com%2Fwallacelw%2Fdrawio-libraries%2Fv5.13%2Flibraries%2FHWC%20Huawei%20Cloud%20Stack.xml;Uhttps%3A%2F%2Fraw.githubusercontent.com%2Fwallacelw%2Fdrawio-libraries%2Fv5.13%2Flibraries%2FHWC%20Media%20Services.xml;Uhttps%3A%2F%2Fraw.githubusercontent.com%2Fwallacelw%2Fdrawio-libraries%2Fv5.13%2Flibraries%2FHWC%20Migration%20%26%20O%26M%20Management.xml;Uhttps%3A%2F%2Fraw.githubusercontent.com%2Fwallacelw%2Fdrawio-libraries%2Fv5.13%2Flibraries%2FHWC%20Networking.xml;Uhttps%3A%2F%2Fraw.githubusercontent.com%2Fwallacelw%2Fdrawio-libraries%2Fv5.13%2Flibraries%2FHWC%20Security.xml;Uhttps%3A%2F%2Fraw.githubusercontent.com%2Fwallacelw%2Fdrawio-libraries%2Fv5.13%2Flibraries%2FHWC%20Storage.xml)
+[**Adicionar todas as bibliotecas ao draw.io**](https://app.diagrams.net/?splash=0&libs=0&clibs=Uhttps%3A%2F%2Fraw.githubusercontent.com%2Fwallacelw%2Fdrawio-libraries%2Fv5.14%2Flibraries%2FHWC%20AI.xml;Uhttps%3A%2F%2Fraw.githubusercontent.com%2Fwallacelw%2Fdrawio-libraries%2Fv5.14%2Flibraries%2FHWC%20Analytics.xml;Uhttps%3A%2F%2Fraw.githubusercontent.com%2Fwallacelw%2Fdrawio-libraries%2Fv5.14%2Flibraries%2FHWC%20Business%20Applications.xml;Uhttps%3A%2F%2Fraw.githubusercontent.com%2Fwallacelw%2Fdrawio-libraries%2Fv5.14%2Flibraries%2FHWC%20Compute.xml;Uhttps%3A%2F%2Fraw.githubusercontent.com%2Fwallacelw%2Fdrawio-libraries%2Fv5.14%2Flibraries%2FHWC%20Containers%20%26%20Middleware.xml;Uhttps%3A%2F%2Fraw.githubusercontent.com%2Fwallacelw%2Fdrawio-libraries%2Fv5.14%2Flibraries%2FHWC%20Content%20Delivery%20%26%20Edge%20Computing.xml;Uhttps%3A%2F%2Fraw.githubusercontent.com%2Fwallacelw%2Fdrawio-libraries%2Fv5.14%2Flibraries%2FHWC%20Databases.xml;Uhttps%3A%2F%2Fraw.githubusercontent.com%2Fwallacelw%2Fdrawio-libraries%2Fv5.14%2Flibraries%2FHWC%20Developer%20Services.xml;Uhttps%3A%2F%2Fraw.githubusercontent.com%2Fwallacelw%2Fdrawio-libraries%2Fv5.14%2Flibraries%2FHWC%20General.xml;Uhttps%3A%2F%2Fraw.githubusercontent.com%2Fwallacelw%2Fdrawio-libraries%2Fv5.14%2Flibraries%2FHWC%20Groups.xml;Uhttps%3A%2F%2Fraw.githubusercontent.com%2Fwallacelw%2Fdrawio-libraries%2Fv5.14%2Flibraries%2FHWC%20Huawei%20Cloud%20Stack.xml;Uhttps%3A%2F%2Fraw.githubusercontent.com%2Fwallacelw%2Fdrawio-libraries%2Fv5.14%2Flibraries%2FHWC%20Media%20Services.xml;Uhttps%3A%2F%2Fraw.githubusercontent.com%2Fwallacelw%2Fdrawio-libraries%2Fv5.14%2Flibraries%2FHWC%20Migration%20%26%20O%26M%20Management.xml;Uhttps%3A%2F%2Fraw.githubusercontent.com%2Fwallacelw%2Fdrawio-libraries%2Fv5.14%2Flibraries%2FHWC%20Networking.xml;Uhttps%3A%2F%2Fraw.githubusercontent.com%2Fwallacelw%2Fdrawio-libraries%2Fv5.14%2Flibraries%2FHWC%20Security.xml;Uhttps%3A%2F%2Fraw.githubusercontent.com%2Fwallacelw%2Fdrawio-libraries%2Fv5.14%2Flibraries%2FHWC%20Storage.xml)
 
 O link carrega as bibliotecas direto do [GitHub](https://github.com/wallacelw/drawio-libraries)
 fixadas na tag da versão mais recente, então ele sempre serve a versão
@@ -95,11 +95,20 @@ editor e o agente são ferramentas separadas que se encontram no arquivo
    curl -fsSL https://raw.githubusercontent.com/wallacelw/drawio-libraries/main/tools/install-shapes.sh | bash
    ```
 
-   O script faz duas coisas, diz isso de cara, mostra a árvore
-   completa de `drawio-shapes/` e pede uma confirmação antes de
-   escrever qualquer coisa (`--yes` pula o prompt para automação):
+   O script primeiro **verifica o VS Code** e informa se a extensão
+   [Draw.io Integration](https://marketplace.visualstudio.com/items?itemName=hediet.vscode-drawio)
+   está instalada — se não, aponta para o marketplace (ele nunca
+   instala a extensão). Depois mostra a árvore completa de
+   `drawio-shapes/` e pede duas confirmações antes de escrever
+   qualquer coisa (`--yes` pula ambas para automação):
 
-   1. **`drawio-shapes/` neste projeto** (por projeto):
+   1. **Configurar o VS Code para este projeto** — oferecido somente
+      quando a extensão está realmente instalada:
+      `.vscode/settings.json` (`hediet.vscode-drawio.customLibraries`
+      — cada categoria aparece como seu próprio grupo na barra de
+      formas) e `.vscode/extensions.json`.
+
+   2. **Instalar `drawio-shapes/` neste projeto** (por projeto):
 
       - `libraries/` — as 16 bibliotecas draw.io
       - `icons/<Categoria>/<Serviço>.svg` — os 276 SVGs puros que seu
@@ -109,23 +118,15 @@ editor e o agente são ferramentas separadas que se encontram no arquivo
       - `.version` + `.sha256` — marcadores usados para atualização e
         verificação de integridade
 
-   2. **VS Code** — a extensão
-      [Draw.io Integration](https://marketplace.visualstudio.com/items?itemName=hediet.vscode-drawio),
-      instalada uma vez por máquina via CLI `code` (execuções
-      seguintes detectam e pulam), mais o
-      `.vscode/settings.json` do workspace
-      (`hediet.vscode-drawio.customLibraries` — cada categoria aparece
-      como seu próprio grupo na barra de formas) e o
-      `.vscode/extensions.json`.
-
+   Cada prompt pode ser aceito ou recusado de forma independente.
    Executar de novo tem consciência de versão e é idempotente, em
    qualquer projeto: detecta a versão instalada e atualiza quando
    existe um release mais novo, verifica cada arquivo contra o
    `.sha256` e restaura arquivos modificados ou ausentes (arquivos
-   extras são preservados), e pula as etapas do VS Code que já estão
-   prontas — execuções atualizadas terminam com "nada a fazer".
-   `--ref <tag>` fixa uma versão, `--dir <nome>` muda o diretório de
-   instalação. Sem sudo; escreve apenas dentro do seu projeto.
+   extras são preservados), e pula o que já está pronto — execuções
+   atualizadas terminam com "nada a fazer". `--ref <tag>` fixa uma
+   versão, `--dir <nome>` muda o diretório de instalação. Sem sudo;
+   escreve apenas dentro do seu projeto.
 
 ### Usando
 
