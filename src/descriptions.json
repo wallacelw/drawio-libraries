@@ -27,7 +27,7 @@
     "Long Audio Transcription (ASRC)": "Transcribes long audio recordings into text",
     "ModelArts": "Build, train, and deploy machine learning models quickly and easily",
     "ModelArts Studio (MaaS)": "Ultimate Performance, Intuitive Tokens Service",
-    "ModelArts Versatile": "Multimodal model development on ModelArts",
+    "AgentArts": "Multimodal model development on ModelArts",
     "Moderation": "Detect inappropriate content in images, text, and videos",
     "Moderation (Image)": "Screens images for unwanted content",
     "Moderation (Text)": "Screens text for spam, abuse, and policy violations",

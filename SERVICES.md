@@ -20,6 +20,7 @@ Jump to a category:
 
 | Icon | Service | Description |
 |---|---|---|
+| <img src="src/icons/AI/AgentArts.svg" width="24" height="24" alt="AgentArts" /> | **AgentArts** | Multimodal model development on ModelArts |
 | <img src="src/icons/AI/Automatic%20Speech%20Recognition%20%28ASR%29.svg" width="24" height="24" alt="Automatic Speech Recognition (ASR)" /> | **Automatic Speech Recognition (ASR)** | Convert short audio files (up to a minute long) into text |
 | <img src="src/icons/AI/Card%20OCR.svg" width="24" height="24" alt="Card OCR" /> | **Card OCR** | Recognizes ID cards, bank cards, and other card documents |
 | <img src="src/icons/AI/Celebrity%20Recognition%20%28ROC%29.svg" width="24" height="24" alt="Celebrity Recognition (ROC)" /> | **Celebrity Recognition (ROC)** | Identifies well-known people in images |
@@ -47,7 +48,6 @@ Jump to a category:
 | <img src="src/icons/AI/Long%20Audio%20Transcription%20%28ASRC%29.svg" width="24" height="24" alt="Long Audio Transcription (ASRC)" /> | **Long Audio Transcription (ASRC)** | Transcribes long audio recordings into text |
 | <img src="src/icons/AI/ModelArts.svg" width="24" height="24" alt="ModelArts" /> | **ModelArts** | Build, train, and deploy machine learning models quickly and easily |
 | <img src="src/icons/AI/ModelArts%20Studio%20%28MaaS%29.svg" width="24" height="24" alt="ModelArts Studio (MaaS)" /> | **ModelArts Studio (MaaS)** | Ultimate Performance, Intuitive Tokens Service |
-| <img src="src/icons/AI/ModelArts%20Versatile.svg" width="24" height="24" alt="ModelArts Versatile" /> | **ModelArts Versatile** | Multimodal model development on ModelArts |
 | <img src="src/icons/AI/Moderation.svg" width="24" height="24" alt="Moderation" /> | **Moderation** | Detect inappropriate content in images, text, and videos |
 | <img src="src/icons/AI/Moderation%20%28Image%29.svg" width="24" height="24" alt="Moderation (Image)" /> | **Moderation (Image)** | Screens images for unwanted content |
 | <img src="src/icons/AI/Moderation%20%28Text%29.svg" width="24" height="24" alt="Moderation (Text)" /> | **Moderation (Text)** | Screens text for spam, abuse, and policy violations |

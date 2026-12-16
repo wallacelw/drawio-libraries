@@ -8,6 +8,13 @@
   "categories": {
     "AI": [
       {
+        "title": "AgentArts",
+        "file": "AgentArts.svg",
+        "w": 40.0,
+        "h": 40,
+        "aspect": "fixed"
+      },
+      {
         "title": "Automatic Speech Recognition (ASR)",
         "file": "Automatic Speech Recognition (ASR).svg",
         "w": 40.0,
@@ -192,13 +199,6 @@
       {
         "title": "ModelArts Studio (MaaS)",
         "file": "ModelArts Studio (MaaS).svg",
-        "w": 40.0,
-        "h": 40,
-        "aspect": "fixed"
-      },
-      {
-        "title": "ModelArts Versatile",
-        "file": "ModelArts Versatile.svg",
         "w": 40.0,
         "h": 40,
         "aspect": "fixed"

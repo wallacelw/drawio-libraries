@@ -1,5 +1,16 @@
 # Changelog
 
+## [v5.15] - 2026-12-17
+
+### Changed
+
+- **ModelArts Versatile renamed to AgentArts** (AI category): Huawei
+  Cloud upgraded and renamed the platform in February 2026 — same logo
+  artwork and description, new name. The icon file
+  (`src/icons/AI/AgentArts.svg`), the library entry and the SERVICES.md
+  row now use the AgentArts name; existing installs pick this up as a
+  normal update (1 file added, 1 removed).
+
 ## [v5.14] - 2026-12-16
 
 ### Changed
