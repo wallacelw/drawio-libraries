@@ -64,7 +64,7 @@ extension itself. Then it asks for two things:
      .vscode/extensions.json) — only offered when the extension is
      really installed
   2. install the drawio-shapes/ package into the project (per project):
-     libraries/ (16 draw.io libraries), icons/ (276 SVGs by category),
+     libraries/ (16 draw.io libraries), icons/ (240 SVGs by category),
      groups/ (11 container templates), plus a .version marker and a
      .sha256 integrity manifest
 
@@ -370,33 +370,64 @@ else
 fi
 
 # --- VS Code check (report only — the script never installs the extension) ----
-VSCODE_CLI="$(command -v code 2>/dev/null || command -v code-insiders 2>/dev/null || true)"
-EXT="no-cli"
-if [ -n "$VSCODE_CLI" ]; then
-    if "$VSCODE_CLI" --list-extensions 2>/dev/null | grep -Eq '^hediet\.vscode-drawio(@|$)'; then
-        EXT="installed"
-    else
-        EXT="missing"
+# Detection tries two paths; a miss on one is not a verdict:
+#   1. every VS Code-family CLI on PATH (code, code-insiders, codium,
+#      cursor, code-oss) via --list-extensions — lists the default
+#      profile only
+#   2. the extensions directories on disk (~/.vscode/extensions, ...) —
+#      catches installs no CLI can see: no CLI on PATH (macOS without
+#      the "Install 'code' command" step, tarball installs), extensions
+#      under a non-default profile, or the extension living in a second
+#      editor (e.g. Insiders) while a different CLI answers first
+EXT="missing"
+EXT_VIA=""
+CLIS=""
+EXT_DIRS=""
+for cli in code code-insiders codium cursor code-oss; do
+    command -v "$cli" >/dev/null 2>&1 || continue
+    CLIS="${CLIS:+$CLIS, }$cli"
+    if [ -z "$EXT_VIA" ]; then
+        if "$cli" --list-extensions 2>/dev/null | grep -Eqi '^hediet\.vscode-drawio(@|$)'; then
+            EXT_VIA="$cli --list-extensions"
+        fi
     fi
+done
+for d in "$HOME/.vscode/extensions" "$HOME/.vscode-insiders/extensions" \
+         "$HOME/.vscode-oss/extensions" "$HOME/.vscode-server/extensions" \
+         "$HOME/.cursor/extensions"; do
+    [ -d "$d" ] || continue
+    EXT_DIRS="${EXT_DIRS:+$EXT_DIRS }$d"
+    if [ -z "$EXT_VIA" ]; then
+        for p in "$d"/hediet.vscode-drawio-*; do
+            if [ -e "$p" ]; then EXT_VIA="$d"; break; fi
+        done
+    fi
+done
+if [ -n "$EXT_VIA" ]; then
+    EXT="installed"
+elif [ -z "$CLIS" ] && [ -z "$EXT_DIRS" ]; then
+    EXT="no-vscode"
 fi
 MARKET="https://marketplace.visualstudio.com/items?itemName=hediet.vscode-drawio"
 
 echo
 sub "  VS Code check (report only — the script never installs the extension):"
-if [ -n "$VSCODE_CLI" ]; then
-    sub "    environment — \`code\` CLI detected"
+if [ -n "$CLIS" ]; then
+    sub "    environment — VS Code CLI on PATH: $CLIS"
+elif [ -n "$EXT_DIRS" ]; then
+    sub "    environment — no VS Code CLI on PATH; extensions dir(s) found: $EXT_DIRS"
 else
-    sub "    environment — \`code\` CLI not found (VS Code not detected on PATH)"
+    sub "    environment — VS Code not detected (no CLI on PATH, no extensions dir)"
 fi
 case "$EXT" in
     installed)
-        sub "    extension   — hediet.vscode-drawio installed ✓" ;;
+        sub "    extension   — hediet.vscode-drawio installed ✓ (detected via $EXT_VIA)" ;;
     missing)
         sub "    extension   — hediet.vscode-drawio NOT installed"
         sub "    → install it yourself, if you want the editor integration: $MARKET"
         sub "      (re-run this script after installing it to wire up this workspace)" ;;
     *)
-        sub "    extension   — cannot check without the \`code\` CLI"
+        sub "    extension   — cannot check (no VS Code CLI, no extensions dir)"
         sub "    → if you use VS Code, install the extension yourself: $MARKET"
         sub "      (re-run this script after installing it to wire up this workspace)" ;;
 esac
@@ -746,7 +777,7 @@ if [ "$EXT" = "installed" ]; then
 elif [ "$EXT" = "missing" ]; then
     sub "  VS Code — extension NOT installed (install it yourself: $MARKET); wiring skipped"
 else
-    sub "  VS Code — not detected (no \`code\` CLI); wiring skipped — $MARKET"
+    sub "  VS Code — not detected (no CLI on PATH, no extensions dir); wiring skipped — $MARKET"
 fi
 if [ "$DO_PROJ" = 1 ]; then
     if [ "$PKG_TOTAL" -gt 0 ]; then

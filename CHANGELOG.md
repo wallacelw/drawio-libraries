@@ -1,5 +1,33 @@
 # Changelog
 
+## [v5.18] - 2026-12-18
+
+### Fixed
+
+- **Draw.io Integration extension detection** in
+  `tools/install-shapes.sh` — the check previously trusted a single
+  `code --list-extensions` call (falling back to `code-insiders` only
+  when `code` was absent), so a machine that clearly had the extension
+  could still be reported as "NOT installed" or "cannot check". The
+  check now:
+  - queries **every** VS Code-family CLI on PATH (`code`,
+    `code-insiders`, `codium`, `cursor`, `code-oss`) — an extension
+    living in a second editor is no longer missed;
+  - falls back to the **extensions directories on disk**
+    (`~/.vscode/extensions`, `~/.vscode-insiders`,
+    `~/.vscode-oss`, `~/.vscode-server`, `~/.cursor`) — catches
+    installs no CLI can see: no CLI on PATH (macOS without the
+    "Install 'code' command" step), and extensions installed under a
+    non-default VS Code profile;
+  - reports **how** the extension was detected (which CLI or which
+    directory), so the verdict is verifiable at a glance.
+  The workspace-wiring prompt still opens only when the extension is
+  detected — which now actually happens when it is installed.
+
+### Changed
+
+- usage text: stale "276 SVGs" count corrected to 240.
+
 ## [v5.17] - 2026-12-18
 
 ### Changed
