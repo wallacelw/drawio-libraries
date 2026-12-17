@@ -1,5 +1,16 @@
 # Changelog
 
+## [v5.17] - 2026-12-18
+
+### Changed
+
+- **Tag Management Service (TMS) icon corrected** to the product icon
+  the docs portal actually shows on the TMS pages
+  (`new-product-icon/tongyong.svg`, the rounded orange-red tile with
+  white glyph) — v5.16 had shipped the icon-font glyph extracted from
+  the docs portal font. Same official source family, now the exact
+  asset the page renders.
+
 ## [v5.16] - 2026-12-18
 
 Catalog-accuracy audit: every shape checked against the official
