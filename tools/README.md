@@ -9,7 +9,9 @@ The `libraries/*.xml` draw.io libraries are generated from the `src/` source tre
    ```
 
 2. **Edit** icons/groups by changing files under `src/icons/` or `src/groups/`
-   and updating `src/manifest.json` / `src/groups/manifest.json` as needed.
+   and updating `src/manifest.json` / `src/groups/manifest.json` as needed
+   (plus `src/descriptions.json` and `src/sources.json` for the catalog
+   text and official source links).
 
 3. **Rebuild** every `libraries/*.xml` library from `src/`:
 

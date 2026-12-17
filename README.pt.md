@@ -34,7 +34,7 @@ Abra o [app.diagrams.net](https://app.diagrams.net) com **todas as 16
 bibliotecas carregadas de uma vez** — cada categoria aparece como seu próprio
 grupo no painel **Formas** à esquerda. Nada para baixar ou descompactar:
 
-[**Adicionar todas as bibliotecas ao draw.io**](https://app.diagrams.net/?splash=0&libs=0&clibs=Uhttps%3A%2F%2Fraw.githubusercontent.com%2Fwallacelw%2Fdrawio-libraries%2Fv5.15%2Flibraries%2FHWC%20AI.xml;Uhttps%3A%2F%2Fraw.githubusercontent.com%2Fwallacelw%2Fdrawio-libraries%2Fv5.15%2Flibraries%2FHWC%20Analytics.xml;Uhttps%3A%2F%2Fraw.githubusercontent.com%2Fwallacelw%2Fdrawio-libraries%2Fv5.15%2Flibraries%2FHWC%20Business%20Applications.xml;Uhttps%3A%2F%2Fraw.githubusercontent.com%2Fwallacelw%2Fdrawio-libraries%2Fv5.15%2Flibraries%2FHWC%20Compute.xml;Uhttps%3A%2F%2Fraw.githubusercontent.com%2Fwallacelw%2Fdrawio-libraries%2Fv5.15%2Flibraries%2FHWC%20Containers%20%26%20Middleware.xml;Uhttps%3A%2F%2Fraw.githubusercontent.com%2Fwallacelw%2Fdrawio-libraries%2Fv5.15%2Flibraries%2FHWC%20Content%20Delivery%20%26%20Edge%20Computing.xml;Uhttps%3A%2F%2Fraw.githubusercontent.com%2Fwallacelw%2Fdrawio-libraries%2Fv5.15%2Flibraries%2FHWC%20Databases.xml;Uhttps%3A%2F%2Fraw.githubusercontent.com%2Fwallacelw%2Fdrawio-libraries%2Fv5.15%2Flibraries%2FHWC%20Developer%20Services.xml;Uhttps%3A%2F%2Fraw.githubusercontent.com%2Fwallacelw%2Fdrawio-libraries%2Fv5.15%2Flibraries%2FHWC%20General.xml;Uhttps%3A%2F%2Fraw.githubusercontent.com%2Fwallacelw%2Fdrawio-libraries%2Fv5.15%2Flibraries%2FHWC%20Groups.xml;Uhttps%3A%2F%2Fraw.githubusercontent.com%2Fwallacelw%2Fdrawio-libraries%2Fv5.15%2Flibraries%2FHWC%20Huawei%20Cloud%20Stack.xml;Uhttps%3A%2F%2Fraw.githubusercontent.com%2Fwallacelw%2Fdrawio-libraries%2Fv5.15%2Flibraries%2FHWC%20Media%20Services.xml;Uhttps%3A%2F%2Fraw.githubusercontent.com%2Fwallacelw%2Fdrawio-libraries%2Fv5.15%2Flibraries%2FHWC%20Migration%20%26%20O%26M%20Management.xml;Uhttps%3A%2F%2Fraw.githubusercontent.com%2Fwallacelw%2Fdrawio-libraries%2Fv5.15%2Flibraries%2FHWC%20Networking.xml;Uhttps%3A%2F%2Fraw.githubusercontent.com%2Fwallacelw%2Fdrawio-libraries%2Fv5.15%2Flibraries%2FHWC%20Security.xml;Uhttps%3A%2F%2Fraw.githubusercontent.com%2Fwallacelw%2Fdrawio-libraries%2Fv5.15%2Flibraries%2FHWC%20Storage.xml)
+[**Adicionar todas as bibliotecas ao draw.io**](https://app.diagrams.net/?splash=0&libs=0&clibs=Uhttps%3A%2F%2Fraw.githubusercontent.com%2Fwallacelw%2Fdrawio-libraries%2Fv5.16%2Flibraries%2FHWC%20AI.xml;Uhttps%3A%2F%2Fraw.githubusercontent.com%2Fwallacelw%2Fdrawio-libraries%2Fv5.16%2Flibraries%2FHWC%20Analytics.xml;Uhttps%3A%2F%2Fraw.githubusercontent.com%2Fwallacelw%2Fdrawio-libraries%2Fv5.16%2Flibraries%2FHWC%20Business%20Applications.xml;Uhttps%3A%2F%2Fraw.githubusercontent.com%2Fwallacelw%2Fdrawio-libraries%2Fv5.16%2Flibraries%2FHWC%20Compute.xml;Uhttps%3A%2F%2Fraw.githubusercontent.com%2Fwallacelw%2Fdrawio-libraries%2Fv5.16%2Flibraries%2FHWC%20Containers%20%26%20Middleware.xml;Uhttps%3A%2F%2Fraw.githubusercontent.com%2Fwallacelw%2Fdrawio-libraries%2Fv5.16%2Flibraries%2FHWC%20Content%20Delivery%20%26%20Edge%20Computing.xml;Uhttps%3A%2F%2Fraw.githubusercontent.com%2Fwallacelw%2Fdrawio-libraries%2Fv5.16%2Flibraries%2FHWC%20Databases.xml;Uhttps%3A%2F%2Fraw.githubusercontent.com%2Fwallacelw%2Fdrawio-libraries%2Fv5.16%2Flibraries%2FHWC%20Developer%20Services.xml;Uhttps%3A%2F%2Fraw.githubusercontent.com%2Fwallacelw%2Fdrawio-libraries%2Fv5.16%2Flibraries%2FHWC%20General.xml;Uhttps%3A%2F%2Fraw.githubusercontent.com%2Fwallacelw%2Fdrawio-libraries%2Fv5.16%2Flibraries%2FHWC%20Groups.xml;Uhttps%3A%2F%2Fraw.githubusercontent.com%2Fwallacelw%2Fdrawio-libraries%2Fv5.16%2Flibraries%2FHWC%20Huawei%20Cloud%20Stack.xml;Uhttps%3A%2F%2Fraw.githubusercontent.com%2Fwallacelw%2Fdrawio-libraries%2Fv5.16%2Flibraries%2FHWC%20Media%20Services.xml;Uhttps%3A%2F%2Fraw.githubusercontent.com%2Fwallacelw%2Fdrawio-libraries%2Fv5.16%2Flibraries%2FHWC%20Migration%20%26%20O%26M%20Management.xml;Uhttps%3A%2F%2Fraw.githubusercontent.com%2Fwallacelw%2Fdrawio-libraries%2Fv5.16%2Flibraries%2FHWC%20Networking.xml;Uhttps%3A%2F%2Fraw.githubusercontent.com%2Fwallacelw%2Fdrawio-libraries%2Fv5.16%2Flibraries%2FHWC%20Security.xml;Uhttps%3A%2F%2Fraw.githubusercontent.com%2Fwallacelw%2Fdrawio-libraries%2Fv5.16%2Flibraries%2FHWC%20Storage.xml)
 
 O link carrega as bibliotecas direto do [GitHub](https://github.com/wallacelw/drawio-libraries)
 fixadas na tag da versão mais recente, então ele sempre serve a versão
@@ -111,7 +111,7 @@ editor e o agente são ferramentas separadas que se encontram no arquivo
    2. **Instalar `drawio-shapes/` neste projeto** (por projeto):
 
       - `libraries/` — as 16 bibliotecas draw.io
-      - `icons/<Categoria>/<Serviço>.svg` — os 276 SVGs puros que seu
+      - `icons/<Categoria>/<Serviço>.svg` — os 240 SVGs puros que seu
         agente pode embutir em qualquer lugar
       - `groups/` — os 11 modelos de contêiner que seu agente pode
         copiar para os diagramas
@@ -143,7 +143,7 @@ uma vez após instalar para as novas configurações terem efeito.
 
 ## 📚 Conteúdo das bibliotecas
 
-**276 ícones: 263 ícones de serviços Huawei Cloud em 14 categorias, 13
+**240 ícones: 227 ícones de serviços Huawei Cloud em 14 categorias, 13
 ícones Genéricos agnósticos de fornecedor, mais 11 grupos de
 arquitetura.** A lista completa — cada serviço com seu ícone e uma
 descrição de uma linha — está em [SERVICES.md](./SERVICES.md) (em
@@ -151,21 +151,21 @@ inglês).
 
 | Biblioteca | Formas |
 |---|---|
-| [AI](./SERVICES.md#ai-50) | 50 |
-| [Analytics](./SERVICES.md#analytics-18) | 18 |
-| [Business Applications](./SERVICES.md#business-applications-31) | 31 |
-| [Compute](./SERVICES.md#compute-17) | 17 |
+| [AI](./SERVICES.md#ai-39) | 39 |
+| [Analytics](./SERVICES.md#analytics-15) | 15 |
+| [Business Applications](./SERVICES.md#business-applications-21) | 21 |
+| [Compute](./SERVICES.md#compute-18) | 18 |
 | [Containers & Middleware](./SERVICES.md#containers--middleware-17) | 17 |
 | [Content Delivery & Edge Computing](./SERVICES.md#content-delivery--edge-computing-4) | 4 |
-| [Databases](./SERVICES.md#databases-19) | 19 |
-| [Developer Services](./SERVICES.md#developer-services-27) | 27 |
+| [Databases](./SERVICES.md#databases-20) | 20 |
+| [Developer Services](./SERVICES.md#developer-services-25) | 25 |
 | [General](./SERVICES.md#general-13) | 13 |
 | [Huawei Cloud Stack](./SERVICES.md#huawei-cloud-stack-1) | 1 |
-| [Media Services](./SERVICES.md#media-services-8) | 8 |
+| [Media Services](./SERVICES.md#media-services-6) | 6 |
 | [Migration & O&M Management](./SERVICES.md#migration--om-management-22) | 22 |
-| [Networking](./SERVICES.md#networking-15) | 15 |
-| [Security](./SERVICES.md#security-21) | 21 |
-| [Storage](./SERVICES.md#storage-13) | 13 |
+| [Networking](./SERVICES.md#networking-12) | 12 |
+| [Security](./SERVICES.md#security-17) | 17 |
+| [Storage](./SERVICES.md#storage-10) | 10 |
 | [Groups](./SERVICES.md#groups-container-shapes) | 11 |
 
 ## 🗂 Grupos (formas de contêiner)
@@ -192,7 +192,8 @@ cada grupo renderizado como aparece no draw.io em
 │   ├── groups/manifest.json            # ordem e metadados dos grupos
 │   ├── manifest.json                   # ordem e metadados dos ícones por biblioteca
 │   ├── libraries.json                  # quais bibliotecas existem e sua categoria
-│   └── descriptions.json               # descrição de uma linha por serviço e grupo
+│   ├── descriptions.json               # descrição de uma linha por serviço e grupo
+│   └── sources.json                    # página oficial de origem por serviço
 ├── tools/
 │   ├── build.py                        # reconstrói libraries/ a partir de src/ (--check valida)
 │   ├── extract.py                      # extrai bibliotecas .xml existentes de volta para src/
@@ -214,7 +215,8 @@ cada grupo renderizado como aparece no draw.io em
 ```
 
 Para adicionar ou atualizar um ícone: coloque o SVG em `src/icons/<Categoria>/`,
-adicione-o ao `src/manifest.json` (e ao `src/descriptions.json`), execute
+adicione-o ao `src/manifest.json` (e ao `src/descriptions.json`, mais o
+`src/sources.json` com a página oficial de origem), execute
 `python3 tools/build.py` e `python3 tools/services.py` e abra um pull request.
 Mantenha os SVGs quadrados (viewBox 40×40, como o resto do conjunto) e use o
 nome oficial do serviço como título.

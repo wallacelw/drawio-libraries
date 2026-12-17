@@ -1,5 +1,65 @@
 # Changelog
 
+## [v5.16] - 2026-12-18
+
+Catalog-accuracy audit: every shape checked against the official
+international product catalog, docs portal and product pages. **276 →
+240 icons** (227 Huawei Cloud + 13 General).
+
+### Changed
+
+- **45 titles renamed to the official catalog names**, including:
+  ModelArts Studio (MaaS) → MaaS, GaussDB(DWS) → Data Warehouse
+  Service (DWS), Automatic Speech Recognition (ASR) → Short Sentence
+  Recognition, Video Ingestion and Analysis Service (VIAS) → Video
+  Intelligent Analysis Service, Storage Disaster Recovery Service
+  (SDRS) → Business Recovery Service (BRS), MgC Edge → MgC Agent,
+  CodeArts Doer → CodeArts Agent, Kafka/RabbitMQ → Distributed
+  Message Service (DMS) for Kafka/for RabbitMQ, DCS for Redis →
+  Distributed Cache Service (DCS), Anti-DDoS → Anti-DDoS Service
+  (AAD), plus alignment fixes across every category (Content
+  Moderation, EIHealth, Huawei HiLens (HiLens), Image Recognition,
+  PanguLargeModels, Huawei Cloud Meeting, HUAWEI CLOUD WeLink,
+  Auto Scaling, Cloud Phone Host (CPH), CloudPond, Intelligent Edge
+  Cloud (IEC), Huawei Cloud Flexus, MetaStudio, Video on Demand (VOD),
+  Cloud Eye, Config, NAT Gateway (NAT), Cloud Certificate & Manager
+  (CCM), Scalable File Service Turbo (SFS Turbo), and more).
+- **8 descriptions corrected** to the official text: AgentArts,
+  Huawei Cloud Meeting, Distributed Cache Service (DCS), Application
+  Operations Management (AOM), Business Recovery Service (BRS),
+  MgC Agent, IoT Device Management (IoTDM, legacy — now integrated
+  into IoTDA), Video Intelligent Analysis Service.
+- **CBS family marked `(deprecated)`** (Conversational Bot Service,
+  Question Answering Bot, Intelligent PhoneBot, CBSSA, CBSC) — sale
+  discontinued 2026-11-13, offline 2027-05-30.
+- **CodeArts Agent icon re-harvested** from the official product
+  page (the previous artwork was wrong); the new AICS, TaurusDB for
+  PostgreSQL and Tag Management Service icons are the official
+  artwork from the product page, product banner and docs-portal
+  icon set respectively.
+
+### Removed
+
+- **39 shapes not in the international catalog**: 18 services found
+  nowhere official (VCP, VCT, VFP, APIHub, MTD, TCS, CGS, CMN,
+  Enterprise Connect, SDWAN, Compliance Compass, MapDS, IoT
+  Communication, FlexusMetastudio, FlexusInsight, Mobile App Test,
+  ROMA Exchange, VIS), 2 solutions shipped as services (City
+  Intelligent Twins, e-Government Intelligent Twin), and 19
+  China-only services (CloudRobo, Octopus, TrafficGo, DRIS, EI
+  Industrial, GeoGenius, FlexusSearch, DWR, Enterprise Mail, EDS,
+  KooMap, IoT Stage, IoT Edge, OrgID, LiteOS, Kaitian MSSE/MSSI,
+  Log Analysis Service — a phantom duplicate of LTS).
+
+### Added
+
+- **3 new services**: AICS (Compute), TaurusDB for PostgreSQL
+  (Databases), Tag Management Service (Migration & O&M Management).
+- **Sources section in SERVICES.md**: every service now links to
+  the official page it is derived from (product page, documentation,
+  or the China site for China-only services), backed by the new
+  `src/sources.json`.
+
 ## [v5.15] - 2026-12-17
 
 ### Changed

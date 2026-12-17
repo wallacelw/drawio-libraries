@@ -1,10 +1,12 @@
 #!/usr/bin/env python3
 """Generate SERVICES.md — the per-service catalog with icons and descriptions.
 
-Reads src/manifest.json (icon order), src/libraries.json (library order) and
-src/descriptions.json (one-line blurbs) and writes SERVICES.md at the repo
-root: one section per category with a table of icon, service name and
-description, plus the Groups section.
+Reads src/manifest.json (icon order), src/libraries.json (library order),
+src/descriptions.json (one-line blurbs) and src/sources.json (official page
+per service) and writes SERVICES.md at the repo root: one section per
+category with a table of icon, service name and description, the Groups
+section, and the Sources section mapping every service to its official
+page.
 
 Usage:
   python3 tools/services.py          # write SERVICES.md
@@ -34,6 +36,25 @@ def icon_img(category: str, filename: str, title: str) -> str:
     return f'<img src="{path}" width="24" height="24" alt="{alt}" />'
 
 
+def source_link(url: str) -> str:
+    """Markdown link to a service's official source, labelled by kind."""
+    if url == "./LICENSE":
+        return "Original artwork ([MIT License](./LICENSE))"
+    if "huaweicloud.com/intl/en-us/product/" in url:
+        label = "Product page"
+    elif "support.huaweicloud.com/intl/en-us/" in url:
+        label = "Documentation"
+    elif "huaweicloud.com/product/" in url:
+        label = "Product page (China)"
+    elif "support.huaweicloud.com/" in url:
+        label = "Documentation (China)"
+    elif "developer.huawei.com" in url:
+        label = "Developer portal"
+    else:
+        label = "Official page"
+    return f"[{label}]({url})"
+
+
 def generate() -> str:
     libs = json.loads((SRC / "libraries.json").read_text(encoding="utf-8"))
     manifest = json.loads((SRC / "manifest.json").read_text(encoding="utf-8"))
@@ -59,6 +80,7 @@ def generate() -> str:
         for c in cats))
     lines.append(f" | [Groups (container shapes)]"
                  f"(#{github_slug('Groups (container shapes)')})")
+    lines.append(" | [Sources](#sources)")
     lines += ["", "---", ""]
 
     for cat in cats:
@@ -101,6 +123,23 @@ def generate() -> str:
             d,
             "",
         ]
+
+    sources = json.loads((SRC / "sources.json").read_text(encoding="utf-8"))
+    lines += [
+        "## Sources",
+        "",
+        "Where every service comes from: the official page its title,",
+        "description and icon are taken from. General icons are original",
+        "artwork under the [MIT License](./LICENSE).",
+        "",
+        "| Service | Official source |",
+        "|---|---|",
+    ]
+    for cat in cats:
+        for e in manifest["categories"][cat]:
+            url = sources[e["title"]]
+            lines.append(f"| **{e['title']}** | {source_link(url)} |")
+    lines.append("")
 
     total = sum(len(v) for v in manifest["categories"].values())
     lines += [

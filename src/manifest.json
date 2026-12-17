@@ -15,13 +15,6 @@
         "aspect": "fixed"
       },
       {
-        "title": "Automatic Speech Recognition (ASR)",
-        "file": "Automatic Speech Recognition (ASR).svg",
-        "w": 40.0,
-        "h": 40,
-        "aspect": "fixed"
-      },
-      {
         "title": "Card OCR",
         "file": "Card OCR.svg",
         "w": 40.0,
@@ -36,22 +29,15 @@
         "aspect": "fixed"
       },
       {
-        "title": "City Intelligent Twins (iCityS)",
-        "file": "City Intelligent Twins (iCityS).svg",
+        "title": "Content Moderation",
+        "file": "Content Moderation.svg",
         "w": 40.0,
         "h": 40,
         "aspect": "fixed"
       },
       {
-        "title": "CloudRobo",
-        "file": "CloudRobo.svg",
-        "w": 40.0,
-        "h": 40,
-        "aspect": "fixed"
-      },
-      {
-        "title": "Conversational Bot Service (CBS)",
-        "file": "Conversational Bot Service (CBS).svg",
+        "title": "Conversational Bot Service (CBS) (deprecated)",
+        "file": "Conversational Bot Service (CBS) (deprecated).svg",
         "w": 40.0,
         "h": 40,
         "aspect": "fixed"
@@ -64,29 +50,8 @@
         "aspect": "fixed"
       },
       {
-        "title": "DRIS",
-        "file": "DRIS.svg",
-        "w": 40.0,
-        "h": 40,
-        "aspect": "fixed"
-      },
-      {
-        "title": "e-Government Intelligent Twin",
-        "file": "e-Government Intelligent Twin.svg",
-        "w": 40.0,
-        "h": 40,
-        "aspect": "fixed"
-      },
-      {
-        "title": "EI Health",
-        "file": "EI Health.svg",
-        "w": 40.0,
-        "h": 40,
-        "aspect": "fixed"
-      },
-      {
-        "title": "EI Industrial",
-        "file": "EI Industrial.svg",
+        "title": "EIHealth",
+        "file": "EIHealth.svg",
         "w": 40.0,
         "h": 40,
         "aspect": "fixed"
@@ -106,13 +71,6 @@
         "aspect": "fixed"
       },
       {
-        "title": "GeoGenius",
-        "file": "GeoGenius.svg",
-        "w": 40.0,
-        "h": 40,
-        "aspect": "fixed"
-      },
-      {
         "title": "Graph Engine Service (GES)",
         "file": "Graph Engine Service (GES).svg",
         "w": 40.0,
@@ -120,8 +78,8 @@
         "aspect": "fixed"
       },
       {
-        "title": "HiLens",
-        "file": "HiLens.svg",
+        "title": "Huawei HiLens (HiLens)",
+        "file": "Huawei HiLens (HiLens).svg",
         "w": 40.0,
         "h": 40,
         "aspect": "fixed"
@@ -134,8 +92,8 @@
         "aspect": "fixed"
       },
       {
-        "title": "Image",
-        "file": "Image.svg",
+        "title": "Image Recognition",
+        "file": "Image Recognition.svg",
         "w": 40.0,
         "h": 40,
         "aspect": "fixed"
@@ -155,29 +113,22 @@
         "aspect": "fixed"
       },
       {
-        "title": "Intelligent PhoneBot",
-        "file": "Intelligent PhoneBot.svg",
+        "title": "Intelligent PhoneBot (deprecated)",
+        "file": "Intelligent PhoneBot (deprecated).svg",
         "w": 40.0,
         "h": 40,
         "aspect": "fixed"
       },
       {
-        "title": "Intelligent QABot (CBSQA)",
-        "file": "Intelligent QABot (CBSQA).svg",
+        "title": "Intelligent Quality Inspection Speech Analysis (CBSSA) (deprecated)",
+        "file": "Intelligent Quality Inspection Speech Analysis (CBSSA) (deprecated).svg",
         "w": 40.0,
         "h": 40,
         "aspect": "fixed"
       },
       {
-        "title": "Intelligent Quality Inspection Speech Analysis (CBSSA)",
-        "file": "Intelligent Quality Inspection Speech Analysis (CBSSA).svg",
-        "w": 40.0,
-        "h": 40,
-        "aspect": "fixed"
-      },
-      {
-        "title": "Intelligent Voice Assistant (CBSC)",
-        "file": "Intelligent Voice Assistant (CBSC).svg",
+        "title": "Intelligent Voice Assistant (CBSC) (deprecated)",
+        "file": "Intelligent Voice Assistant (CBSC) (deprecated).svg",
         "w": 40.0,
         "h": 40,
         "aspect": "fixed"
@@ -190,22 +141,15 @@
         "aspect": "fixed"
       },
       {
+        "title": "MaaS",
+        "file": "MaaS.svg",
+        "w": 40.0,
+        "h": 40,
+        "aspect": "fixed"
+      },
+      {
         "title": "ModelArts",
         "file": "ModelArts.svg",
-        "w": 40.0,
-        "h": 40,
-        "aspect": "fixed"
-      },
-      {
-        "title": "ModelArts Studio (MaaS)",
-        "file": "ModelArts Studio (MaaS).svg",
-        "w": 40.0,
-        "h": 40,
-        "aspect": "fixed"
-      },
-      {
-        "title": "Moderation",
-        "file": "Moderation.svg",
         "w": 40.0,
         "h": 40,
         "aspect": "fixed"
@@ -253,13 +197,6 @@
         "aspect": "fixed"
       },
       {
-        "title": "Octopus",
-        "file": "Octopus.svg",
-        "w": 40.0,
-        "h": 40,
-        "aspect": "fixed"
-      },
-      {
         "title": "Optical Character Recognition (OCR)",
         "file": "Optical Character Recognition (OCR).svg",
         "w": 40.0,
@@ -267,8 +204,15 @@
         "aspect": "fixed"
       },
       {
-        "title": "Pangu Large Models",
-        "file": "Pangu Large Models.svg",
+        "title": "PanguLargeModels",
+        "file": "PanguLargeModels.svg",
+        "w": 40.0,
+        "h": 40,
+        "aspect": "fixed"
+      },
+      {
+        "title": "Question Answering Bot (QABot) (deprecated)",
+        "file": "Question Answering Bot (QABot) (deprecated).svg",
         "w": 40.0,
         "h": 40,
         "aspect": "fixed"
@@ -295,6 +239,13 @@
         "aspect": "fixed"
       },
       {
+        "title": "Short Sentence Recognition",
+        "file": "Short Sentence Recognition.svg",
+        "w": 40.0,
+        "h": 40,
+        "aspect": "fixed"
+      },
+      {
         "title": "Smart OCR",
         "file": "Smart OCR.svg",
         "w": 40.0,
@@ -316,13 +267,6 @@
         "aspect": "fixed"
       },
       {
-        "title": "TrafficGo",
-        "file": "TrafficGo.svg",
-        "w": 40.0,
-        "h": 40,
-        "aspect": "fixed"
-      },
-      {
         "title": "Video Content Moderation (VCM)",
         "file": "Video Content Moderation (VCM).svg",
         "w": 40.0,
@@ -330,29 +274,8 @@
         "aspect": "fixed"
       },
       {
-        "title": "Video Content Processing (VCP)",
-        "file": "Video Content Processing (VCP).svg",
-        "w": 40.0,
-        "h": 40,
-        "aspect": "fixed"
-      },
-      {
-        "title": "Video Content Tagging (VCT)",
-        "file": "Video Content Tagging (VCT).svg",
-        "w": 40.0,
-        "h": 40,
-        "aspect": "fixed"
-      },
-      {
-        "title": "Video Fingerprinting (VFP)",
-        "file": "Video Fingerprinting (VFP).svg",
-        "w": 40.0,
-        "h": 40,
-        "aspect": "fixed"
-      },
-      {
-        "title": "Video Ingestion and Analysis Service (VIAS)",
-        "file": "Video Ingestion and Analysis Service (VIAS).svg",
+        "title": "Video Intelligent Analysis Service",
+        "file": "Video Intelligent Analysis Service.svg",
         "w": 40.0,
         "h": 40,
         "aspect": "fixed"
@@ -409,6 +332,13 @@
         "aspect": "fixed"
       },
       {
+        "title": "Data Warehouse Service (DWS)",
+        "file": "Data Warehouse Service (DWS).svg",
+        "w": 40.0,
+        "h": 40,
+        "aspect": "fixed"
+      },
+      {
         "title": "DataArts Fabric",
         "file": "DataArts Fabric.svg",
         "w": 40.0,
@@ -430,27 +360,6 @@
         "aspect": "fixed"
       },
       {
-        "title": "FlexusInsight",
-        "file": "FlexusInsight.svg",
-        "w": 40.0,
-        "h": 40,
-        "aspect": "fixed"
-      },
-      {
-        "title": "FlexusSearch",
-        "file": "FlexusSearch.svg",
-        "w": 40.0,
-        "h": 40,
-        "aspect": "fixed"
-      },
-      {
-        "title": "GaussDB(DWS)",
-        "file": "GaussDB(DWS).svg",
-        "w": 40.0,
-        "h": 40,
-        "aspect": "fixed"
-      },
-      {
         "title": "KooSearch",
         "file": "KooSearch.svg",
         "w": 40.0,
@@ -460,13 +369,6 @@
       {
         "title": "LakeFormation",
         "file": "LakeFormation.svg",
-        "w": 40.0,
-        "h": 40,
-        "aspect": "fixed"
-      },
-      {
-        "title": "Log Analysis Service (LOG)",
-        "file": "Log Analysis Service (LOG).svg",
         "w": 40.0,
         "h": 40,
         "aspect": "fixed"
@@ -509,15 +411,8 @@
         "aspect": "fixed"
       },
       {
-        "title": "Edge Data Center Management (EDCM)",
-        "file": "Edge Data Center Management (EDCM).svg",
-        "w": 40.0,
-        "h": 40,
-        "aspect": "fixed"
-      },
-      {
-        "title": "Enterprise Mail",
-        "file": "Enterprise Mail.svg",
+        "title": "Edge Data Center Management",
+        "file": "Edge Data Center Management.svg",
         "w": 40.0,
         "h": 40,
         "aspect": "fixed"
@@ -525,13 +420,6 @@
       {
         "title": "Enterprise Self-Service Management (ESM)",
         "file": "Enterprise Self-Service Management (ESM).svg",
-        "w": 40.0,
-        "h": 40,
-        "aspect": "fixed"
-      },
-      {
-        "title": "Exchange Data Space (EDS)",
-        "file": "Exchange Data Space (EDS).svg",
         "w": 40.0,
         "h": 40,
         "aspect": "fixed"
@@ -551,6 +439,20 @@
         "aspect": "fixed"
       },
       {
+        "title": "Huawei Cloud Meeting",
+        "file": "Huawei Cloud Meeting.svg",
+        "w": 40.0,
+        "h": 40,
+        "aspect": "fixed"
+      },
+      {
+        "title": "HUAWEI CLOUD WeLink",
+        "file": "HUAWEI CLOUD WeLink.svg",
+        "w": 40.0,
+        "h": 40,
+        "aspect": "fixed"
+      },
+      {
         "title": "InnoStage Workbench (HaydnCSF)",
         "file": "InnoStage Workbench (HaydnCSF).svg",
         "w": 40.0,
@@ -560,13 +462,6 @@
       {
         "title": "IoT Analytics",
         "file": "IoT Analytics.svg",
-        "w": 40.0,
-        "h": 40,
-        "aspect": "fixed"
-      },
-      {
-        "title": "IoT Communication",
-        "file": "IoT Communication.svg",
         "w": 40.0,
         "h": 40,
         "aspect": "fixed"
@@ -586,43 +481,8 @@
         "aspect": "fixed"
       },
       {
-        "title": "IoT Edge",
-        "file": "IoT Edge.svg",
-        "w": 40.0,
-        "h": 40,
-        "aspect": "fixed"
-      },
-      {
-        "title": "IoT Stage",
-        "file": "IoT Stage.svg",
-        "w": 40.0,
-        "h": 40,
-        "aspect": "fixed"
-      },
-      {
-        "title": "Kaitian Enterprise Workbench (MSSE)",
-        "file": "Kaitian Enterprise Workbench (MSSE).svg",
-        "w": 40.0,
-        "h": 40,
-        "aspect": "fixed"
-      },
-      {
-        "title": "Kaitian Integrated Workbench (MSSI)",
-        "file": "Kaitian Integrated Workbench (MSSI).svg",
-        "w": 40.0,
-        "h": 40,
-        "aspect": "fixed"
-      },
-      {
         "title": "KooDrive",
         "file": "KooDrive.svg",
-        "w": 40.0,
-        "h": 40,
-        "aspect": "fixed"
-      },
-      {
-        "title": "KooMap",
-        "file": "KooMap.svg",
         "w": 40.0,
         "h": 40,
         "aspect": "fixed"
@@ -635,22 +495,8 @@
         "aspect": "fixed"
       },
       {
-        "title": "LiteOS",
-        "file": "LiteOS.svg",
-        "w": 40.0,
-        "h": 40,
-        "aspect": "fixed"
-      },
-      {
-        "title": "Meeting",
-        "file": "Meeting.svg",
-        "w": 40.0,
-        "h": 40,
-        "aspect": "fixed"
-      },
-      {
-        "title": "Message & SMS (MSGSMS)",
-        "file": "Message & SMS (MSGSMS).svg",
+        "title": "Message & SMS",
+        "file": "Message & SMS.svg",
         "w": 40.0,
         "h": 40,
         "aspect": "fixed"
@@ -670,13 +516,6 @@
         "aspect": "fixed"
       },
       {
-        "title": "ROMA Exchange",
-        "file": "ROMA Exchange.svg",
-        "w": 40.0,
-        "h": 40,
-        "aspect": "fixed"
-      },
-      {
         "title": "Trademark",
         "file": "Trademark.svg",
         "w": 40.0,
@@ -691,13 +530,6 @@
         "aspect": "fixed"
       },
       {
-        "title": "WeLink",
-        "file": "WeLink.svg",
-        "w": 40.0,
-        "h": 40,
-        "aspect": "fixed"
-      },
-      {
         "title": "Workspace",
         "file": "Workspace.svg",
         "w": 40.0,
@@ -707,8 +539,15 @@
     ],
     "Compute": [
       {
-        "title": "Auto Scaling (AS)",
-        "file": "Auto Scaling (AS).svg",
+        "title": "AICS",
+        "file": "AICS.svg",
+        "w": 40.0,
+        "h": 40,
+        "aspect": "fixed"
+      },
+      {
+        "title": "Auto Scaling",
+        "file": "Auto Scaling.svg",
         "w": 40.0,
         "h": 40,
         "aspect": "fixed"
@@ -721,15 +560,15 @@
         "aspect": "fixed"
       },
       {
-        "title": "Cloud Phone (CPH)",
-        "file": "Cloud Phone (CPH).svg",
+        "title": "Cloud Data Center (CloudDC)",
+        "file": "Cloud Data Center (CloudDC).svg",
         "w": 40.0,
         "h": 40,
         "aspect": "fixed"
       },
       {
-        "title": "CloudDC",
-        "file": "CloudDC.svg",
+        "title": "Cloud Phone Host (CPH)",
+        "file": "Cloud Phone Host (CPH).svg",
         "w": 40.0,
         "h": 40,
         "aspect": "fixed"
@@ -758,13 +597,6 @@
       {
         "title": "Elastic Cloud Server (ECS)",
         "file": "Elastic Cloud Server (ECS).svg",
-        "w": 40.0,
-        "h": 40,
-        "aspect": "fixed"
-      },
-      {
-        "title": "Flexus",
-        "file": "Flexus.svg",
         "w": 40.0,
         "h": 40,
         "aspect": "fixed"
@@ -807,6 +639,13 @@
       {
         "title": "Huawei Cloud EulerOS",
         "file": "Huawei Cloud EulerOS.svg",
+        "w": 40.0,
+        "h": 40,
+        "aspect": "fixed"
+      },
+      {
+        "title": "Huawei Cloud Flexus",
+        "file": "Huawei Cloud Flexus.svg",
         "w": 40.0,
         "h": 40,
         "aspect": "fixed"
@@ -870,8 +709,29 @@
         "aspect": "fixed"
       },
       {
+        "title": "Distributed Cache Service (DCS) for Memcached (deprecated)",
+        "file": "Distributed Cache Service (DCS) for Memcached (deprecated).svg",
+        "w": 40.0,
+        "h": 40,
+        "aspect": "fixed"
+      },
+      {
         "title": "Distributed Message Service (DMS)",
         "file": "Distributed Message Service (DMS).svg",
+        "w": 40.0,
+        "h": 40,
+        "aspect": "fixed"
+      },
+      {
+        "title": "Distributed Message Service (DMS) for Kafka",
+        "file": "Distributed Message Service (DMS) for Kafka.svg",
+        "w": 40.0,
+        "h": 40,
+        "aspect": "fixed"
+      },
+      {
+        "title": "Distributed Message Service (DMS) for RabbitMQ",
+        "file": "Distributed Message Service (DMS) for RabbitMQ.svg",
         "w": 40.0,
         "h": 40,
         "aspect": "fixed"
@@ -905,29 +765,8 @@
         "aspect": "fixed"
       },
       {
-        "title": "Kafka",
-        "file": "Kafka.svg",
-        "w": 40.0,
-        "h": 40,
-        "aspect": "fixed"
-      },
-      {
-        "title": "Memcached (deprecated)",
-        "file": "Memcached (deprecated).svg",
-        "w": 40.0,
-        "h": 40,
-        "aspect": "fixed"
-      },
-      {
         "title": "Multi-Site High Availability Service (MAS)",
         "file": "Multi-Site High Availability Service (MAS).svg",
-        "w": 40.0,
-        "h": 40,
-        "aspect": "fixed"
-      },
-      {
-        "title": "RabbitMQ",
-        "file": "RabbitMQ.svg",
         "w": 40.0,
         "h": 40,
         "aspect": "fixed"
@@ -949,8 +788,8 @@
     ],
     "Content Delivery & Edge Computing": [
       {
-        "title": "CloudPond (IES)",
-        "file": "CloudPond (IES).svg",
+        "title": "CloudPond",
+        "file": "CloudPond.svg",
         "w": 40.0,
         "h": 40,
         "aspect": "fixed"
@@ -963,8 +802,8 @@
         "aspect": "fixed"
       },
       {
-        "title": "Intelligent EdgeCloud (IEC)",
-        "file": "Intelligent EdgeCloud (IEC).svg",
+        "title": "Intelligent Edge Cloud (IEC)",
+        "file": "Intelligent Edge Cloud (IEC).svg",
         "w": 40.0,
         "h": 40,
         "aspect": "fixed"
@@ -993,15 +832,15 @@
         "aspect": "fixed"
       },
       {
-        "title": "Database and Application Migration (UGO)",
-        "file": "Database and Application Migration (UGO).svg",
+        "title": "Database and Application Migration UGO",
+        "file": "Database and Application Migration UGO.svg",
         "w": 40.0,
         "h": 40,
         "aspect": "fixed"
       },
       {
-        "title": "Distributed Cache Service (DCS) for Redis",
-        "file": "Distributed Cache Service (DCS) for Redis.svg",
+        "title": "Distributed Cache Service (DCS)",
+        "file": "Distributed Cache Service (DCS).svg",
         "w": 40.0,
         "h": 40,
         "aspect": "fixed"
@@ -1016,13 +855,6 @@
       {
         "title": "Document Database Service (DDS)",
         "file": "Document Database Service (DDS).svg",
-        "w": 40.0,
-        "h": 40,
-        "aspect": "fixed"
-      },
-      {
-        "title": "FlexusRDS",
-        "file": "FlexusRDS.svg",
         "w": 40.0,
         "h": 40,
         "aspect": "fixed"
@@ -1070,6 +902,13 @@
         "aspect": "fixed"
       },
       {
+        "title": "Huawei Cloud Flexus RDS",
+        "file": "Huawei Cloud Flexus RDS.svg",
+        "w": 40.0,
+        "h": 40,
+        "aspect": "fixed"
+      },
+      {
         "title": "RDS for MariaDB",
         "file": "RDS for MariaDB.svg",
         "w": 40.0,
@@ -1110,16 +949,16 @@
         "w": 40.0,
         "h": 40,
         "aspect": "fixed"
-      }
-    ],
-    "Developer Services": [
+      },
       {
-        "title": "APIHub",
-        "file": "APIHub.svg",
+        "title": "TaurusDB for PostgreSQL",
+        "file": "TaurusDB for PostgreSQL.svg",
         "w": 40.0,
         "h": 40,
         "aspect": "fixed"
-      },
+      }
+    ],
+    "Developer Services": [
       {
         "title": "AppGallery Connect",
         "file": "AppGallery Connect.svg",
@@ -1137,6 +976,13 @@
       {
         "title": "CodeArts",
         "file": "CodeArts.svg",
+        "w": 40.0,
+        "h": 40,
+        "aspect": "fixed"
+      },
+      {
+        "title": "CodeArts Agent",
+        "file": "CodeArts Agent.svg",
         "w": 40.0,
         "h": 40,
         "aspect": "fixed"
@@ -1179,13 +1025,6 @@
       {
         "title": "CodeArts Deploy",
         "file": "CodeArts Deploy.svg",
-        "w": 40.0,
-        "h": 40,
-        "aspect": "fixed"
-      },
-      {
-        "title": "CodeArts Doer",
-        "file": "CodeArts Doer.svg",
         "w": 40.0,
         "h": 40,
         "aspect": "fixed"
@@ -1289,13 +1128,6 @@
         "aspect": "fixed"
       },
       {
-        "title": "Mobile App Test",
-        "file": "Mobile App Test.svg",
-        "w": 40.0,
-        "h": 40,
-        "aspect": "fixed"
-      },
-      {
         "title": "ServiceStage",
         "file": "ServiceStage.svg",
         "w": 40.0,
@@ -1305,8 +1137,8 @@
     ],
     "Huawei Cloud Stack": [
       {
-        "title": "Huawei Cloud Stack (HCS)",
-        "file": "Huawei Cloud Stack (HCS).svg",
+        "title": "Huawei Cloud Stack",
+        "file": "Huawei Cloud Stack.svg",
         "w": 40.0,
         "h": 40,
         "aspect": "fixed"
@@ -1314,15 +1146,8 @@
     ],
     "Media Services": [
       {
-        "title": "FlexusMetastudio",
-        "file": "FlexusMetastudio.svg",
-        "w": 40.0,
-        "h": 40,
-        "aspect": "fixed"
-      },
-      {
-        "title": "Industry Video Management (IVM)",
-        "file": "Industry Video Management (IVM).svg",
+        "title": "Industry Video Management Service (IVM)",
+        "file": "Industry Video Management Service (IVM).svg",
         "w": 40.0,
         "h": 40,
         "aspect": "fixed"
@@ -1342,8 +1167,8 @@
         "aspect": "fixed"
       },
       {
-        "title": "Meta Studio",
-        "file": "Meta Studio.svg",
+        "title": "MetaStudio",
+        "file": "MetaStudio.svg",
         "w": 40.0,
         "h": 40,
         "aspect": "fixed"
@@ -1356,15 +1181,8 @@
         "aspect": "fixed"
       },
       {
-        "title": "Video Ingestion Service (VIS)",
-        "file": "Video Ingestion Service (VIS).svg",
-        "w": 40.0,
-        "h": 40,
-        "aspect": "fixed"
-      },
-      {
-        "title": "Video On-Demand (VOD)",
-        "file": "Video On-Demand (VOD).svg",
+        "title": "Video on Demand (VOD)",
+        "file": "Video on Demand (VOD).svg",
         "w": 40.0,
         "h": 40,
         "aspect": "fixed"
@@ -1372,8 +1190,8 @@
     ],
     "Migration & O&M Management": [
       {
-        "title": "Application Operation Management (AOM)",
-        "file": "Application Operation Management (AOM).svg",
+        "title": "Application Operations Management (AOM)",
+        "file": "Application Operations Management (AOM).svg",
         "w": 40.0,
         "h": 40,
         "aspect": "fixed"
@@ -1393,8 +1211,8 @@
         "aspect": "fixed"
       },
       {
-        "title": "Cloud Eye Service (CES)",
-        "file": "Cloud Eye Service (CES).svg",
+        "title": "Cloud Eye",
+        "file": "Cloud Eye.svg",
         "w": 40.0,
         "h": 40,
         "aspect": "fixed"
@@ -1414,8 +1232,8 @@
         "aspect": "fixed"
       },
       {
-        "title": "Config (RMS)",
-        "file": "Config (RMS).svg",
+        "title": "Config",
+        "file": "Config.svg",
         "w": 40.0,
         "h": 40,
         "aspect": "fixed"
@@ -1442,8 +1260,8 @@
         "aspect": "fixed"
       },
       {
-        "title": "MgC Edge",
-        "file": "MgC Edge.svg",
+        "title": "MgC Agent",
+        "file": "MgC Agent.svg",
         "w": 40.0,
         "h": 40,
         "aspect": "fixed"
@@ -1456,8 +1274,8 @@
         "aspect": "fixed"
       },
       {
-        "title": "Object Migration Service (OMS)",
-        "file": "Object Migration Service (OMS).svg",
+        "title": "Object Storage Migration Service (OMS)",
+        "file": "Object Storage Migration Service (OMS).svg",
         "w": 40.0,
         "h": 40,
         "aspect": "fixed"
@@ -1479,13 +1297,6 @@
       {
         "title": "Organizations",
         "file": "Organizations.svg",
-        "w": 40.0,
-        "h": 40,
-        "aspect": "fixed"
-      },
-      {
-        "title": "OrgID",
-        "file": "OrgID.svg",
         "w": 40.0,
         "h": 40,
         "aspect": "fixed"
@@ -1524,19 +1335,19 @@
         "w": 40.0,
         "h": 40,
         "aspect": "fixed"
+      },
+      {
+        "title": "Tag Management Service (TMS)",
+        "file": "Tag Management Service (TMS).svg",
+        "w": 40.0,
+        "h": 40,
+        "aspect": "fixed"
       }
     ],
     "Networking": [
       {
-        "title": "Cloud Connect (CC)",
-        "file": "Cloud Connect (CC).svg",
-        "w": 40.0,
-        "h": 40,
-        "aspect": "fixed"
-      },
-      {
-        "title": "Cloud Managed Network (CMN)",
-        "file": "Cloud Managed Network (CMN).svg",
+        "title": "Cloud Connect",
+        "file": "Cloud Connect.svg",
         "w": 40.0,
         "h": 40,
         "aspect": "fixed"
@@ -1570,43 +1381,29 @@
         "aspect": "fixed"
       },
       {
-        "title": "Enterprise Connect (EC)",
-        "file": "Enterprise Connect (EC).svg",
+        "title": "Enterprise Router",
+        "file": "Enterprise Router.svg",
         "w": 40.0,
         "h": 40,
         "aspect": "fixed"
       },
       {
-        "title": "Enterprise Router (ER)",
-        "file": "Enterprise Router (ER).svg",
+        "title": "Enterprise Switch",
+        "file": "Enterprise Switch.svg",
         "w": 40.0,
         "h": 40,
         "aspect": "fixed"
       },
       {
-        "title": "Enterprise Switch (ESW)",
-        "file": "Enterprise Switch (ESW).svg",
+        "title": "Global Accelerator",
+        "file": "Global Accelerator.svg",
         "w": 40.0,
         "h": 40,
         "aspect": "fixed"
       },
       {
-        "title": "Global Accelerator (GA)",
-        "file": "Global Accelerator (GA).svg",
-        "w": 40.0,
-        "h": 40,
-        "aspect": "fixed"
-      },
-      {
-        "title": "NAT Gateway",
-        "file": "NAT Gateway.svg",
-        "w": 40.0,
-        "h": 40,
-        "aspect": "fixed"
-      },
-      {
-        "title": "Software-Defined WAN (SDWAN)",
-        "file": "Software-Defined WAN (SDWAN).svg",
+        "title": "NAT Gateway (NAT)",
+        "file": "NAT Gateway (NAT).svg",
         "w": 40.0,
         "h": 40,
         "aspect": "fixed"
@@ -1642,8 +1439,8 @@
         "aspect": "fixed"
       },
       {
-        "title": "Anti-DDoS",
-        "file": "Anti-DDoS.svg",
+        "title": "Anti-DDoS Service (AAD)",
+        "file": "Anti-DDoS Service (AAD).svg",
         "w": 40.0,
         "h": 40,
         "aspect": "fixed"
@@ -1663,8 +1460,8 @@
         "aspect": "fixed"
       },
       {
-        "title": "Cloud Certificate Manager (CCM)",
-        "file": "Cloud Certificate Manager (CCM).svg",
+        "title": "Cloud Certificate & Manager (CCM)",
+        "file": "Cloud Certificate & Manager (CCM).svg",
         "w": 40.0,
         "h": 40,
         "aspect": "fixed"
@@ -1679,20 +1476,6 @@
       {
         "title": "CodeArts Inspector",
         "file": "CodeArts Inspector.svg",
-        "w": 40.0,
-        "h": 40,
-        "aspect": "fixed"
-      },
-      {
-        "title": "Compliance Compass",
-        "file": "Compliance Compass.svg",
-        "w": 40.0,
-        "h": 40,
-        "aspect": "fixed"
-      },
-      {
-        "title": "Container Security Service (CGS)",
-        "file": "Container Security Service (CGS).svg",
         "w": 40.0,
         "h": 40,
         "aspect": "fixed"
@@ -1747,13 +1530,6 @@
         "aspect": "fixed"
       },
       {
-        "title": "Managed Threat Detector (MTD)",
-        "file": "Managed Threat Detector (MTD).svg",
-        "w": 40.0,
-        "h": 40,
-        "aspect": "fixed"
-      },
-      {
         "title": "Network Detection and Response (NDR)",
         "file": "Network Detection and Response (NDR).svg",
         "w": 40.0,
@@ -1768,13 +1544,6 @@
         "aspect": "fixed"
       },
       {
-        "title": "Trusted Cross-Chain Service (TCS)",
-        "file": "Trusted Cross-Chain Service (TCS).svg",
-        "w": 40.0,
-        "h": 40,
-        "aspect": "fixed"
-      },
-      {
         "title": "Web Application Firewall (WAF)",
         "file": "Web Application Firewall (WAF).svg",
         "w": 40.0,
@@ -1783,6 +1552,13 @@
       }
     ],
     "Storage": [
+      {
+        "title": "Business Recovery Service (BRS)",
+        "file": "Business Recovery Service (BRS).svg",
+        "w": 40.0,
+        "h": 40,
+        "aspect": "fixed"
+      },
       {
         "title": "Cloud Backup and Recovery (CBR)",
         "file": "Cloud Backup and Recovery (CBR).svg",
@@ -1798,22 +1574,8 @@
         "aspect": "fixed"
       },
       {
-        "title": "Cloud Storage Gateway (CSG)",
-        "file": "Cloud Storage Gateway (CSG).svg",
-        "w": 40.0,
-        "h": 40,
-        "aspect": "fixed"
-      },
-      {
         "title": "Data Express Service (DES)",
         "file": "Data Express Service (DES).svg",
-        "w": 40.0,
-        "h": 40,
-        "aspect": "fixed"
-      },
-      {
-        "title": "Data Workshop (DWR)",
-        "file": "Data Workshop (DWR).svg",
         "w": 40.0,
         "h": 40,
         "aspect": "fixed"
@@ -1833,13 +1595,6 @@
         "aspect": "fixed"
       },
       {
-        "title": "Map Data Service (MapDS)",
-        "file": "Map Data Service (MapDS).svg",
-        "w": 40.0,
-        "h": 40,
-        "aspect": "fixed"
-      },
-      {
         "title": "Object Storage Service (OBS)",
         "file": "Object Storage Service (OBS).svg",
         "w": 40.0,
@@ -1854,15 +1609,8 @@
         "aspect": "fixed"
       },
       {
-        "title": "Scalable File Service (SFS) Turbo",
-        "file": "Scalable File Service (SFS) Turbo.svg",
-        "w": 40.0,
-        "h": 40,
-        "aspect": "fixed"
-      },
-      {
-        "title": "Storage Disaster Recovery Service (SDRS)",
-        "file": "Storage Disaster Recovery Service (SDRS).svg",
+        "title": "Scalable File Service Turbo (SFS Turbo)",
+        "file": "Scalable File Service Turbo (SFS Turbo).svg",
         "w": 40.0,
         "h": 40,
         "aspect": "fixed"
@@ -1877,36 +1625,29 @@
     ],
     "General": [
       {
+        "title": "Database",
+        "file": "Database.svg",
+        "w": 40.0,
+        "h": 40,
+        "aspect": "fixed"
+      },
+      {
+        "title": "Firewall",
+        "file": "Firewall.svg",
+        "w": 40.0,
+        "h": 40,
+        "aspect": "fixed"
+      },
+      {
+        "title": "Generic Cloud",
+        "file": "Generic Cloud.svg",
+        "w": 40.0,
+        "h": 40,
+        "aspect": "fixed"
+      },
+      {
         "title": "Internet",
         "file": "Internet.svg",
-        "w": 40.0,
-        "h": 40,
-        "aspect": "fixed"
-      },
-      {
-        "title": "On-Premises Data Center",
-        "file": "On-Premises Data Center.svg",
-        "w": 40.0,
-        "h": 40,
-        "aspect": "fixed"
-      },
-      {
-        "title": "User",
-        "file": "User.svg",
-        "w": 40.0,
-        "h": 40,
-        "aspect": "fixed"
-      },
-      {
-        "title": "Users",
-        "file": "Users.svg",
-        "w": 40.0,
-        "h": 40,
-        "aspect": "fixed"
-      },
-      {
-        "title": "Office",
-        "file": "Office.svg",
         "w": 40.0,
         "h": 40,
         "aspect": "fixed"
@@ -1926,8 +1667,15 @@
         "aspect": "fixed"
       },
       {
-        "title": "Server",
-        "file": "Server.svg",
+        "title": "Office",
+        "file": "Office.svg",
+        "w": 40.0,
+        "h": 40,
+        "aspect": "fixed"
+      },
+      {
+        "title": "On-Premises Data Center",
+        "file": "On-Premises Data Center.svg",
         "w": 40.0,
         "h": 40,
         "aspect": "fixed"
@@ -1940,15 +1688,8 @@
         "aspect": "fixed"
       },
       {
-        "title": "Firewall",
-        "file": "Firewall.svg",
-        "w": 40.0,
-        "h": 40,
-        "aspect": "fixed"
-      },
-      {
-        "title": "Database",
-        "file": "Database.svg",
+        "title": "Server",
+        "file": "Server.svg",
         "w": 40.0,
         "h": 40,
         "aspect": "fixed"
@@ -1961,8 +1702,15 @@
         "aspect": "fixed"
       },
       {
-        "title": "Generic Cloud",
-        "file": "Generic Cloud.svg",
+        "title": "User",
+        "file": "User.svg",
+        "w": 40.0,
+        "h": 40,
+        "aspect": "fixed"
+      },
+      {
+        "title": "Users",
+        "file": "Users.svg",
         "w": 40.0,
         "h": 40,
         "aspect": "fixed"
