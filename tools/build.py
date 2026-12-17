@@ -93,6 +93,18 @@ def main():
             path.write_bytes(content.encode("utf-8"))
 
     if check:
+        # orphans: extra files on disk that nothing in src/ generates
+        on_disk = {p.name for p in OUTDIR.glob("*.xml")}
+        expected = {p.name for p in outputs}
+        for extra in sorted(on_disk - expected):
+            drift.append(f"{extra} (orphan — not built from src/; delete it)")
+        manifest_files = {(cat, e["file"]) for cat, entries
+                          in manifest["categories"].items() for e in entries}
+        disk_files = {(p.parent.name, p.name)
+                      for p in (SRC / "icons").glob("*/*.svg")}
+        for extra in sorted(disk_files - manifest_files):
+            drift.append(f"src/icons/{extra[0]}/{extra[1]} "
+                         "(orphan — not in src/manifest.json)")
         if drift:
             print("DRIFT detected in:")
             for name in drift:

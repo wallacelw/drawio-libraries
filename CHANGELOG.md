@@ -1,5 +1,70 @@
 # Changelog
 
+## [v6.1] - 2026-12-18
+
+### Fixed (installers)
+- **`install-shapes.sh`** — the anti-clobber guard now recognizes a previous
+  install by its `.version`/`.sha256` markers instead of one specific
+  library file, so a partial install missing that file can be **repaired**
+  instead of being refused outright.
+- **`install-shapes.sh`** — CRLF line endings in `AGENTS.md` (Windows
+  editors) no longer make the marked pointer section a silent no-op: the
+  marker logic now strips `\r`, so the section refresh actually works and
+  converges.
+- **`setup-vscode.sh`** — `settings.json` with **trailing commas** (valid
+  JSONC, explicitly allowed by VS Code) now wires automatically instead of
+  always falling back to the manual snippet.
+- **`setup-vscode.sh`** — updates no longer delete files the user placed
+  under the shapes directory: files to remove are derived from the old
+  `.sha256` manifest (matching `install-shapes.sh`), not from a raw
+  directory listing.
+- **`setup-vscode.sh`** — the shapes path must now really be absolute
+  (relative paths like `./shapes` were accepted); a leading `~` is
+  expanded.
+- Both scripts: `--ref` is validated before use; Ctrl-C cleans up the
+  temporary directory; a failed integrity check after install prints a
+  clear error instead of dying silently mid-progress-line.
+
+### Added
+- **`setup-vscode.sh` repair branch** — modified or missing files in an
+  up-to-date install are detected against `.sha256` and offered for
+  restore, mirroring what `install-shapes.sh` always did.
+- Both scripts: macOS integrity support — `shasum -a 256` is used when
+  `sha256sum` is absent, so the `.sha256` manifest and the repair branch
+  work there too.
+- **`setup-vscode.sh`** — without python3, an already-wired
+  `settings.json` is detected and skipped (no more re-prompting on every
+  run in that degraded mode).
+
+### Changed
+- `groups/manifest.json` (build metadata) is no longer shipped inside the
+  `drawio-shapes/` package — the `.sha256` manifest covers **268** files
+  (was 269); existing installs drop the file on update.
+- The agent-README self-heal happens only after confirmation (or in the
+  nothing-to-do exit path), so a declined run truly writes nothing.
+
+### Documentation
+- Contributing rule corrected: **any square viewBox works** (the set
+  mixes 40×40 and 72×72; the build renders every icon at a fixed aspect) —
+  the old "40×40, matching the set" instruction was wrong for 227 of 240
+  icons.
+- The `.vscode/` tree annotation no longer claims Workflow 3 uses it —
+  it is a contributor convenience; Workflow 3 wires VS Code **user**
+  settings.
+- `descriptions.json`: stale "VIAS" acronym, CAE grammar slip, double
+  `(deprecated)` mark, `cloud-native` hyphenation.
+- READMEs: deduplicated idempotency caveats (each ~8 lines shorter),
+  clearer 240-icon arithmetic; PT fixes (gender agreement, "Geral"
+  terminology, "three steps" wording).
+
+### CI / tooling
+- `services.py --check` now also validates the README library-contents
+  tables and fails loudly on missing or orphan descriptions/sources.
+- `build.py --check` and `render-groups.py --check` flag orphan files
+  (extra libraries, unreferenced icons, stale renderings).
+- The release workflow runs **all four** drift checks before publishing
+  (previously only `build.py --check`).
+
 ## [v6.0] - 2026-12-18
 
 ### Changed

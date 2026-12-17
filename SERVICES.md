@@ -9,9 +9,7 @@ product pages.
 
 Jump to a category:
 
-[AI](#ai-39) | [Analytics](#analytics-15) | [Business Applications](#business-applications-21) | [Compute](#compute-18) | [Containers & Middleware](#containers--middleware-17) | [Content Delivery & Edge Computing](#content-delivery--edge-computing-4) | [Databases](#databases-20) | [Developer Services](#developer-services-25) | [General](#general-13) | [Huawei Cloud Stack](#huawei-cloud-stack-1) | [Media Services](#media-services-6) | [Migration & O&M Management](#migration--om-management-22) | [Networking](#networking-12) | [Security](#security-17) | [Storage](#storage-10)
- | [Groups (container shapes)](#groups-container-shapes)
- | [Sources](#sources)
+[AI](#ai-39) | [Analytics](#analytics-15) | [Business Applications](#business-applications-21) | [Compute](#compute-18) | [Containers & Middleware](#containers--middleware-17) | [Content Delivery & Edge Computing](#content-delivery--edge-computing-4) | [Databases](#databases-20) | [Developer Services](#developer-services-25) | [General](#general-13) | [Huawei Cloud Stack](#huawei-cloud-stack-1) | [Media Services](#media-services-6) | [Migration & O&M Management](#migration--om-management-22) | [Networking](#networking-12) | [Security](#security-17) | [Storage](#storage-10) | [Groups (container shapes)](#groups-container-shapes) | [Sources](#sources)
 
 ---
 
@@ -59,7 +57,7 @@ Jump to a category:
 | <img src="src/icons/AI/Speech%20Interaction%20Service%20%28SIS%29.svg" width="24" height="24" alt="Speech Interaction Service (SIS)" /> | **Speech Interaction Service (SIS)** | Speech recognition and synthesis APIs in one service |
 | <img src="src/icons/AI/Text%20to%20Speech%20%28TTS%29.svg" width="24" height="24" alt="Text to Speech (TTS)" /> | **Text to Speech (TTS)** | Converts text into natural-sounding speech |
 | <img src="src/icons/AI/Video%20Content%20Moderation%20%28VCM%29.svg" width="24" height="24" alt="Video Content Moderation (VCM)" /> | **Video Content Moderation (VCM)** | Screens video frames for unwanted content |
-| <img src="src/icons/AI/Video%20Intelligent%20Analysis%20Service.svg" width="24" height="24" alt="Video Intelligent Analysis Service" /> | **Video Intelligent Analysis Service** | VIAS is a comprehensive solution for AI-driven video analytics, event detection |
+| <img src="src/icons/AI/Video%20Intelligent%20Analysis%20Service.svg" width="24" height="24" alt="Video Intelligent Analysis Service" /> | **Video Intelligent Analysis Service** | Comprehensive solution for AI-driven video analytics and event detection |
 
 ## Analytics (15)
 
@@ -205,7 +203,7 @@ Jump to a category:
 | Icon | Service | Description |
 |---|---|---|
 | <img src="src/icons/Developer%20Services/AppGallery%20Connect.svg" width="24" height="24" alt="AppGallery Connect" /> | **AppGallery Connect** | AppGallery services across the mobile app lifecycle |
-| <img src="src/icons/Developer%20Services/Cloud%20Application%20Engine%20%28CAE%29.svg" width="24" height="24" alt="Cloud Application Engine (CAE)" /> | **Cloud Application Engine (CAE)** | A service provides fully managed environment for deploying applications |
+| <img src="src/icons/Developer%20Services/Cloud%20Application%20Engine%20%28CAE%29.svg" width="24" height="24" alt="Cloud Application Engine (CAE)" /> | **Cloud Application Engine (CAE)** | A fully managed environment for deploying applications |
 | <img src="src/icons/Developer%20Services/CodeArts.svg" width="24" height="24" alt="CodeArts" /> | **CodeArts** | Develop software with built-in Huawei expertise |
 | <img src="src/icons/Developer%20Services/CodeArts%20Agent.svg" width="24" height="24" alt="CodeArts Agent" /> | **CodeArts Agent** | Built for real-world software engineering |
 | <img src="src/icons/Developer%20Services/CodeArts%20Artifact.svg" width="24" height="24" alt="CodeArts Artifact" /> | **CodeArts Artifact** | Secure, reliable artifacts for software development |
@@ -325,7 +323,7 @@ Jump to a category:
 
 | Icon | Service | Description |
 |---|---|---|
-| <img src="src/icons/Security/Advanced%20Anti-DDoS%20%28AAD%29%20%28deprecated%29.svg" width="24" height="24" alt="Advanced Anti-DDoS (AAD) (deprecated)" /> | **Advanced Anti-DDoS (AAD) (deprecated)** | Advanced DDoS scrubbing for at-risk services (deprecated) |
+| <img src="src/icons/Security/Advanced%20Anti-DDoS%20%28AAD%29%20%28deprecated%29.svg" width="24" height="24" alt="Advanced Anti-DDoS (AAD) (deprecated)" /> | **Advanced Anti-DDoS (AAD) (deprecated)** | Advanced DDoS scrubbing for at-risk services |
 | <img src="src/icons/Security/Anti-DDoS%20Service%20%28AAD%29.svg" width="24" height="24" alt="Anti-DDoS Service (AAD)" /> | **Anti-DDoS Service (AAD)** | Swiftly mitigate cyberattacks that could disrupt services |
 | <img src="src/icons/Security/Blockchain%20Service%20%28BCS%29.svg" width="24" height="24" alt="Blockchain Service (BCS)" /> | **Blockchain Service (BCS)** | Build powerful, secure blockchains |
 | <img src="src/icons/Security/Cloud%20Bastion%20Host%20%28CBH%29.svg" width="24" height="24" alt="Cloud Bastion Host (CBH)" /> | **Cloud Bastion Host (CBH)** | Manage servers, control permissions, and audit O&M |
@@ -333,14 +331,14 @@ Jump to a category:
 | <img src="src/icons/Security/Cloud%20Firewall%20%28CFW%29.svg" width="24" height="24" alt="Cloud Firewall (CFW)" /> | **Cloud Firewall (CFW)** | Control traffic and prevent intrusions |
 | <img src="src/icons/Security/CodeArts%20Inspector.svg" width="24" height="24" alt="CodeArts Inspector" /> | **CodeArts Inspector** | Automated web application vulnerability scanning |
 | <img src="src/icons/Security/Data%20Encryption%20Workshop%20%28DEW%29.svg" width="24" height="24" alt="Data Encryption Workshop (DEW)" /> | **Data Encryption Workshop (DEW)** | Encrypt data and manage keys on the cloud |
-| <img src="src/icons/Security/Data%20Security%20Center%20%28DSC%29.svg" width="24" height="24" alt="Data Security Center (DSC)" /> | **Data Security Center (DSC)** | Cloud native data security governance platform |
+| <img src="src/icons/Security/Data%20Security%20Center%20%28DSC%29.svg" width="24" height="24" alt="Data Security Center (DSC)" /> | **Data Security Center (DSC)** | Cloud-native data security governance platform |
 | <img src="src/icons/Security/Database%20Security%20Service%20%28DBSS%29.svg" width="24" height="24" alt="Database Security Service (DBSS)" /> | **Database Security Service (DBSS)** | Audit databases and detect SQL injections |
 | <img src="src/icons/Security/Edge%20Security%20%28EdgeSec%29.svg" width="24" height="24" alt="Edge Security (EdgeSec)" /> | **Edge Security (EdgeSec)** | Protect edge applications while improving acceleration |
 | <img src="src/icons/Security/Host%20Security%20Service%20%28HSS%29.svg" width="24" height="24" alt="Host Security Service (HSS)" /> | **Host Security Service (HSS)** | Manage assets, prevent intrusions, and eliminate vulnerabilities |
 | <img src="src/icons/Security/Key%20Management%20Service%20%28KMS%29.svg" width="24" height="24" alt="Key Management Service (KMS)" /> | **Key Management Service (KMS)** | Centralized key management and envelope encryption |
 | <img src="src/icons/Security/Managed%20Detection%20and%20Response%20%28MDR%29.svg" width="24" height="24" alt="Managed Detection and Response (MDR)" /> | **Managed Detection and Response (MDR)** | Managed threat detection and response service |
 | <img src="src/icons/Security/Network%20Detection%20and%20Response%20%28NDR%29.svg" width="24" height="24" alt="Network Detection and Response (NDR)" /> | **Network Detection and Response (NDR)** | Network traffic analysis for threat detection |
-| <img src="src/icons/Security/SecMaster.svg" width="24" height="24" alt="SecMaster" /> | **SecMaster** | Intelligent, next-gen cloud native security operations center |
+| <img src="src/icons/Security/SecMaster.svg" width="24" height="24" alt="SecMaster" /> | **SecMaster** | Intelligent, next-gen cloud-native security operations center |
 | <img src="src/icons/Security/Web%20Application%20Firewall%20%28WAF%29.svg" width="24" height="24" alt="Web Application Firewall (WAF)" /> | **Web Application Firewall (WAF)** | Shield web apps and websites against emerging threats 24/7 |
 
 ## Storage (10)

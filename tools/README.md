@@ -32,7 +32,17 @@ The `libraries/*.xml` draw.io libraries are generated from the `src/` source tre
    python3 tools/render-groups.py
    ```
 
-6. **Ship** — the two one-liners users run:
+6. **Regenerate** the per-service catalog and the README install links
+   (both are checked for drift in CI — `services.py --check` also
+   validates the README library-contents tables and that every
+   service has a description and a source):
+
+   ```sh
+   python3 tools/services.py
+   python3 tools/links.py --repo wallacelw/drawio-libraries
+   ```
+
+7. **Ship** — the two one-liners users run:
 
    - `tools/setup-vscode.sh` — the EDITOR side, run on the machine
      where you edit: offers to install VS Code (winget/snap/distro

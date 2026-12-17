@@ -118,6 +118,10 @@ def main() -> None:
             out.write_text(svg, encoding="utf-8")
             print(f"wrote {out.relative_to(ROOT)}")
     if check:
+        expected = {f.stem + ".svg" for f in files}
+        on_disk = {p.name for p in OUT.glob("*.svg")}
+        for extra in sorted(on_disk - expected):
+            drift.append(f"{extra} (orphan — no matching src/groups/*.xml)")
         if drift:
             print(f"DRIFT detected in: {', '.join(drift)}. "
                   "Run: python3 tools/render-groups.py")

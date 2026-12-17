@@ -33,7 +33,7 @@ Open [app.diagrams.net](https://app.diagrams.net) with **all 16 libraries
 loaded at once** — each category appears as its own group in the left
 **Shapes** panel. Nothing to download or unzip:
 
-[**Add all libraries to draw.io**](https://app.diagrams.net/?splash=0&libs=0&clibs=Uhttps%3A%2F%2Fraw.githubusercontent.com%2Fwallacelw%2Fdrawio-libraries%2Fv6.0%2Flibraries%2FHWC%20AI.xml;Uhttps%3A%2F%2Fraw.githubusercontent.com%2Fwallacelw%2Fdrawio-libraries%2Fv6.0%2Flibraries%2FHWC%20Analytics.xml;Uhttps%3A%2F%2Fraw.githubusercontent.com%2Fwallacelw%2Fdrawio-libraries%2Fv6.0%2Flibraries%2FHWC%20Business%20Applications.xml;Uhttps%3A%2F%2Fraw.githubusercontent.com%2Fwallacelw%2Fdrawio-libraries%2Fv6.0%2Flibraries%2FHWC%20Compute.xml;Uhttps%3A%2F%2Fraw.githubusercontent.com%2Fwallacelw%2Fdrawio-libraries%2Fv6.0%2Flibraries%2FHWC%20Containers%20%26%20Middleware.xml;Uhttps%3A%2F%2Fraw.githubusercontent.com%2Fwallacelw%2Fdrawio-libraries%2Fv6.0%2Flibraries%2FHWC%20Content%20Delivery%20%26%20Edge%20Computing.xml;Uhttps%3A%2F%2Fraw.githubusercontent.com%2Fwallacelw%2Fdrawio-libraries%2Fv6.0%2Flibraries%2FHWC%20Databases.xml;Uhttps%3A%2F%2Fraw.githubusercontent.com%2Fwallacelw%2Fdrawio-libraries%2Fv6.0%2Flibraries%2FHWC%20Developer%20Services.xml;Uhttps%3A%2F%2Fraw.githubusercontent.com%2Fwallacelw%2Fdrawio-libraries%2Fv6.0%2Flibraries%2FHWC%20General.xml;Uhttps%3A%2F%2Fraw.githubusercontent.com%2Fwallacelw%2Fdrawio-libraries%2Fv6.0%2Flibraries%2FHWC%20Groups.xml;Uhttps%3A%2F%2Fraw.githubusercontent.com%2Fwallacelw%2Fdrawio-libraries%2Fv6.0%2Flibraries%2FHWC%20Huawei%20Cloud%20Stack.xml;Uhttps%3A%2F%2Fraw.githubusercontent.com%2Fwallacelw%2Fdrawio-libraries%2Fv6.0%2Flibraries%2FHWC%20Media%20Services.xml;Uhttps%3A%2F%2Fraw.githubusercontent.com%2Fwallacelw%2Fdrawio-libraries%2Fv6.0%2Flibraries%2FHWC%20Migration%20%26%20O%26M%20Management.xml;Uhttps%3A%2F%2Fraw.githubusercontent.com%2Fwallacelw%2Fdrawio-libraries%2Fv6.0%2Flibraries%2FHWC%20Networking.xml;Uhttps%3A%2F%2Fraw.githubusercontent.com%2Fwallacelw%2Fdrawio-libraries%2Fv6.0%2Flibraries%2FHWC%20Security.xml;Uhttps%3A%2F%2Fraw.githubusercontent.com%2Fwallacelw%2Fdrawio-libraries%2Fv6.0%2Flibraries%2FHWC%20Storage.xml)
+[**Add all libraries to draw.io**](https://app.diagrams.net/?splash=0&libs=0&clibs=Uhttps%3A%2F%2Fraw.githubusercontent.com%2Fwallacelw%2Fdrawio-libraries%2Fv6.1%2Flibraries%2FHWC%20AI.xml;Uhttps%3A%2F%2Fraw.githubusercontent.com%2Fwallacelw%2Fdrawio-libraries%2Fv6.1%2Flibraries%2FHWC%20Analytics.xml;Uhttps%3A%2F%2Fraw.githubusercontent.com%2Fwallacelw%2Fdrawio-libraries%2Fv6.1%2Flibraries%2FHWC%20Business%20Applications.xml;Uhttps%3A%2F%2Fraw.githubusercontent.com%2Fwallacelw%2Fdrawio-libraries%2Fv6.1%2Flibraries%2FHWC%20Compute.xml;Uhttps%3A%2F%2Fraw.githubusercontent.com%2Fwallacelw%2Fdrawio-libraries%2Fv6.1%2Flibraries%2FHWC%20Containers%20%26%20Middleware.xml;Uhttps%3A%2F%2Fraw.githubusercontent.com%2Fwallacelw%2Fdrawio-libraries%2Fv6.1%2Flibraries%2FHWC%20Content%20Delivery%20%26%20Edge%20Computing.xml;Uhttps%3A%2F%2Fraw.githubusercontent.com%2Fwallacelw%2Fdrawio-libraries%2Fv6.1%2Flibraries%2FHWC%20Databases.xml;Uhttps%3A%2F%2Fraw.githubusercontent.com%2Fwallacelw%2Fdrawio-libraries%2Fv6.1%2Flibraries%2FHWC%20Developer%20Services.xml;Uhttps%3A%2F%2Fraw.githubusercontent.com%2Fwallacelw%2Fdrawio-libraries%2Fv6.1%2Flibraries%2FHWC%20General.xml;Uhttps%3A%2F%2Fraw.githubusercontent.com%2Fwallacelw%2Fdrawio-libraries%2Fv6.1%2Flibraries%2FHWC%20Groups.xml;Uhttps%3A%2F%2Fraw.githubusercontent.com%2Fwallacelw%2Fdrawio-libraries%2Fv6.1%2Flibraries%2FHWC%20Huawei%20Cloud%20Stack.xml;Uhttps%3A%2F%2Fraw.githubusercontent.com%2Fwallacelw%2Fdrawio-libraries%2Fv6.1%2Flibraries%2FHWC%20Media%20Services.xml;Uhttps%3A%2F%2Fraw.githubusercontent.com%2Fwallacelw%2Fdrawio-libraries%2Fv6.1%2Flibraries%2FHWC%20Migration%20%26%20O%26M%20Management.xml;Uhttps%3A%2F%2Fraw.githubusercontent.com%2Fwallacelw%2Fdrawio-libraries%2Fv6.1%2Flibraries%2FHWC%20Networking.xml;Uhttps%3A%2F%2Fraw.githubusercontent.com%2Fwallacelw%2Fdrawio-libraries%2Fv6.1%2Flibraries%2FHWC%20Security.xml;Uhttps%3A%2F%2Fraw.githubusercontent.com%2Fwallacelw%2Fdrawio-libraries%2Fv6.1%2Flibraries%2FHWC%20Storage.xml)
 
 The link loads the libraries straight from [GitHub](https://github.com/wallacelw/drawio-libraries)
 pinned to the latest release tag, so it always serves the published version.
@@ -79,18 +79,15 @@ VS Code renders it, the agent writes and edits it.
    curl -fsSL https://raw.githubusercontent.com/wallacelw/drawio-libraries/main/tools/setup-vscode.sh | bash
    ```
 
-   The script asks for up to three things and skips whatever is already
+   The script asks for up to three steps and skips whatever is already
    in place: install VS Code if missing (winget on Windows 11, snap or
    the distro package on Linux), install the extension if missing
    (`code --install-extension`), then install the shapes to a path you
    choose (default `~/.drawio-shapes`) and wire them into your user
    settings — absolute paths, so they appear in **every** window,
    including Remote-SSH workspaces on other machines. Your
-   `settings.json` is backed up before it is modified. Re-running is
-   version-aware and idempotent: it updates the shapes when a newer
-   release exists and leaves the settings alone (the paths never
-   change). `--ref <tag>` pins a version, `--dir <path>` changes the
-   shapes directory, `--yes` skips prompts.
+   `settings.json` is backed up before it is modified, and re-runs
+   leave it alone (the paths never change).
 
    `.drawio` files open as visual tabs while staying plain-text XML
    underneath, so diffs and merges work like any code file.
@@ -128,13 +125,14 @@ VS Code renders it, the agent writes and edits it.
 
    It also adds a marked pointer section to the project's `AGENTS.md`
    so your agent knows the shapes exist before drawing anything.
-   Re-running is version-aware and idempotent, in any project: it
-   detects the installed version and upgrades when a newer release
-   exists, verifies every file against `.sha256` and restores
-   modified or missing ones (extra files are left alone), and skips
-   what is already done — up-to-date runs end with "nothing to do".
-   `--ref <tag>` pins a version, `--dir <name>` changes the install
-   directory. No sudo; writes only inside your project.
+   No sudo; writes only inside your project.
+
+   Both one-liners are version-aware and idempotent: re-running
+   upgrades when a newer release exists, verifies every file against
+   `.sha256` and restores modified or missing ones (extra files are
+   left alone), and skips what is already done — up-to-date runs end
+   with "nothing to do". `--ref <tag>` pins a version, `--dir` changes
+   the target directory, `--yes` skips prompts.
 
 ### Using it
 
@@ -152,8 +150,8 @@ setup so the new settings take effect.
 
 ## 📚 Library contents
 
-**240 icons: 227 Huawei Cloud service icons across 14 categories, 13
-vendor-agnostic General icons, plus 11 architecture groups.**
+**240 icons (227 Huawei Cloud service icons across 14 categories + 13
+vendor-agnostic General icons), plus 11 architecture groups.**
 The full list — every service with its icon and a one-line description —
 is in [SERVICES.md](./SERVICES.md).
 
@@ -214,8 +212,10 @@ rendered as it appears in draw.io.
 │   └── README.md                       # the round-trip workflow, step by step
 ├── .github/workflows/                  # CI (validation + drift checks) and release
 │                                       # (publishes the XMLs + zip on v* tags)
-├── .vscode/                            # draw.io extension recommendation + the 16
-│                                       # custom libraries for Workflow 3
+├── .vscode/                            # contributor convenience: extension
+│                                       # recommendation + the 16 libraries
+│                                       # when editing THIS repo in VS Code
+│                                       # (Workflow 3 uses your user settings)
 ├── img/                                # README media + group renderings (groups/)
 ├── SERVICES.md                         # generated per-service catalog (icons + blurbs)
 ├── README.md / README.pt.md           # this documentation (English / Português)
@@ -228,8 +228,9 @@ To add or update an icon: drop the SVG in `src/icons/<Category>/`, add it to
 `src/manifest.json` (and `src/descriptions.json`, plus `src/sources.json`
 with the official page it comes from), run `python3 tools/build.py`
 and `python3 tools/services.py`, and open a pull request. Please keep SVGs
-square (40×40 viewBox, matching the set) and use the official service name
-as the title.
+square — any square viewBox works (the set mixes 40×40 and 72×72; the
+build renders every icon at a fixed aspect) — and use the official
+service name as the title.
 
 ## 📄 License and notices
 

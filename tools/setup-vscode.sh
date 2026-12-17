@@ -4,7 +4,7 @@
 # extension, and the draw.io libraries in your user settings.
 #
 # Run this on the machine where you edit diagrams (your laptop/desktop —
-# NOT the SSH server). It asks for up to three things and skips whatever
+# NOT the SSH server). It asks for up to three steps and skips whatever
 # is already in place:
 #   1. VS Code            — detected via its CLI or extensions dir; if
 #                            missing you are OFFERED an install (winget on
@@ -46,6 +46,15 @@ REF=""
 SHAPES=""
 YES=""
 
+# sha256sum (Linux) or shasum -a 256 (macOS) — whichever is available
+SHA_BIN=""
+if command -v sha256sum >/dev/null 2>&1; then SHA_BIN="sha256sum"
+elif command -v shasum >/dev/null 2>&1; then SHA_BIN="shasum -a 256"; fi
+sha_check() {
+    if [ "$SHA_BIN" = "sha256sum" ]; then sha256sum --quiet -c "$1";
+    else shasum -a 256 -c "$1"; fi
+}
+
 if [ -t 1 ] && [ -z "${NO_COLOR:-}" ]; then
     BOLD="\033[1m"; DIM="\033[2m"; GREEN="\033[32m"; RST="\033[0m"
 else
@@ -59,7 +68,7 @@ setup-vscode.sh — set up VS Code + the Draw.io Integration extension +
 the Huawei Cloud draw.io libraries, on THIS machine (user level).
 
 Run it where you edit diagrams (your laptop/desktop). It asks for up to
-three things and skips whatever is already in place:
+three steps and skips whatever is already in place:
   1. VS Code (offered via winget / snap / package if missing)
   2. the Draw.io Integration extension (offered via the VS Code CLI)
   3. the shapes package (path of your choice, default ~/.drawio-shapes)
@@ -197,6 +206,9 @@ while [ $# -gt 0 ]; do
         *) echo "setup-vscode.sh: unknown option: $1" >&2; usage >&2; exit 2 ;;
     esac
 done
+case "$REF" in
+    *[!A-Za-z0-9._/-]*|*..*) die "--ref must be a tag or branch name (got: $REF)" ;;
+esac
 
 # --- platform ---------------------------------------------------------------------
 OS="linux"
@@ -212,6 +224,9 @@ esac
 
 TMP="$(mktemp -d)"
 trap 'rm -rf "$TMP"' EXIT
+trap 'exit 130' INT
+trap 'exit 143' TERM
+trap 'exit 129' HUP
 
 # --- user settings path per editor variant ----------------------------------------
 # $1 = code | code-insiders | codium | cursor
@@ -326,7 +341,7 @@ else
         sub "      $INST_CMD"
         if [ -n "$YES" ] || confirm "Install VS Code now?"; then
             begin "  Installing VS Code"
-            if sh -c "$INST_CMD"; then
+            if sh -c "$INST_CMD" </dev/null; then
                 end "done — restart your terminal, then re-run this script"
                 exit 0
             fi
@@ -348,10 +363,11 @@ fi
 EXT="missing"
 EXT_VIA=""
 EXT_EDITOR=""
+EXT_PAT="$(printf '%s' "$EXT_ID" | sed 's/[.]/\\./g')"
 for cli in code code-insiders codium cursor; do
     command -v "$cli" >/dev/null 2>&1 || continue
     if [ -z "$EXT_VIA" ]; then
-        if "$cli" --list-extensions 2>/dev/null | grep -Eqi "^$EXT_ID(@|$)"; then
+        if "$cli" --list-extensions 2>/dev/null | grep -Eqi "^$EXT_PAT(@|$)"; then
             EXT_VIA="$cli --list-extensions"
             EXT_EDITOR="$cli"
         fi
@@ -382,7 +398,7 @@ fi
 echo
 hdr "  2) Draw.io Integration extension"
 if [ "$EXT" = "installed" ]; then
-    ok "  already installed ✓ (detected via $EXT_VIA)"
+    ok "  already installed (detected via $EXT_VIA)"
 else
     sub "  not installed"
     if [ -n "$CODE_CLI" ]; then
@@ -459,9 +475,38 @@ def load_jsonc(path):
         else:
             out.append(c); i += 1
     try:
-        return json.loads("".join(out))
+        return json.loads(strip_trailing_commas("".join(out)))
     except json.JSONDecodeError:
         return None
+
+def strip_trailing_commas(text):
+    # VS Code tolerates trailing commas in settings.json; json.loads does
+    # not. Drop commas followed only by whitespace up to a closing brace
+    # or bracket (never inside a string literal).
+    out, i, n = [], 0, len(text)
+    in_str = False
+    while i < n:
+        c = text[i]
+        if in_str:
+            out.append(c)
+            if c == "\\" and i + 1 < n:
+                out.append(text[i + 1]); i += 2; continue
+            if c == '"':
+                in_str = False
+            i += 1
+        elif c == '"':
+            in_str = True; out.append(c); i += 1
+        elif c == ",":
+            j = i + 1
+            while j < n and text[j] in " \t\r\n":
+                j += 1
+            if j < n and text[j] in "}]":
+                i += 1
+            else:
+                out.append(c); i += 1
+        else:
+            out.append(c); i += 1
+    return "".join(out)
 
 def write_json(path, data):
     tmp = path.with_name(path.name + ".tmp")
@@ -530,8 +575,8 @@ if mode == "status":
 # apply
 sdata = load_jsonc(settings)
 if sdata is None and settings.exists():
-    print("WARNING: settings.json exists but could not be parsed — a backup"
-          " was still made; paste this array under the key"
+    print("WARNING: settings.json exists but could not be parsed — it was"
+          " left untouched; paste this array under the key"
           f" \"{KEY}\" manually:", file=sys.stderr)
     print(json.dumps(entries, indent=2), file=sys.stderr)
     print("status=manual", end="")
@@ -568,7 +613,11 @@ if [ -z "$SHAPES" ]; then
     echo "  → $SHAPES"
 fi
 case "$SHAPES" in
-    */*) ;;
+    '~'|'~/'*) SHAPES="$HOME${SHAPES#"~"}" ;;   # expand ~ the prompt cannot
+    '~'*)      die "cannot expand '~other-user' paths — use the absolute path" ;;
+esac
+case "$SHAPES" in
+    /*) ;;
     *)  die "the shapes path must be absolute (got: $SHAPES)" ;;
 esac
 
@@ -579,11 +628,17 @@ PKG="new"
 if [ -n "$INSTALLED" ] || [ -e "$SHAPES/libraries" ]; then
     if [ "$INSTALLED" = "$REF" ]; then PKG="uptodate"; else PKG="update"; fi
 fi
-README_RESTORED=0
-if [ "$PKG" = "uptodate" ] && [ ! -f "$SHAPES/README.md" ]; then
-    write_readme "$SHAPES"
-    README_RESTORED=1
+# at the right version: check integrity — modified/missing files -> repair
+MOD_LIST=""; MISS_LIST=""; MOD_N=0; MISS_N=0
+if [ "$PKG" = "uptodate" ] && [ -f "$SHAPES/.sha256" ] && [ -n "$SHA_BIN" ]; then
+    ( cd "$SHAPES" && sha_check .sha256 ) > "$TMP/verify.out" 2>&1 || true
+    MOD_LIST="$(sed -n 's/: FAILED$//p' "$TMP/verify.out" || true)"
+    MISS_LIST="$(sed -n 's/: FAILED open or read$//p' "$TMP/verify.out" || true)"
+    MOD_N=$(count "$MOD_LIST")
+    MISS_N=$(count "$MISS_LIST")
+    if [ "$MOD_N" -gt 0 ] || [ "$MISS_N" -gt 0 ]; then PKG="repair"; fi
 fi
+README_RESTORED=0
 
 STAGE=""
 if [ "$PKG" != "uptodate" ]; then
@@ -596,7 +651,7 @@ if [ "$PKG" != "uptodate" ]; then
     else
         echo; die "need curl or wget"
     fi
-    ROOT_DIR="$(tar -tzf "$TMP/shapes.tar.gz" | head -1 | cut -d/ -f1)"
+    ROOT_DIR="$(tar -tzf "$TMP/shapes.tar.gz" | head -n 1 | cut -d/ -f1)"
     tar -xzf "$TMP/shapes.tar.gz" -C "$TMP" \
         "$ROOT_DIR/libraries" "$ROOT_DIR/src/icons" "$ROOT_DIR/src/groups"
     STAGE="$TMP/stage"
@@ -604,10 +659,11 @@ if [ "$PKG" != "uptodate" ]; then
     mv "$TMP/$ROOT_DIR/libraries" "$STAGE/libraries"
     mv "$TMP/$ROOT_DIR/src/icons"  "$STAGE/icons"
     mv "$TMP/$ROOT_DIR/src/groups" "$STAGE/groups"
+    rm -f "$STAGE/groups/manifest.json"   # build metadata, not package content
     write_readme "$STAGE"
-    if command -v sha256sum >/dev/null 2>&1; then
-        ( cd "$STAGE" && find libraries icons groups -type f -exec sha256sum {} + \
-            && sha256sum README.md ) \
+    if [ -n "$SHA_BIN" ]; then
+        ( cd "$STAGE" && find libraries icons groups -type f -exec $SHA_BIN {} + \
+            && $SHA_BIN README.md ) \
             | awk '{ h=$1; sub(/^[0-9a-f]+ +/, ""); print h "  " $0 }' \
             | LC_ALL=C sort -k2 > "$TMP/stage.sha256"
     fi
@@ -629,15 +685,29 @@ if [ "$PY_OK" = 1 ] && [ -n "$SETTINGS_FILE" ]; then
             user=*)     WUSER="${kv#user=}" ;;
         esac
     done
+elif [ "$PY_OK" != 1 ] && [ -n "$SETTINGS_FILE" ] && [ -f "$SETTINGS_FILE" ]; then
+    # no python3: rough check — enough of our entryIds already in the file?
+    _src="$SHAPES"; [ -n "$STAGE" ] && _src="$STAGE"
+    _want=$(find "$_src/libraries" -name '*.xml' 2>/dev/null | wc -l | tr -d ' ')
+    _have=$(grep -c '"entryId": "hwc-' "$SETTINGS_FILE" 2>/dev/null) || _have=0
+    if [ "$_want" -gt 0 ] && [ "$_have" -ge "$_want" ]; then
+        SETTINGS_STATE="ok"; WEXP="$_want"
+    fi
 fi
 
 PKG_PENDING=0
 [ "$PKG" != "uptodate" ] && PKG_PENDING=1
 WIRE_PENDING=0
-[ "$SETTINGS_STATE" = "ok" ] || WIRE_PENDING=1
+if [ -n "$SETTINGS_FILE" ]; then
+    [ "$SETTINGS_STATE" = "ok" ] || WIRE_PENDING=1
+fi
 
 # --- nothing to do? --------------------------------------------------------------------
 if [ "$PKG_PENDING" = 0 ] && [ "$WIRE_PENDING" = 0 ]; then
+    if [ -d "$SHAPES/libraries" ] && [ ! -f "$SHAPES/README.md" ]; then
+        write_readme "$SHAPES"
+        sub "  README.md — restored (was missing)"
+    fi
     echo
     ok "Everything is up to date — nothing to do."
     sub "  shapes @ $SHAPES ($REF)"
@@ -653,8 +723,12 @@ sub "    shapes   — $SHAPES"
 case "$PKG" in
     new)     sub "               new install @ $REF ($(pkg_counts "$STAGE"))" ;;
     update)  sub "               update ${INSTALLED:-existing} → $REF" ;;
+    repair)  sub "               restore $((MOD_N + MISS_N)) modified/missing file(s) @ $REF" ;;
     uptodate) sub "               up to date @ $REF (nothing to do)" ;;
 esac
+if [ "$PKG" = "uptodate" ] && [ -d "$SHAPES/libraries" ] && [ ! -f "$SHAPES/README.md" ]; then
+    sub "               README.md missing — will be restored"
+fi
 if [ -n "$SETTINGS_FILE" ]; then
     sub "    settings — $SETTINGS_FILE"
     case "$SETTINGS_STATE" in
@@ -676,6 +750,7 @@ if [ "$PKG_PENDING" = 1 ]; then
     case "$PKG" in
         new)    Q="Install the shapes @ $REF into $SHAPES?" ;;
         update) Q="Update the shapes in $SHAPES to $REF?" ;;
+        repair) Q="Restore the modified/missing shapes files in $SHAPES?" ;;
     esac
     if [ -n "$YES" ] || confirm "$Q"; then
         DO_PKG=1
@@ -693,6 +768,14 @@ if [ "$WIRE_PENDING" = 1 ]; then
     fi
 fi
 
+# self-heal the agent README on an existing install — only after consent
+# (new/update installs ship it in the package anyway)
+if { [ "$DO_PKG" = 1 ] || [ "$DO_WIRE" = 1 ]; } \
+        && [ -d "$SHAPES/libraries" ] && [ ! -f "$SHAPES/README.md" ]; then
+    write_readme "$SHAPES"
+    README_RESTORED=1
+fi
+
 # --- apply --------------------------------------------------------------------------------
 if [ "$DO_PKG" = 1 ]; then
     case "$PKG" in
@@ -706,11 +789,13 @@ if [ "$DO_PKG" = 1 ]; then
             begin "  Updating"
             cp -R "$STAGE/libraries" "$STAGE/icons" "$STAGE/groups" "$SHAPES/"
             cp "$STAGE/README.md" "$SHAPES/README.md"
-            if [ -f "$TMP/stage.sha256" ]; then
+            if [ -f "$TMP/stage.sha256" ] && [ -f "$SHAPES/.sha256" ]; then
+                # remove only files the OLD package shipped (its .sha256)
+                # that the new one does not — user extras are untouched
                 awk '{ h=$1; sub(/^[0-9a-f]+ +/, ""); print }' "$TMP/stage.sha256" \
                     | LC_ALL=C sort > "$TMP/paths.new"
-                ( cd "$SHAPES" && find libraries icons groups -type f ) \
-                    | LC_ALL=C sort > "$TMP/paths.old" || true
+                awk '{ h=$1; sub(/^[0-9a-f]+ +/, ""); print }' "$SHAPES/.sha256" \
+                    | LC_ALL=C sort > "$TMP/paths.old"
                 comm -23 "$TMP/paths.old" "$TMP/paths.new" | while IFS= read -r f; do
                     rm -f "$SHAPES/$f"
                 done
@@ -718,6 +803,16 @@ if [ "$DO_PKG" = 1 ]; then
                     -type d -empty -delete 2>/dev/null || true
             fi
             end "$(pkg_counts "$SHAPES")"
+            ;;
+        repair)
+            begin "  Restoring"
+            { printf '%s\n' "$MOD_LIST"; printf '%s\n' "$MISS_LIST"; } \
+                | while IFS= read -r f; do
+                    [ -n "$f" ] || continue
+                    mkdir -p "$SHAPES/$(dirname "$f")"
+                    cp "$STAGE/$f" "$SHAPES/$f"
+                done
+            end "$((MOD_N + MISS_N)) file(s) restored"
             ;;
     esac
     begin "  Stamping"
@@ -728,10 +823,14 @@ if [ "$DO_PKG" = 1 ]; then
     else
         end ".version = $REF"
     fi
-    if [ -f "$SHAPES/.sha256" ] && command -v sha256sum >/dev/null 2>&1; then
+    if [ -f "$SHAPES/.sha256" ] && [ -n "$SHA_BIN" ]; then
         begin "  Verifying"
-        ( cd "$SHAPES" && sha256sum --quiet -c .sha256 ) >/dev/null 2>&1
-        end "$(wc -l < "$SHAPES/.sha256" | tr -d ' ') files OK"
+        if ( cd "$SHAPES" && sha_check .sha256 ) >/dev/null 2>&1; then
+            end "$(wc -l < "$SHAPES/.sha256" | tr -d ' ') files OK"
+        else
+            end "FAILED"
+            die "integrity check failed — .sha256 does not match the installed files"
+        fi
     fi
 fi
 if [ "$DO_WIRE" = 1 ]; then
@@ -768,6 +867,7 @@ fi
 APPLIED=0
 [ "$DO_PKG" = 1 ] && APPLIED=1
 [ "$DO_WIRE" = 1 ] && APPLIED=1
+[ "$README_RESTORED" = 1 ] && APPLIED=1
 if [ "$APPLIED" != 1 ]; then
     echo
     echo "Aborted — nothing was changed."
@@ -776,8 +876,16 @@ fi
 
 echo
 ok "Done — $REPO@$REF"
-sub "  shapes @ $SHAPES ($([ "$PKG" = uptodate ] && echo "already $REF" || echo "$REF"))"
-sub "  settings — $SETTINGS_FILE (user level; applies to every window,"
-sub "    including Remote-SSH workspaces)"
-sub "  reload the VS Code window; the HWC groups appear in the shapes sidebar"
+if [ "$DO_PKG" = 1 ]; then
+    sub "  shapes @ $SHAPES ($REF)"
+elif [ "$README_RESTORED" = 1 ]; then
+    sub "  shapes @ $SHAPES (already $REF · README.md restored)"
+else
+    sub "  shapes @ $SHAPES (already $REF)"
+fi
+if [ "$DO_WIRE" = 1 ]; then
+    sub "  settings — $SETTINGS_FILE (user level; applies to every window,"
+    sub "    including Remote-SSH workspaces)"
+    sub "  reload the VS Code window; the HWC groups appear in the shapes sidebar"
+fi
 sub "  re-run any time: it updates the shapes when a newer release exists"

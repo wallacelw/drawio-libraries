@@ -55,10 +55,38 @@ def source_link(url: str) -> str:
     return f"[{label}]({url})"
 
 
+def check_data(manifest: dict, descs: dict, sources: dict) -> None:
+    """Fail loudly on missing or orphan descriptions/sources — a blank
+    cell in SERVICES.md is never acceptable."""
+    problems = []
+    icon_titles = {e["title"] for entries in manifest["categories"].values()
+                   for e in entries}
+    for label, data in (("descriptions.json [icons]", descs["icons"]),
+                       ("sources.json", sources)):
+        missing = sorted(icon_titles - set(data))
+        orphans = sorted(set(data) - icon_titles)
+        if missing:
+            problems.append(f"{label}: no entry for {missing}")
+        if orphans:
+            problems.append(f"{label}: orphan entries {orphans}")
+    groups = json.loads((SRC / "groups" / "manifest.json").read_text(encoding="utf-8"))
+    group_titles = {g["title"] for g in groups}
+    missing = sorted(group_titles - set(descs["groups"]))
+    orphans = sorted(set(descs["groups"]) - group_titles)
+    if missing:
+        problems.append(f"descriptions.json [groups]: no entry for {missing}")
+    if orphans:
+        problems.append(f"descriptions.json [groups]: orphan entries {orphans}")
+    if problems:
+        sys.exit("DATA MISMATCH:\n  " + "\n  ".join(problems))
+
+
 def generate() -> str:
     libs = json.loads((SRC / "libraries.json").read_text(encoding="utf-8"))
     manifest = json.loads((SRC / "manifest.json").read_text(encoding="utf-8"))
     descs = json.loads((SRC / "descriptions.json").read_text(encoding="utf-8"))
+    sources = json.loads((SRC / "sources.json").read_text(encoding="utf-8"))
+    check_data(manifest, descs, sources)
 
     lines = [
         "# Service catalog",
@@ -75,12 +103,14 @@ def generate() -> str:
     ]
     cats = [spec["category"] for spec in libs.values() if spec["type"] == "icons"]
     cats.sort()
-    lines.append(" | ".join(
+    jump = [
         f"[{c}](#{github_slug(f'{c} ({len(manifest['categories'][c])}')})"
-        for c in cats))
-    lines.append(f" | [Groups (container shapes)]"
-                 f"(#{github_slug('Groups (container shapes)')})")
-    lines.append(" | [Sources](#sources)")
+        for c in cats
+    ]
+    jump.append(f"[Groups (container shapes)]"
+                f"(#{github_slug('Groups (container shapes)')})")
+    jump.append("[Sources](#sources)")
+    lines.append(" | ".join(jump))
     lines += ["", "---", ""]
 
     for cat in cats:
@@ -168,6 +198,12 @@ def readme_summary() -> str:
     return "\n".join(lines)
 
 
+def readme_rows(path: Path) -> list:
+    """The library-contents table rows in a README (language-neutral)."""
+    pat = re.compile(r"^\| \[[^\]]+\]\(\./SERVICES\.md#[^)]+\) \| \d+ \|$")
+    return [l for l in path.read_text(encoding="utf-8").splitlines() if pat.match(l)]
+
+
 def main() -> None:
     if "--format" in sys.argv[1:]:
         if "readme" in sys.argv[1:]:
@@ -177,12 +213,21 @@ def main() -> None:
         return
     content = generate()
     if "--check" in sys.argv[1:]:
+        problems = []
         existing = OUT.read_text(encoding="utf-8") if OUT.exists() else ""
         if existing != content:
-            print("DRIFT detected: SERVICES.md is out of date. "
-                  "Run `python3 tools/services.py`.")
+            problems.append("SERVICES.md is out of date")
+        expected = readme_summary().splitlines()
+        for name in ("README.md", "README.pt.md"):
+            if readme_rows(ROOT / name) != expected:
+                problems.append(f"{name} library-contents table is out of date")
+        if problems:
+            print("DRIFT detected: " + "; ".join(problems) + ". "
+                  "Run `python3 tools/services.py` and refresh the README "
+                  "tables with `python3 tools/services.py --format readme`.")
             sys.exit(1)
         print("OK: SERVICES.md matches generated output.")
+        print("OK: README.md / README.pt.md contents tables match generated output.")
     else:
         OUT.write_text(content, encoding="utf-8")
         print(f"Wrote {OUT}")

@@ -41,6 +41,15 @@ set -eu
 LC_ALL=C
 export LC_ALL
 
+# sha256sum (Linux) or shasum -a 256 (macOS) — whichever is available
+SHA_BIN=""
+if command -v sha256sum >/dev/null 2>&1; then SHA_BIN="sha256sum"
+elif command -v shasum >/dev/null 2>&1; then SHA_BIN="shasum -a 256"; fi
+sha_check() {
+    if [ "$SHA_BIN" = "sha256sum" ]; then sha256sum --quiet -c "$1";
+    else shasum -a 256 -c "$1"; fi
+}
+
 REPO="wallacelw/drawio-libraries"
 DIR="drawio-shapes"
 REF=""
@@ -235,16 +244,21 @@ $AG_END
 EOF
 }
 
-# AGENTS.md state: absent | present | ok (markers with current content)
+# AGENTS.md state: absent | present | ok (markers with current content).
+# The awk programs strip a trailing \r first, so a CRLF AGENTS.md (Windows
+# editors) matches the markers just like an LF one; refreshing normalizes
+# the file to LF.
 agents_state() {
     [ -f "$AG_FILE" ] || { echo absent; return; }
     if grep -qF "$AG_BEGIN" "$AG_FILE" && grep -qF "$AG_END" "$AG_FILE"; then
         # compare the section CONTENT (without the marker lines)
         agents_section "$1" | awk -v b="$AG_BEGIN" -v e="$AG_END" '
+            { sub(/\r$/, "") }
             $0 == b || $0 == e { next }
             { print }
         ' > "$TMP/section.now"
         awk -v b="$AG_BEGIN" -v e="$AG_END" '
+            { sub(/\r$/, "") }
             $0 == b { insec = 1; next }
             $0 == e { insec = 0; next }
             insec { print }
@@ -275,11 +289,12 @@ agents_apply() {
         return
     fi
     awk -v secfile="$TMP/section.md" -v b="$AG_BEGIN" -v e="$AG_END" '
+        { sub(/\r$/, "") }
         $0 == b { insec = 1; while ((getline l < secfile) > 0) print l; next }
         $0 == e { insec = 0; next }
         !insec { print }
-    ' "$AG_FILE" > "$AG_FILE.new"
-    mv "$AG_FILE.new" "$AG_FILE"
+    ' "$AG_FILE" > "$TMP/agents.new"
+    mv "$TMP/agents.new" "$AG_FILE"
     echo "refreshed"
 }
 
@@ -299,10 +314,15 @@ case "$DIR" in
     .|./|/*|*..*|*/*) die "--dir must be a simple name inside the project" ;;
 esac
 [ -e "$DIR" ] && [ ! -d "$DIR" ] && die "'$DIR' exists and is not a directory"
+case "$REF" in
+    *[!A-Za-z0-9._/-]*|*..*) die "--ref must be a tag or branch name (got: $REF)" ;;
+esac
 # Refuse to clobber same-named directories that are not a previous
 # install of these shapes (e.g. --dir src on a project with src/icons).
+# A previous install is recognized by its markers (.version/.sha256) —
+# not by any one content file, so a partial install can still be repaired.
 if [ -e "$DIR/libraries" ] || [ -e "$DIR/icons" ] || [ -e "$DIR/groups" ]; then
-    [ -f "$DIR/libraries/HWC Groups.xml" ] || \
+    [ -f "$DIR/.version" ] || [ -f "$DIR/.sha256" ] || \
         die "refusing to overwrite '$DIR' — it already contains libraries/icons/groups that are not these shapes; pick another --dir"
 fi
 if [ "$PWD" = "$HOME" ] || [ "$PWD" = "/" ]; then
@@ -311,6 +331,9 @@ fi
 
 TMP="$(mktemp -d)"
 trap 'rm -rf "$TMP"' EXIT
+trap 'exit 130' INT
+trap 'exit 143' TERM
+trap 'exit 129' HUP
 
 hdr "Huawei Cloud draw.io shapes"
 sub "  project: $PWD"
@@ -341,9 +364,9 @@ INSTALLED=""
 
 HAVE_SUM=0
 MOD_LIST=""; MISS_LIST=""; EXTRA_LIST=""
-if [ -f "$DIR/.sha256" ] && command -v sha256sum >/dev/null 2>&1; then
+if [ -f "$DIR/.sha256" ] && [ -n "$SHA_BIN" ]; then
     HAVE_SUM=1
-    ( cd "$DIR" && sha256sum --quiet -c .sha256 ) >"$TMP/verify.out" 2>&1 || true
+    ( cd "$DIR" && sha_check .sha256 ) >"$TMP/verify.out" 2>&1 || true
     MOD_LIST="$(sed -n 's/: FAILED$//p' "$TMP/verify.out" || true)"
     MISS_LIST="$(sed -n 's/: FAILED open or read$//p' "$TMP/verify.out" || true)"
     find "$DIR/libraries" "$DIR/icons" "$DIR/groups" -type f 2>/dev/null \
@@ -366,12 +389,10 @@ if [ -n "$INSTALLED" ] || [ -e "$DIR/libraries" ] || [ -e "$DIR/icons" ] || [ -e
     fi
 fi
 
-# self-heal the agent README on existing installs (v5.x installs predate it)
+# agent README self-heal (v5.x installs predate it): README_RESTORED is set
+# after the prompt (nothing is written before you confirm) or in the
+# nothing-to-do exit path
 README_RESTORED=0
-if [ -d "$DIR/libraries" ] && [ ! -f "$DIR/README.md" ]; then
-    write_readme "$DIR"
-    README_RESTORED=1
-fi
 
 # --- fetch + stage the release (before the plan, so it is exact) ---------------
 STAGE=""
@@ -386,7 +407,7 @@ if [ "$PKG" != "uptodate" ]; then
         echo; die "need curl or wget"
     fi
     # The tarball root directory varies with the ref (tag v5.9 -> drawio-libraries-5.9).
-    ROOT_DIR="$(tar -tzf "$TMP/shapes.tar.gz" | head -1 | cut -d/ -f1)"
+    ROOT_DIR="$(tar -tzf "$TMP/shapes.tar.gz" | head -n 1 | cut -d/ -f1)"
     tar -xzf "$TMP/shapes.tar.gz" -C "$TMP" \
         "$ROOT_DIR/libraries" "$ROOT_DIR/src/icons" "$ROOT_DIR/src/groups"
     STAGE="$TMP/stage"
@@ -394,10 +415,11 @@ if [ "$PKG" != "uptodate" ]; then
     mv "$TMP/$ROOT_DIR/libraries" "$STAGE/libraries"
     mv "$TMP/$ROOT_DIR/src/icons"  "$STAGE/icons"
     mv "$TMP/$ROOT_DIR/src/groups" "$STAGE/groups"
+    rm -f "$STAGE/groups/manifest.json"   # build metadata, not package content
     write_readme "$STAGE"
-    if command -v sha256sum >/dev/null 2>&1; then
-        ( cd "$STAGE" && find libraries icons groups -type f -exec sha256sum {} + \
-            && sha256sum README.md ) \
+    if [ -n "$SHA_BIN" ]; then
+        ( cd "$STAGE" && find libraries icons groups -type f -exec $SHA_BIN {} + \
+            && $SHA_BIN README.md ) \
             | awk '{ h=$1; sub(/^[0-9a-f]+ +/, ""); print h "  " $0 }' \
             | LC_ALL=C sort -k2 > "$TMP/stage.sha256"
         awk '{ h=$1; sub(/^[0-9a-f]+ +/, ""); print }' "$TMP/stage.sha256" \
@@ -438,6 +460,10 @@ PKG_PENDING=0
 
 # --- nothing to do? ---------------------------------------------------------------
 if [ "$PKG_PENDING" = 0 ] && [ "$AGENTS_PENDING" = 0 ]; then
+    if [ -d "$DIR/libraries" ] && [ ! -f "$DIR/README.md" ]; then
+        write_readme "$DIR"
+        sub "  $DIR/README.md — restored (was missing)"
+    fi
     echo
     ok "Everything is up to date — nothing to do."
     if [ "$HAVE_SUM" = 1 ]; then
@@ -468,7 +494,7 @@ case "$PKG" in
         if [ -f "$DIR/.sha256" ]; then
             sub "       $PKG_TOTAL files: $CH_N updated · $AD_N added · $RM_N removed (from the release)"
         else
-            sub "       full refresh (previous install has no integrity manifest)"
+            sub "       full refresh (no old manifest — files dropped from the release, if any, are left in place)"
         fi
         if [ "$MOD_N" -gt 0 ]; then
             sub "       ⚠ $MOD_N locally modified file(s) will be reset to the released version:"
@@ -533,6 +559,14 @@ if [ "$PKG_PENDING" = 1 ] || [ "$AGENTS_PENDING" = 1 ]; then
     fi
 fi
 
+# self-heal the agent README on an existing install — only after consent
+# (new/update installs ship it in the package anyway)
+if { [ "$DO_PROJ" = 1 ] || [ "$DO_AGENTS" = 1 ]; } \
+        && [ -d "$DIR/libraries" ] && [ ! -f "$DIR/README.md" ]; then
+    write_readme "$DIR"
+    README_RESTORED=1
+fi
+
 # --- apply: package first, then the AGENTS.md pointer -------------------------------
 if [ "$DO_PROJ" = 1 ]; then
     case "$PKG" in
@@ -574,10 +608,14 @@ if [ "$DO_PROJ" = 1 ]; then
     else
         end ".version = $REF (no .sha256 — sha256sum unavailable)"
     fi
-    if [ -f "$DIR/.sha256" ]; then
+    if [ -f "$DIR/.sha256" ] && [ -n "$SHA_BIN" ]; then
         begin "  Verifying"
-        ( cd "$DIR" && sha256sum --quiet -c .sha256 ) >/dev/null 2>&1
-        end "$PKG_TOTAL files OK"
+        if ( cd "$DIR" && sha_check .sha256 ) >/dev/null 2>&1; then
+            end "$PKG_TOTAL files OK"
+        else
+            end "FAILED"
+            die "integrity check failed — .sha256 does not match the installed files"
+        fi
     fi
 fi
 if [ "$DO_AGENTS" = 1 ]; then

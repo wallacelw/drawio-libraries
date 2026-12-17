@@ -13,15 +13,19 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0  # links.py --check needs tags for `git describe`
 
       - uses: actions/setup-python@v5
         with:
           python-version: "3.12"
 
-      - name: Rebuild libraries
+      - name: Run all drift checks
         run: |
-          python tools/build.py
           python tools/build.py --check
+          python tools/services.py --check
+          python tools/render-groups.py --check
+          python tools/links.py --repo wallacelw/drawio-libraries --check
 
       - name: Pack release assets
         run: |
