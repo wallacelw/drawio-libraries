@@ -1,15 +1,19 @@
 #!/bin/sh
 # install-shapes.sh — install the Huawei Cloud draw.io shapes into the
-# current project, for the Draw.io Integration VS Code extension and
-# for your AI coding agent (opencode, Claude Code, Cursor, ...).
+# current project, for your AI coding agent (opencode, Claude Code,
+# Cursor, ...).
 #
-# It first CHECKS VS Code and reports whether the extension is installed,
-# suggesting the marketplace link if not — it never installs the
-# extension itself. Then it asks for two things:
-#   1. wire up this project for the extension (.vscode/settings.json +
-#      .vscode/extensions.json) — only offered when the extension is
-#      really installed
-#   2. install the drawio-shapes/ package into the project (per project)
+# This is the PROJECT-side one-liner (Workflow 3, step 4): it puts the
+# shapes package into the project and makes it discoverable to the
+# agent —
+#   - drawio-shapes/ with libraries/, icons/, groups/ and an agent-facing
+#     README.md (how to write .drawio files with the shapes)
+#   - a marked pointer section in the project's AGENTS.md so agents know
+#     the shapes exist before drawing anything
+#
+# The EDITOR side (VS Code + the Draw.io Integration extension + the
+# libraries in your user settings) is a separate one-liner you run on
+# the machine where you edit: tools/setup-vscode.sh.
 #
 # Version-aware and idempotent — safe to re-run in any project at any
 # time; it detects what is already done and only changes what is needed:
@@ -24,13 +28,12 @@
 #   curl -fsSL https://raw.githubusercontent.com/wallacelw/drawio-libraries/main/tools/install-shapes.sh | bash
 #
 #   bash install-shapes.sh                  # latest release -> ./drawio-shapes
-#   bash install-shapes.sh --ref v5.13      # pin a tag, branch or commit
+#   bash install-shapes.sh --ref v6.0      # pin a tag, branch or commit
 #   bash install-shapes.sh --dir my-shapes  # custom install directory
-#   bash install-shapes.sh --yes            # skip the confirmation prompts
+#   bash install-shapes.sh --yes            # skip the confirmation prompt
 #
-# Shows a plan and asks twice — the wiring first (only when the extension
-# is installed), then the package — before touching anything; --yes
-# skips both prompts. No sudo; writes only under the current directory.
+# Shows a plan and asks once — before touching anything; --yes skips
+# the prompt. No sudo; writes only under the current directory.
 set -eu
 
 # Deterministic ordering everywhere (sort/comm agree, manifests are
@@ -54,19 +57,19 @@ LINE=42
 usage() {
     cat <<'EOF'
 install-shapes.sh — install the Huawei Cloud draw.io shapes into the
-current project, for the Draw.io Integration VS Code extension and
-for your AI coding agent.
+current project, for your AI coding agent.
 
-It first CHECKS VS Code and reports whether the extension is installed,
-suggesting the marketplace link if not — it never installs the
-extension itself. Then it asks for two things:
-  1. wire up this project for the extension (.vscode/settings.json +
-     .vscode/extensions.json) — only offered when the extension is
-     really installed
-  2. install the drawio-shapes/ package into the project (per project):
-     libraries/ (16 draw.io libraries), icons/ (240 SVGs by category),
-     groups/ (11 container templates), plus a .version marker and a
-     .sha256 integrity manifest
+This is the PROJECT-side one-liner (Workflow 3, step 4). It installs
+the drawio-shapes/ package into the project (per project):
+  libraries/ (16 draw.io libraries), icons/ (240 SVGs by category),
+  groups/ (11 container templates), an agent-facing README.md, plus a
+  .version marker and a .sha256 integrity manifest — and adds a marked
+  pointer section to the project's AGENTS.md so agents know the shapes
+  exist before drawing anything.
+
+The EDITOR side (VS Code + the Draw.io Integration extension + the
+libraries in your user settings) is a separate one-liner you run on
+the machine where you edit: tools/setup-vscode.sh.
 
 Version-aware and idempotent — safe to re-run in any project at any
 time; it detects what is already done and only changes what is needed:
@@ -77,13 +80,12 @@ time; it detects what is already done and only changes what is needed:
 
 Usage (from your project root):
   bash install-shapes.sh                  # latest release -> ./drawio-shapes
-  bash install-shapes.sh --ref v5.13     # pin a tag, branch or commit
-  bash install-shapes.sh --dir my-shapes # custom install directory
-  bash install-shapes.sh --yes           # skip the confirmation prompts
+  bash install-shapes.sh --ref v6.0       # pin a tag, branch or commit
+  bash install-shapes.sh --dir my-shapes  # custom install directory
+  bash install-shapes.sh --yes            # skip the confirmation prompt
 
-Shows a plan and asks twice — the wiring first (only when the extension
-is installed), then the package — before touching anything; --yes
-skips both prompts. No sudo; writes only under the current directory.
+Shows a plan and asks once — before touching anything; --yes skips
+the prompt. No sudo; writes only under the current directory.
 EOF
 }
 
@@ -158,6 +160,129 @@ show_tree() {
     sub "     └── .version       $REF marker + .sha256 integrity manifest"
 }
 
+# Agent-facing README written inside the package (counts computed from $1).
+write_readme() {
+    _t="$1"
+    _libs=$(find "$_t/libraries" -name '*.xml' | wc -l | tr -d ' ')
+    _icons=$(find "$_t/icons" -type f | wc -l | tr -d ' ')
+    _cats=$(find "$_t/icons" -mindepth 1 -maxdepth 1 -type d | wc -l | tr -d ' ')
+    _groups=$(find "$_t/groups" -name '*.xml' | wc -l | tr -d ' ')
+    cat > "$_t/README.md" <<EOF
+# Huawei Cloud draw.io shapes
+
+This package ships the official Huawei Cloud architecture shapes for
+draw.io diagrams, from https://github.com/wallacelw/drawio-libraries
+(release $REF). Installed by setup-vscode.sh / install-shapes.sh.
+
+## Layout
+
+- \`icons/<Category>/<Service>.svg\` — $_icons service icons in $_cats
+  categories (official Huawei Cloud artwork, plus 13 vendor-agnostic
+  General icons)
+- \`libraries/*.xml\` — $_libs draw.io libraries (one per category plus
+  groups); these feed the draw.io shape sidebar for humans, see the
+  repository README
+- \`groups/*.xml\` — $_groups architecture container templates (VPC,
+  subnet, CCE cluster, ...) as mxGraphModel XML
+- \`.version\` / \`.sha256\` — release marker + integrity manifest
+
+## For AI agents: creating a .drawio file
+
+1. Pick icons by service name, e.g.
+   \`icons/Compute/Elastic Cloud Server (ECS).svg\`. The full catalog
+   with one-line descriptions per service:
+   https://github.com/wallacelw/drawio-libraries/blob/main/SERVICES.md
+2. Embed an icon as a base64 data-URI image node:
+
+   <mxCell style="image;image=data:image/svg+xml,BASE64;aspect=fixed;"
+     vertex="1" parent="1">
+     <mxGeometry width="40" height="40" as="geometry" />
+   </mxCell>
+
+   where BASE64 is the base64 encoding of the SVG file content.
+3. For containers (VPC, AZ, CCE cluster, ...), copy the mxCell from
+   the matching file in groups/ into your mxGraphModel and adjust the
+   labels.
+4. Connect nodes with edges as usual (style="edgeStyle=orthogonalEdgeStyle;...").
+
+Worked examples and the human workflow (VS Code + the Draw.io
+Integration extension):
+https://github.com/wallacelw/drawio-libraries#readme
+EOF
+}
+
+# --- AGENTS.md pointer section (marked, idempotent) ---------------------------
+AG_BEGIN="<!-- hwc-shapes:begin -->"
+AG_END="<!-- hwc-shapes:end -->"
+AG_FILE="AGENTS.md"
+
+agents_section() {
+    _t="$1"
+    _libs=$(find "$_t/libraries" -name '*.xml' | wc -l | tr -d ' ')
+    _icons=$(find "$_t/icons" -type f | wc -l | tr -d ' ')
+    _cats=$(find "$_t/icons" -mindepth 1 -maxdepth 1 -type d | wc -l | tr -d ' ')
+    _groups=$(find "$_t/groups" -name '*.xml' | wc -l | tr -d ' ')
+    cat <<EOF
+$AG_BEGIN
+## Diagrams — Huawei Cloud draw.io shapes
+
+This project ships the Huawei Cloud draw.io shapes in \`$DIR/\`
+($_icons service icons in $_cats categories, $_libs draw.io libraries,
+$_groups group templates). Before creating or editing any \`.drawio\`
+file, read \`$DIR/README.md\` — it explains the layout and how to
+embed icons and group templates in draw.io XML.
+$AG_END
+EOF
+}
+
+# AGENTS.md state: absent | present | ok (markers with current content)
+agents_state() {
+    [ -f "$AG_FILE" ] || { echo absent; return; }
+    if grep -qF "$AG_BEGIN" "$AG_FILE" && grep -qF "$AG_END" "$AG_FILE"; then
+        # compare the section CONTENT (without the marker lines)
+        agents_section "$1" | awk -v b="$AG_BEGIN" -v e="$AG_END" '
+            $0 == b || $0 == e { next }
+            { print }
+        ' > "$TMP/section.now"
+        awk -v b="$AG_BEGIN" -v e="$AG_END" '
+            $0 == b { insec = 1; next }
+            $0 == e { insec = 0; next }
+            insec { print }
+        ' "$AG_FILE" > "$TMP/section.cur"
+        if cmp -s "$TMP/section.cur" "$TMP/section.now"; then
+            echo ok
+        else
+            echo present
+        fi
+    else
+        echo absent
+    fi
+}
+
+# apply the pointer section to AGENTS.md (create / append / refresh)
+agents_apply() {
+    agents_section "$1" > "$TMP/section.md"
+    if [ ! -f "$AG_FILE" ]; then
+        cp "$TMP/section.md" "$AG_FILE"
+        echo "created"
+        return
+    fi
+    if ! grep -qF "$AG_BEGIN" "$AG_FILE" || ! grep -qF "$AG_END" "$AG_FILE"; then
+        # append with a separating blank line
+        printf '\n' >> "$AG_FILE"
+        cat "$TMP/section.md" >> "$AG_FILE"
+        echo "appended"
+        return
+    fi
+    awk -v secfile="$TMP/section.md" -v b="$AG_BEGIN" -v e="$AG_END" '
+        $0 == b { insec = 1; while ((getline l < secfile) > 0) print l; next }
+        $0 == e { insec = 0; next }
+        !insec { print }
+    ' "$AG_FILE" > "$AG_FILE.new"
+    mv "$AG_FILE.new" "$AG_FILE"
+    echo "refreshed"
+}
+
 while [ $# -gt 0 ]; do
     case "$1" in
         --ref) [ $# -ge 2 ] || die "--ref needs a value"; REF=$2; shift 2 ;;
@@ -187,165 +312,6 @@ fi
 TMP="$(mktemp -d)"
 trap 'rm -rf "$TMP"' EXIT
 
-# --- VS Code workspace wiring helper (status + apply share one program) ------
-cat > "$TMP/wire.py" <<'PYEOF'
-import json, re, sys
-from pathlib import Path
-
-mode, shapes, instname = sys.argv[2], Path(sys.argv[1]), sys.argv[3]
-KEY = "hediet.vscode-drawio.customLibraries"
-EXT_ID = "hediet.vscode-drawio"
-
-def slug(name):
-    return re.sub(r"[^a-z0-9]+", "-", name.lower().replace("&", "")).strip("-")
-
-def load_jsonc(path):
-    """Parse JSONC (VS Code allows comments); None if unparsable/absent."""
-    if not path.exists():
-        return None
-    text = path.read_text(encoding="utf-8-sig")
-    out, i, n = [], 0, len(text)
-    in_str = False
-    while i < n:
-        c = text[i]
-        if in_str:
-            out.append(c)
-            if c == "\\" and i + 1 < n:
-                out.append(text[i + 1]); i += 2; continue
-            if c == '"':
-                in_str = False
-            i += 1
-        elif c == '"':
-            in_str = True; out.append(c); i += 1
-        elif text.startswith("//", i):
-            j = text.find("\n", i)
-            i = n if j == -1 else j
-        elif text.startswith("/*", i):
-            j = text.find("*/", i + 2)
-            i = n if j == -1 else j + 2
-        else:
-            out.append(c); i += 1
-    try:
-        return json.loads("".join(out))
-    except json.JSONDecodeError:
-        return None
-
-def write_json(path, data):
-    """Atomic write: an interrupted run never leaves half-written JSON."""
-    tmp = path.with_name(path.name + ".tmp")
-    tmp.write_text(json.dumps(data, indent=2) + "\n", encoding="utf-8")
-    tmp.replace(path)
-
-entries = []
-for lib in sorted((shapes / "libraries").glob("*.xml")):
-    entries.append({
-        "entryId": slug(lib.stem),
-        "libName": lib.stem,
-        "file": "${" + "workspaceFolder}/" + instname + "/" +
-                lib.relative_to(shapes).as_posix(),
-    })
-assert entries, "no libraries found"
-
-ids = {e["entryId"] for e in entries}
-files = {e["file"] for e in entries}
-prefix = "${" + "workspaceFolder}/" + instname + "/libraries/"
-
-def is_ours(e):
-    # Entries this script manages: same entryId, same file, or any
-    # file under <dir>/libraries/ from an older run (libraries
-    # renamed/removed upstream get cleaned up on re-run).
-    if not isinstance(e, dict):
-        return False
-    eid = e.get("entryId")
-    if isinstance(eid, str) and eid in ids:
-        return True
-    f = e.get("file")
-    return isinstance(f, str) and (f in files or f.startswith(prefix))
-
-vscode = Path(".vscode")
-settings = vscode / "settings.json"
-exts = vscode / "extensions.json"
-
-if mode == "status":
-    if settings.exists():
-        sdata = load_jsonc(settings)
-        if sdata is None:
-            print("settings=unparsable")
-        else:
-            libs = sdata.get(KEY)
-            libs = libs if isinstance(libs, list) else []
-            ours = [e for e in libs if is_ours(e)]
-            good = [e for e in ours
-                    if e.get("entryId") in ids and e.get("file") in files]
-            missing = len(ids - {e.get("entryId") for e in good})
-            stale = len(ours) - len(good)
-            user = len(libs) - len(ours)
-            state = "ok" if (missing == 0 and stale == 0) else "refresh"
-            print(f"settings={state} expected={len(entries)} "
-                  f"missing={missing} stale={stale} user={user}")
-    else:
-        print(f"settings=absent expected={len(entries)} "
-              f"missing={len(entries)} stale=0 user=0")
-    if exts.exists():
-        edata = load_jsonc(exts)
-        if edata is None:
-            print("rec=unparsable")
-        else:
-            recs = edata.get("recommendations")
-            recs = recs if isinstance(recs, list) else []
-            print("rec=" + ("yes" if EXT_ID in recs else "no"))
-    else:
-        print("rec=no")
-    sys.exit(0)
-
-# ---- apply ----
-if vscode.exists() and not vscode.is_dir():
-    sys.exit("ERROR: .vscode exists but is not a directory")
-
-notes = []
-
-sdata = load_jsonc(settings)
-if sdata is None and settings.exists():
-    print("WARNING: .vscode/settings.json exists but could not be parsed "
-          "(JSONC with trailing commas?). Paste this into it manually:",
-          file=sys.stderr)
-    print(json.dumps({KEY: entries}, indent=2), file=sys.stderr)
-    notes.append("settings.json: manual paste (see snippet above)")
-else:
-    data = sdata if sdata is not None else {}
-    libs = data.get(KEY)
-    if not isinstance(libs, list):
-        libs = []
-        data[KEY] = libs
-    libs[:] = [e for e in libs if not is_ours(e)]
-    libs.extend(entries)
-    settings.parent.mkdir(parents=True, exist_ok=True)
-    write_json(settings, data)
-    notes.append(f"settings.json: {len(entries)} libraries wired")
-
-edata = load_jsonc(exts)
-if edata is None and exts.exists():
-    print("WARNING: .vscode/extensions.json could not be parsed; add "
-          '"hediet.vscode-drawio" to its recommendations manually.',
-          file=sys.stderr)
-    notes.append("extensions.json: manual")
-else:
-    ed = edata if edata is not None else {}
-    recs = ed.get("recommendations")
-    if not isinstance(recs, list):
-        recs = []
-        ed["recommendations"] = recs
-    if EXT_ID not in recs:
-        recs.append(EXT_ID)
-        exts.parent.mkdir(parents=True, exist_ok=True)
-        write_json(exts, ed)
-        notes.append("extensions.json: recommends hediet.vscode-drawio")
-    else:
-        notes.append("extensions.json: already recommends it")
-
-print(" · ".join(notes))
-PYEOF
-
 hdr "Huawei Cloud draw.io shapes"
 sub "  project: $PWD"
 echo
@@ -368,69 +334,6 @@ else
     begin "Release"
     end "$REF (pinned via --ref)"
 fi
-
-# --- VS Code check (report only — the script never installs the extension) ----
-# Detection tries two paths; a miss on one is not a verdict:
-#   1. every VS Code-family CLI on PATH (code, code-insiders, codium,
-#      cursor, code-oss) via --list-extensions — lists the default
-#      profile only
-#   2. the extensions directories on disk (~/.vscode/extensions, ...) —
-#      catches installs no CLI can see: no CLI on PATH (macOS without
-#      the "Install 'code' command" step, tarball installs), extensions
-#      under a non-default profile, or the extension living in a second
-#      editor (e.g. Insiders) while a different CLI answers first
-EXT="missing"
-EXT_VIA=""
-CLIS=""
-EXT_DIRS=""
-for cli in code code-insiders codium cursor code-oss; do
-    command -v "$cli" >/dev/null 2>&1 || continue
-    CLIS="${CLIS:+$CLIS, }$cli"
-    if [ -z "$EXT_VIA" ]; then
-        if "$cli" --list-extensions 2>/dev/null | grep -Eqi '^hediet\.vscode-drawio(@|$)'; then
-            EXT_VIA="$cli --list-extensions"
-        fi
-    fi
-done
-for d in "$HOME/.vscode/extensions" "$HOME/.vscode-insiders/extensions" \
-         "$HOME/.vscode-oss/extensions" "$HOME/.vscode-server/extensions" \
-         "$HOME/.cursor/extensions"; do
-    [ -d "$d" ] || continue
-    EXT_DIRS="${EXT_DIRS:+$EXT_DIRS }$d"
-    if [ -z "$EXT_VIA" ]; then
-        for p in "$d"/hediet.vscode-drawio-*; do
-            if [ -e "$p" ]; then EXT_VIA="$d"; break; fi
-        done
-    fi
-done
-if [ -n "$EXT_VIA" ]; then
-    EXT="installed"
-elif [ -z "$CLIS" ] && [ -z "$EXT_DIRS" ]; then
-    EXT="no-vscode"
-fi
-MARKET="https://marketplace.visualstudio.com/items?itemName=hediet.vscode-drawio"
-
-echo
-sub "  VS Code check (report only — the script never installs the extension):"
-if [ -n "$CLIS" ]; then
-    sub "    environment — VS Code CLI on PATH: $CLIS"
-elif [ -n "$EXT_DIRS" ]; then
-    sub "    environment — no VS Code CLI on PATH; extensions dir(s) found: $EXT_DIRS"
-else
-    sub "    environment — VS Code not detected (no CLI on PATH, no extensions dir)"
-fi
-case "$EXT" in
-    installed)
-        sub "    extension   — hediet.vscode-drawio installed ✓ (detected via $EXT_VIA)" ;;
-    missing)
-        sub "    extension   — hediet.vscode-drawio NOT installed"
-        sub "    → install it yourself, if you want the editor integration: $MARKET"
-        sub "      (re-run this script after installing it to wire up this workspace)" ;;
-    *)
-        sub "    extension   — cannot check (no VS Code CLI, no extensions dir)"
-        sub "    → if you use VS Code, install the extension yourself: $MARKET"
-        sub "      (re-run this script after installing it to wire up this workspace)" ;;
-esac
 
 # --- existing installation: version marker + integrity -------------------------
 INSTALLED=""
@@ -463,6 +366,13 @@ if [ -n "$INSTALLED" ] || [ -e "$DIR/libraries" ] || [ -e "$DIR/icons" ] || [ -e
     fi
 fi
 
+# self-heal the agent README on existing installs (v5.x installs predate it)
+README_RESTORED=0
+if [ -d "$DIR/libraries" ] && [ ! -f "$DIR/README.md" ]; then
+    write_readme "$DIR"
+    README_RESTORED=1
+fi
+
 # --- fetch + stage the release (before the plan, so it is exact) ---------------
 STAGE=""
 if [ "$PKG" != "uptodate" ]; then
@@ -484,8 +394,10 @@ if [ "$PKG" != "uptodate" ]; then
     mv "$TMP/$ROOT_DIR/libraries" "$STAGE/libraries"
     mv "$TMP/$ROOT_DIR/src/icons"  "$STAGE/icons"
     mv "$TMP/$ROOT_DIR/src/groups" "$STAGE/groups"
+    write_readme "$STAGE"
     if command -v sha256sum >/dev/null 2>&1; then
-        ( cd "$STAGE" && find libraries icons groups -type f -exec sha256sum {} + ) \
+        ( cd "$STAGE" && find libraries icons groups -type f -exec sha256sum {} + \
+            && sha256sum README.md ) \
             | awk '{ h=$1; sub(/^[0-9a-f]+ +/, ""); print h "  " $0 }' \
             | LC_ALL=C sort -k2 > "$TMP/stage.sha256"
         awk '{ h=$1; sub(/^[0-9a-f]+ +/, ""); print }' "$TMP/stage.sha256" \
@@ -515,35 +427,17 @@ elif [ -f "$DIR/.sha256" ]; then
     PKG_TOTAL=$(wc -l < "$DIR/.sha256" | tr -d ' ')
 fi
 
-# --- workspace wiring status (needs the staged package when updating) -----------
-PY_OK=0
-command -v python3 >/dev/null 2>&1 && PY_OK=1
-SETTINGS="nopython"; WEXP=0; WMISS=0; WSTALE=0; WUSER=0; REC="nopython"
-if [ "$PY_OK" = 1 ]; then
-    SRC="$DIR"; [ -n "$STAGE" ] && SRC="$STAGE"
-    STAT="$(python3 "$TMP/wire.py" "$SRC" status "$DIR")"
-    for kv in $STAT; do
-        case "$kv" in
-            settings=*) SETTINGS="${kv#settings=}" ;;
-            expected=*) WEXP="${kv#expected=}" ;;
-            missing=*)  WMISS="${kv#missing=}" ;;
-            stale=*)    WSTALE="${kv#stale=}" ;;
-            user=*)     WUSER="${kv#user=}" ;;
-            rec=*)      REC="${kv#rec=}" ;;
-        esac
-    done
-fi
-WIRE_PENDING=0
-[ "$SETTINGS" = "ok" ] || WIRE_PENDING=1
-[ "$REC" = "yes" ] || WIRE_PENDING=1
-# Wiring is offered only when the extension is really installed.
-WIRE_OFFERED=0
-[ "$WIRE_PENDING" = 1 ] && [ "$EXT" = "installed" ] && WIRE_OFFERED=1
+# --- agent discovery status --------------------------------------------------------
+# AGENTS.md pointer state (needs the staged package when updating)
+AG_SRC="$DIR"; [ -n "$STAGE" ] && AG_SRC="$STAGE"
+AGENTS_STATE="$(agents_state "$AG_SRC")"
+AGENTS_PENDING=0
+[ "$AGENTS_STATE" = "ok" ] || AGENTS_PENDING=1
 PKG_PENDING=0
 [ "$PKG" != "uptodate" ] && PKG_PENDING=1
 
 # --- nothing to do? ---------------------------------------------------------------
-if [ "$PKG_PENDING" = 0 ] && [ "$WIRE_PENDING" = 0 ]; then
+if [ "$PKG_PENDING" = 0 ] && [ "$AGENTS_PENDING" = 0 ]; then
     echo
     ok "Everything is up to date — nothing to do."
     if [ "$HAVE_SUM" = 1 ]; then
@@ -551,64 +445,19 @@ if [ "$PKG_PENDING" = 0 ] && [ "$WIRE_PENDING" = 0 ]; then
     else
         sub "  $DIR/ @ $REF (integrity manifest not available)"
     fi
-    sub "  .vscode/settings.json wired ($WEXP libraries) ·"
-    sub "  .vscode/extensions.json recommends hediet.vscode-drawio"
+    sub "  $DIR/README.md — agent instructions present"
+    sub "  AGENTS.md — pointer section present"
     [ "$EXTRA_N" -gt 0 ] && sub "  note: $EXTRA_N extra file(s) in $DIR/ are not from the package (left alone)"
-    exit 0
-fi
-if [ "$PKG_PENDING" = 0 ] && [ "$WIRE_OFFERED" = 0 ]; then
-    # wiring needed, but the extension is not installed — nothing to prompt
-    echo
-    sub "  1) VS Code wiring — skipped: the extension is not installed (see the check above)"
-    if [ "$HAVE_SUM" = 1 ]; then
-        sub "  2) $DIR/ @ $REF — up to date · $PKG_TOTAL files verified (nothing to do)"
-    else
-        sub "  2) $DIR/ @ $REF — up to date (nothing to do)"
-    fi
-    echo
-    ok "Nothing to do — install the extension and re-run to wire up this workspace."
     exit 0
 fi
 
 # --- plan -------------------------------------------------------------------------
 echo
-hdr "  It asks for two things:"
-sub "    1) wire up this project for the extension (.vscode/, per project)"
-sub "    2) install the $DIR/ package into this project (per project)"
+hdr "  It asks for one thing:"
+sub "    make the shapes available to your agent in this project"
 echo
 
-sub "  1) VS Code wiring:"
-if [ "$WIRE_OFFERED" = 1 ]; then
-    case "$SETTINGS" in
-        ok)
-            sub "     .vscode/settings.json — already wired ($WEXP libraries) — nothing to do" ;;
-        absent)
-            sub "     .vscode/settings.json — not configured → will add $WEXP library entries" ;;
-        refresh)
-            sub "     .vscode/settings.json — will refresh: add $WMISS missing, remove $WSTALE stale → $WEXP correct"
-            [ "$WUSER" -gt 0 ] && sub "       (your $WUSER custom entries are kept)" ;;
-        unparsable)
-            sub "     .vscode/settings.json — could not parse → will print a manual snippet" ;;
-        *)
-            sub "     .vscode/settings.json — python3 not found → will print a manual snippet" ;;
-    esac
-    case "$REC" in
-        yes)
-            sub "     .vscode/extensions.json — already recommends hediet.vscode-drawio — nothing to do" ;;
-        no)
-            sub "     .vscode/extensions.json — will recommend hediet.vscode-drawio" ;;
-        *)
-            sub "     .vscode/extensions.json — could not handle automatically → manual" ;;
-    esac
-elif [ "$WIRE_PENDING" = 0 ]; then
-    sub "     already wired ($WEXP libraries) — nothing to do"
-else
-    sub "     skipped — the extension is not installed (see the check above);"
-    sub "     re-run this script after installing it"
-fi
-echo
-
-sub "  2) this project:"
+sub "  this project:"
 case "$PKG" in
     new)
         sub "     $DIR/ — new install @ $REF. It will contain:"
@@ -650,46 +499,53 @@ case "$PKG" in
         ;;
 esac
 
-# --- prompt 1: wiring (only when the extension is really installed) ---------------
-DO_WIRE=0
-WIRE_DEFERRED=0
-if [ "$WIRE_OFFERED" = 1 ]; then
-    echo
-    if [ -n "$YES" ] || confirm "Wire up VS Code for this project? (.vscode/settings.json + .vscode/extensions.json)"; then
-        DO_WIRE=1
-    else
-        sub "  Skipped — .vscode/ left unchanged."
-    fi
-fi
+sub "  agent discovery:"
+case "$AGENTS_STATE" in
+    ok)
+        sub "     AGENTS.md — pointer already present — nothing to do" ;;
+    present)
+        sub "     AGENTS.md — will refresh the marked pointer section" ;;
+    absent)
+        if [ -f "$AG_FILE" ]; then
+            sub "     AGENTS.md — will append the marked pointer section"
+        else
+            sub "     AGENTS.md — will create the file with the pointer section"
+        fi
+        ;;
+esac
 
-# --- prompt 2: the package ----------------------------------------------------------
+# --- the prompt (one job: shapes + AGENTS.md pointer) ------------------------------
 DO_PROJ=0
-if [ "$PKG_PENDING" = 1 ]; then
+DO_AGENTS=0
+if [ "$PKG_PENDING" = 1 ] || [ "$AGENTS_PENDING" = 1 ]; then
     echo
     case "$PKG" in
-        new)     Q="Install $DIR/ @ $REF into this project?" ;;
-        update)  Q="Update $DIR/ to $REF in this project?" ;;
-        repair)  Q="Restore the modified/missing $DIR/ files in this project?" ;;
+        new)     Q="Install $DIR/ @ $REF into this project (+ AGENTS.md pointer for your agent)?" ;;
+        update)  Q="Update $DIR/ to $REF in this project (+ AGENTS.md pointer for your agent)?" ;;
+        repair)  Q="Restore the modified/missing $DIR/ files in this project (+ AGENTS.md pointer for your agent)?" ;;
+        *)       Q="Add the AGENTS.md pointer for your agent?" ;;
     esac
     if [ -n "$YES" ] || confirm "$Q"; then
-        DO_PROJ=1
+        [ "$PKG_PENDING" = 1 ] && DO_PROJ=1
+        [ "$AGENTS_PENDING" = 1 ] && DO_AGENTS=1
     else
-        sub "  Skipped — $DIR/ left unchanged."
+        sub "  Skipped — $DIR/ and AGENTS.md left unchanged."
     fi
 fi
 
-# --- apply: package first, then wiring ----------------------------------------------
+# --- apply: package first, then the AGENTS.md pointer -------------------------------
 if [ "$DO_PROJ" = 1 ]; then
     case "$PKG" in
         new)
             begin "  Installing"
             mkdir -p "$DIR"
-            mv "$STAGE/libraries" "$STAGE/icons" "$STAGE/groups" "$DIR/"
+            mv "$STAGE/libraries" "$STAGE/icons" "$STAGE/groups" "$STAGE/README.md" "$DIR/"
             end "$(pkg_counts "$DIR")"
             ;;
         update)
             begin "  Updating"
             cp -R "$STAGE/libraries" "$STAGE/icons" "$STAGE/groups" "$DIR/"
+            cp "$STAGE/README.md" "$DIR/README.md"
             if [ -f "$TMP/pkg.paths" ] && [ -f "$TMP/paths.new" ]; then
                 # remove files that belonged to the old package but not the new
                 # one (pkg.paths = old manifest, so user extras are untouched)
@@ -724,38 +580,17 @@ if [ "$DO_PROJ" = 1 ]; then
         end "$PKG_TOTAL files OK"
     fi
 fi
-if [ "$DO_WIRE" = 1 ]; then
-    if [ "$PKG_PENDING" = 0 ] || [ "$DO_PROJ" = 1 ]; then
-        begin "  Wiring workspace"
-        if [ "$PY_OK" = 1 ]; then
-            WIRE="$(python3 "$TMP/wire.py" "$DIR" apply "$DIR")"
-            end "$WIRE"
-        else
-            echo "python3 not found — the shapes are installed, but VS Code is not" >&2
-            echo "wired up. Paste this into .vscode/settings.json:" >&2
-            echo '"hediet.vscode-drawio.customLibraries": [' >&2
-            for lib in "$DIR"/libraries/*.xml; do
-                base="$(basename "$lib")"
-                name="${base%.xml}"
-                id="$(printf '%s' "$name" | tr '[:upper:]' '[:lower:]' | sed -E 's/&//g; s/[^a-z0-9]+/-/g; s/^-+//; s/-+$//')"
-                printf '  {"entryId": "%s", "libName": "%s", "file": "${workspaceFolder}/%s/libraries/%s"},\n' \
-                    "$id" "$name" "$DIR" "$base" >&2
-            done | sed '$s/,$//' >&2
-            echo ']' >&2
-            echo "and add \"hediet.vscode-drawio\" to .vscode/extensions.json recommendations." >&2
-            end "manual (snippet above)"
-        fi
-    else
-        sub "  Wiring deferred — $DIR/ was not installed; re-run and install the"
-        sub "  files to complete the VS Code wiring."
-        WIRE_DEFERRED=1
-    fi
+if [ "$DO_AGENTS" = 1 ]; then
+    begin "  AGENTS.md"
+    AG_RES="$(agents_apply "$DIR")"
+    end "$AG_RES — agents now find $DIR/README.md"
 fi
 
 # --- done ------------------------------------------------------------------------------
 APPLIED=0
 [ "$DO_PROJ" = 1 ] && APPLIED=1
-[ "$DO_WIRE" = 1 ] && [ "$WIRE_DEFERRED" = 0 ] && APPLIED=1
+[ "$DO_AGENTS" = 1 ] && APPLIED=1
+[ "$README_RESTORED" = 1 ] && APPLIED=1
 if [ "$APPLIED" != 1 ]; then
     echo
     echo "Aborted — nothing was changed."
@@ -764,36 +599,27 @@ fi
 
 echo
 ok "Done — $REPO@$REF"
-if [ "$EXT" = "installed" ]; then
-    if [ "$DO_WIRE" = 1 ] && [ "$WIRE_DEFERRED" = 0 ]; then
-        sub "  VS Code — extension installed · workspace wired"
-    elif [ "$WIRE_DEFERRED" = 1 ]; then
-        sub "  VS Code — extension installed · wiring deferred (re-run after installing $DIR/)"
-    elif [ "$WIRE_OFFERED" = 1 ]; then
-        sub "  VS Code — extension installed · wiring skipped (declined)"
-    else
-        sub "  VS Code — extension installed · workspace already wired"
-    fi
-elif [ "$EXT" = "missing" ]; then
-    sub "  VS Code — extension NOT installed (install it yourself: $MARKET); wiring skipped"
-else
-    sub "  VS Code — not detected (no CLI on PATH, no extensions dir); wiring skipped — $MARKET"
-fi
 if [ "$DO_PROJ" = 1 ]; then
     if [ "$PKG_TOTAL" -gt 0 ]; then
         sub "  $DIR/ @ $REF — $PKG_TOTAL files verified"
     else
         sub "  $DIR/ @ $REF — installed"
     fi
-    if [ "$DO_WIRE" = 1 ] && [ "$WIRE_DEFERRED" = 0 ]; then
-        sub "     reload the VS Code window; the HWC groups appear in the shapes sidebar"
-    fi
-    sub "     your agent finds the shapes under $DIR/"
+elif [ "$README_RESTORED" = 1 ]; then
+    sub "  $DIR/ — up to date · README.md restored"
 elif [ "$PKG_PENDING" = 0 ]; then
     sub "  $DIR/ — already up to date"
 else
     sub "  $DIR/ — not changed (skipped)"
 fi
+if [ "$DO_AGENTS" = 1 ]; then
+    sub "  AGENTS.md — pointer section written; agents read $DIR/README.md"
+elif [ "$AGENTS_STATE" = "ok" ]; then
+    sub "  AGENTS.md — pointer already present"
+fi
+sub "  your agent finds the shapes under $DIR/ (README.md explains the usage)"
+sub "  editor setup (VS Code + extension + libraries) is a separate one-liner:"
+sub "    curl -fsSL https://raw.githubusercontent.com/$REPO/main/tools/setup-vscode.sh | bash"
 sub "  Re-run this script any time, in any project: it detects the installed"
 sub "  version, updates when a newer release exists, restores modified or"
 sub "  missing files, and skips what is already done."

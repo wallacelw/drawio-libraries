@@ -33,7 +33,7 @@ Open [app.diagrams.net](https://app.diagrams.net) with **all 16 libraries
 loaded at once** — each category appears as its own group in the left
 **Shapes** panel. Nothing to download or unzip:
 
-[**Add all libraries to draw.io**](https://app.diagrams.net/?splash=0&libs=0&clibs=Uhttps%3A%2F%2Fraw.githubusercontent.com%2Fwallacelw%2Fdrawio-libraries%2Fv5.18%2Flibraries%2FHWC%20AI.xml;Uhttps%3A%2F%2Fraw.githubusercontent.com%2Fwallacelw%2Fdrawio-libraries%2Fv5.18%2Flibraries%2FHWC%20Analytics.xml;Uhttps%3A%2F%2Fraw.githubusercontent.com%2Fwallacelw%2Fdrawio-libraries%2Fv5.18%2Flibraries%2FHWC%20Business%20Applications.xml;Uhttps%3A%2F%2Fraw.githubusercontent.com%2Fwallacelw%2Fdrawio-libraries%2Fv5.18%2Flibraries%2FHWC%20Compute.xml;Uhttps%3A%2F%2Fraw.githubusercontent.com%2Fwallacelw%2Fdrawio-libraries%2Fv5.18%2Flibraries%2FHWC%20Containers%20%26%20Middleware.xml;Uhttps%3A%2F%2Fraw.githubusercontent.com%2Fwallacelw%2Fdrawio-libraries%2Fv5.18%2Flibraries%2FHWC%20Content%20Delivery%20%26%20Edge%20Computing.xml;Uhttps%3A%2F%2Fraw.githubusercontent.com%2Fwallacelw%2Fdrawio-libraries%2Fv5.18%2Flibraries%2FHWC%20Databases.xml;Uhttps%3A%2F%2Fraw.githubusercontent.com%2Fwallacelw%2Fdrawio-libraries%2Fv5.18%2Flibraries%2FHWC%20Developer%20Services.xml;Uhttps%3A%2F%2Fraw.githubusercontent.com%2Fwallacelw%2Fdrawio-libraries%2Fv5.18%2Flibraries%2FHWC%20General.xml;Uhttps%3A%2F%2Fraw.githubusercontent.com%2Fwallacelw%2Fdrawio-libraries%2Fv5.18%2Flibraries%2FHWC%20Groups.xml;Uhttps%3A%2F%2Fraw.githubusercontent.com%2Fwallacelw%2Fdrawio-libraries%2Fv5.18%2Flibraries%2FHWC%20Huawei%20Cloud%20Stack.xml;Uhttps%3A%2F%2Fraw.githubusercontent.com%2Fwallacelw%2Fdrawio-libraries%2Fv5.18%2Flibraries%2FHWC%20Media%20Services.xml;Uhttps%3A%2F%2Fraw.githubusercontent.com%2Fwallacelw%2Fdrawio-libraries%2Fv5.18%2Flibraries%2FHWC%20Migration%20%26%20O%26M%20Management.xml;Uhttps%3A%2F%2Fraw.githubusercontent.com%2Fwallacelw%2Fdrawio-libraries%2Fv5.18%2Flibraries%2FHWC%20Networking.xml;Uhttps%3A%2F%2Fraw.githubusercontent.com%2Fwallacelw%2Fdrawio-libraries%2Fv5.18%2Flibraries%2FHWC%20Security.xml;Uhttps%3A%2F%2Fraw.githubusercontent.com%2Fwallacelw%2Fdrawio-libraries%2Fv5.18%2Flibraries%2FHWC%20Storage.xml)
+[**Add all libraries to draw.io**](https://app.diagrams.net/?splash=0&libs=0&clibs=Uhttps%3A%2F%2Fraw.githubusercontent.com%2Fwallacelw%2Fdrawio-libraries%2Fv6.0%2Flibraries%2FHWC%20AI.xml;Uhttps%3A%2F%2Fraw.githubusercontent.com%2Fwallacelw%2Fdrawio-libraries%2Fv6.0%2Flibraries%2FHWC%20Analytics.xml;Uhttps%3A%2F%2Fraw.githubusercontent.com%2Fwallacelw%2Fdrawio-libraries%2Fv6.0%2Flibraries%2FHWC%20Business%20Applications.xml;Uhttps%3A%2F%2Fraw.githubusercontent.com%2Fwallacelw%2Fdrawio-libraries%2Fv6.0%2Flibraries%2FHWC%20Compute.xml;Uhttps%3A%2F%2Fraw.githubusercontent.com%2Fwallacelw%2Fdrawio-libraries%2Fv6.0%2Flibraries%2FHWC%20Containers%20%26%20Middleware.xml;Uhttps%3A%2F%2Fraw.githubusercontent.com%2Fwallacelw%2Fdrawio-libraries%2Fv6.0%2Flibraries%2FHWC%20Content%20Delivery%20%26%20Edge%20Computing.xml;Uhttps%3A%2F%2Fraw.githubusercontent.com%2Fwallacelw%2Fdrawio-libraries%2Fv6.0%2Flibraries%2FHWC%20Databases.xml;Uhttps%3A%2F%2Fraw.githubusercontent.com%2Fwallacelw%2Fdrawio-libraries%2Fv6.0%2Flibraries%2FHWC%20Developer%20Services.xml;Uhttps%3A%2F%2Fraw.githubusercontent.com%2Fwallacelw%2Fdrawio-libraries%2Fv6.0%2Flibraries%2FHWC%20General.xml;Uhttps%3A%2F%2Fraw.githubusercontent.com%2Fwallacelw%2Fdrawio-libraries%2Fv6.0%2Flibraries%2FHWC%20Groups.xml;Uhttps%3A%2F%2Fraw.githubusercontent.com%2Fwallacelw%2Fdrawio-libraries%2Fv6.0%2Flibraries%2FHWC%20Huawei%20Cloud%20Stack.xml;Uhttps%3A%2F%2Fraw.githubusercontent.com%2Fwallacelw%2Fdrawio-libraries%2Fv6.0%2Flibraries%2FHWC%20Media%20Services.xml;Uhttps%3A%2F%2Fraw.githubusercontent.com%2Fwallacelw%2Fdrawio-libraries%2Fv6.0%2Flibraries%2FHWC%20Migration%20%26%20O%26M%20Management.xml;Uhttps%3A%2F%2Fraw.githubusercontent.com%2Fwallacelw%2Fdrawio-libraries%2Fv6.0%2Flibraries%2FHWC%20Networking.xml;Uhttps%3A%2F%2Fraw.githubusercontent.com%2Fwallacelw%2Fdrawio-libraries%2Fv6.0%2Flibraries%2FHWC%20Security.xml;Uhttps%3A%2F%2Fraw.githubusercontent.com%2Fwallacelw%2Fdrawio-libraries%2Fv6.0%2Flibraries%2FHWC%20Storage.xml)
 
 The link loads the libraries straight from [GitHub](https://github.com/wallacelw/drawio-libraries)
 pinned to the latest release tag, so it always serves the published version.
@@ -69,11 +69,31 @@ VS Code renders it, the agent writes and edits it.
 
 ### Setup (one-time)
 
-1. **Editor** — VS Code with the
+1. **Editor** — one line on the machine where you edit (your laptop or
+   desktop, not the server) sets up VS Code, the
    [Draw.io Integration](https://marketplace.visualstudio.com/items?itemName=hediet.vscode-drawio)
-   extension (`hediet.vscode-drawio`). `.drawio` files open as visual tabs
-   while staying plain-text XML underneath, so diffs and merges work like
-   any code file.
+   extension (`hediet.vscode-drawio`) and the libraries in your VS Code
+   **user settings**:
+
+   ```sh
+   curl -fsSL https://raw.githubusercontent.com/wallacelw/drawio-libraries/main/tools/setup-vscode.sh | bash
+   ```
+
+   The script asks for up to three things and skips whatever is already
+   in place: install VS Code if missing (winget on Windows 11, snap or
+   the distro package on Linux), install the extension if missing
+   (`code --install-extension`), then install the shapes to a path you
+   choose (default `~/.drawio-shapes`) and wire them into your user
+   settings — absolute paths, so they appear in **every** window,
+   including Remote-SSH workspaces on other machines. Your
+   `settings.json` is backed up before it is modified. Re-running is
+   version-aware and idempotent: it updates the shapes when a newer
+   release exists and leaves the settings alone (the paths never
+   change). `--ref <tag>` pins a version, `--dir <path>` changes the
+   shapes directory, `--yes` skips prompts.
+
+   `.drawio` files open as visual tabs while staying plain-text XML
+   underneath, so diffs and merges work like any code file.
 
 2. **Agent** — install [opencode](https://opencode.ai/terminal), or use
    the agent you already have (Claude Code, Cursor and other
@@ -85,42 +105,34 @@ VS Code renders it, the agent writes and edits it.
    Claude Code, the hosted MCP App Server, or the `npx @drawio/mcp`
    tool server.
 
-4. **Shapes** — one line from your project root installs the same
-   shapes for the editor and the agent:
+4. **Shapes** — one line from your project root (your machine or the
+   SSH server — wherever the project lives) installs the shapes for
+   the agent:
 
    ```sh
    curl -fsSL https://raw.githubusercontent.com/wallacelw/drawio-libraries/main/tools/install-shapes.sh | bash
    ```
 
-   The script first **checks VS Code** and reports whether the
-   [Draw.io Integration](https://marketplace.visualstudio.com/items?itemName=hediet.vscode-drawio)
-   extension is installed — if not, it points you to the marketplace
-   (it never installs the extension itself). Then it shows the full
-   `drawio-shapes/` tree and asks two confirmations before writing
-   anything (`--yes` skips both for automation):
+   It shows the full `drawio-shapes/` tree and asks once before
+   writing anything (`--yes` skips the prompt):
 
-   1. **Wire up VS Code for this project** — offered only when the
-      extension is really installed: `.vscode/settings.json`
-      (`hediet.vscode-drawio.customLibraries` — every category shows
-      as its own group in the shapes sidebar) and
-      `.vscode/extensions.json`.
+   - `libraries/` — the 16 draw.io libraries
+   - `icons/<Category>/<Service>.svg` — the 240 plain SVGs your
+     agent can embed anywhere
+   - `groups/` — the 11 container templates your agent can copy
+     into diagrams
+   - `README.md` — the agent-facing usage doc (how to write `.drawio`
+     files with the shapes)
+   - `.version` + `.sha256` — markers used for update and
+     integrity checks
 
-   2. **Install `drawio-shapes/` into this project** (per project):
-
-      - `libraries/` — the 16 draw.io libraries
-      - `icons/<Category>/<Service>.svg` — the 240 plain SVGs your
-        agent can embed anywhere
-      - `groups/` — the 11 container templates your agent can copy
-        into diagrams
-      - `.version` + `.sha256` — markers used for update and
-        integrity checks
-
-   Each prompt can be accepted or refused independently. Re-running is
-   version-aware and idempotent, in any project: it detects the
-   installed version and upgrades when a newer release exists,
-   verifies every file against `.sha256` and restores modified or
-   missing ones (extra files are left alone), and skips what is
-   already done — up-to-date runs end with "nothing to do".
+   It also adds a marked pointer section to the project's `AGENTS.md`
+   so your agent knows the shapes exist before drawing anything.
+   Re-running is version-aware and idempotent, in any project: it
+   detects the installed version and upgrades when a newer release
+   exists, verifies every file against `.sha256` and restores
+   modified or missing ones (extra files are left alone), and skips
+   what is already done — up-to-date runs end with "nothing to do".
    `--ref <tag>` pins a version, `--dir <name>` changes the install
    directory. No sudo; writes only inside your project.
 
@@ -128,10 +140,11 @@ VS Code renders it, the agent writes and edits it.
 
 Ask for a diagram in plain language — *"create a .drawio of a Huawei
 Cloud architecture: an ELB in front of two ECS servers, RDS behind them,
-and an MRS cluster"*. The agent writes the file using the shapes in
-`drawio-shapes/`, the extension renders it, and iterating in chat
-refreshes the diagram as the XML changes. Reload the VS Code window once
-after installing so the new settings take effect.
+and an MRS cluster"*. Your agent reads `drawio-shapes/README.md` (the
+`AGENTS.md` pointer takes it there), writes the file using the shapes,
+the extension renders it, and iterating in chat refreshes the diagram
+as the XML changes. Reload the VS Code window once after the first
+setup so the new settings take effect.
 
 ## 🌟 Architecture example
 
@@ -195,7 +208,9 @@ rendered as it appears in draw.io.
 │   ├── links.py                        # regenerate the one-click install links (--check)
 │   ├── services.py                     # regenerate SERVICES.md (--check validates)
 │   ├── render-groups.py                # render group shapes to img/groups/ (--check)
-│   ├── install-shapes.sh               # one-liner: shape package per project + VS Code setup
+│   ├── setup-vscode.sh                 # one-liner: VS Code + extension + libraries in your
+│   │                                    # user settings (run on the machine where you edit)
+│   ├── install-shapes.sh               # one-liner: shape package + AGENTS.md pointer per project
 │   └── README.md                       # the round-trip workflow, step by step
 ├── .github/workflows/                  # CI (validation + drift checks) and release
 │                                       # (publishes the XMLs + zip on v* tags)

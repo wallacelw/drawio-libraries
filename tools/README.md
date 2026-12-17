@@ -31,3 +31,24 @@ The `libraries/*.xml` draw.io libraries are generated from the `src/` source tre
    ```sh
    python3 tools/render-groups.py
    ```
+
+6. **Ship** — the two one-liners users run:
+
+   - `tools/setup-vscode.sh` — the EDITOR side, run on the machine
+     where you edit: offers to install VS Code (winget/snap/distro
+     package) and the Draw.io Integration extension when missing,
+     installs the shapes to a user-chosen path (default
+     `~/.drawio-shapes`) and wires them into the VS Code **user**
+     settings with absolute paths (backup first; applies to every
+     window, including Remote-SSH workspaces). Windows 11, Linux
+     and macOS are auto-detected.
+   - `tools/install-shapes.sh` — the PROJECT side, run from the
+     project root (any machine): installs/updates the
+     `drawio-shapes/` package (libraries, icons, groups, an
+     agent-facing `README.md`, `.version` + `.sha256`) and adds a
+     marked pointer section to the project's `AGENTS.md` so agents
+     discover the shapes. One prompt; version-aware, idempotent.
+
+   Both scripts embed the same agent-facing README (generated with
+   runtime counts) and the same `.sha256` manifest format, so a
+   package installed by either one is updated by either one.

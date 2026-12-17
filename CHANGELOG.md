@@ -1,5 +1,51 @@
 # Changelog
 
+## [v6.0] - 2026-12-18
+
+### Changed
+
+- **The one-liner is now two one-liners, one per machine** — the
+  v5.x script did both jobs (VS Code wiring + project shapes) with
+  two prompts, which broke in the most common remote setup: the
+  project lives on an SSH server, VS Code and the Draw.io
+  Integration extension live on your local machine, and the
+  extension (a UI extension) reads `${workspaceFolder}` file paths
+  from the *local* disk — so workspace wiring written on the server
+  can never load there (upstream
+  [hediet/vscode-drawio#337](https://github.com/hediet/vscode-drawio/issues/337),
+  open since 2024). The split resolves it:
+  - **`tools/setup-vscode.sh`** (new) — the EDITOR side, run on the
+    machine where you edit (Windows 11, Linux, macOS auto-detected).
+    Three steps, each skipped when already in place: install VS Code
+    if missing (winget `--scope user` on Windows 11, snap or the
+    distro package on Linux), install the Draw.io Integration
+    extension if missing (`code --install-extension`), then install
+    the shapes to a path you choose (default `~/.drawio-shapes`) and
+    wire them into your VS Code **user settings** — absolute file
+    paths, so the libraries appear in every window, including
+    Remote-SSH workspaces on other machines. `settings.json` is
+    backed up before it is touched; re-runs update the shapes and
+    leave the settings alone (the paths never change).
+  - **`tools/install-shapes.sh`** (slimmed) — the PROJECT side, run
+    from the project root on any machine. One prompt: install/
+    update/restore the `drawio-shapes/` package **plus** a marked
+    pointer section in the project's `AGENTS.md`. The VS Code
+    check, `.vscode/settings.json` wiring and `extensions.json`
+    machinery are gone (moved to the editor one-liner); the script
+    no longer needs python3.
+
+### Added
+
+- **Agent discovery** — the package now ships an agent-facing
+  `drawio-shapes/README.md` (generated with runtime counts: how to
+  embed icons as base64 data-URI image nodes, how to use the group
+  templates, where the full catalog lives), covered by the `.sha256`
+  manifest, and `install-shapes.sh` adds a marked
+  `<!-- hwc-shapes:begin/end -->` section to the project's
+  `AGENTS.md` (created, appended or refreshed idempotently; user
+  content untouched) so agents know the shapes exist before drawing
+  anything.
+
 ## [v5.18] - 2026-12-18
 
 ### Fixed
