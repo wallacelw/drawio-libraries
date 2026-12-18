@@ -1,5 +1,52 @@
 # Changelog
 
+## [v6.2] - 2026-12-18
+
+### Added
+- **Native Windows 11 support**: both one-liners now have PowerShell
+  twins — `tools/setup-vscode.ps1` (editor side) and
+  `tools/install-shapes.ps1` (project side). Same steps, same contracts
+  (version-aware, idempotent, `.sha256`-verified, repair branch), same
+  exit codes as the bash twins. Targets Windows PowerShell 5.1 (ships
+  with Windows 11) and pwsh 7+; ASCII-only output so no codepage can
+  mojibake it; no degraded mode (PowerShell parses the JSONC settings
+  natively, so wiring is always full-fidelity).
+- Windows one-liners use the standard `irm … | iex` idiom (prompts
+  work; no execution-policy issue since it runs inline):
+  `irm https://raw.githubusercontent.com/wallacelw/drawio-libraries/main/tools/setup-vscode.ps1 | iex`
+  and the same for `install-shapes.ps1`.
+- The twins generate **byte-identical** installs — package `README.md`,
+  the `.sha256` manifest (ordinal sort = `LC_ALL=C`) and the
+  `AGENTS.md` pointer section match the bash twins' output exactly, so
+  an install started with one language is updated by the other.
+- `tools/test-installer.ps1` — CI smoke harness: parse-checks both
+  `.ps1` twins and runs them end-to-end (mocked `code` CLI, throwaway
+  HOME/project, latest release) asserting the same contracts as the
+  bash twins: fresh install with JSONC settings (comments, trailing
+  commas, user entries kept, backup), idempotent re-run, repair,
+  decline-writes-nothing, CRLF `AGENTS.md` convergence. Runs in CI on
+  every push and before every release (ubuntu-latest ships pwsh).
+
+### Fixed
+- `setup-vscode.sh` under WSL no longer does work that has no effect:
+  it used to install the shapes into the Linux filesystem and wire
+  `~/.config/Code/User/settings.json` — which the Windows-side VS Code
+  never reads (the extension is UI-kind and reads Windows-side user
+  settings). It now detects WSL and points at the PowerShell one-liner
+  to run on the Windows side.
+- The generated package README and the `AGENTS.md` pointer section are
+  now plain ASCII in all four scripts (the bash twins used em-dashes),
+  keeping cross-platform output byte-identical.
+
+### Documentation
+- Workflow 3 steps 1 (Editor) and 4 (Shapes) show per-OS one-liners —
+  Windows 11 (PowerShell) and Linux/macOS (bash) — in both READMEs
+  (EN/PT); the bash twins' headers and usage list the PowerShell
+  alternative, and `install-shapes`'s done output points at both
+  editor one-liners.
+- `tools/README.md` documents the twin pairs, the invocation idioms and
+  the new smoke harness; the repository trees list the new files.
+
 ## [v6.1] - 2026-12-18
 
 ### Fixed (installers)

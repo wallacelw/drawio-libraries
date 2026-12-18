@@ -42,23 +42,40 @@ The `libraries/*.xml` draw.io libraries are generated from the `src/` source tre
    python3 tools/links.py --repo wallacelw/drawio-libraries
    ```
 
-7. **Ship** — the two one-liners users run:
+7. **Ship** — the one-liners users run. Each exists as a bash/PowerShell
+   twin pair with identical contracts (same steps, same `.version` /
+   `.sha256` handling, same exit codes); the twins generate
+   byte-identical packages, so an install started with one language
+   can be updated by the other:
 
-   - `tools/setup-vscode.sh` — the EDITOR side, run on the machine
-     where you edit: offers to install VS Code (winget/snap/distro
-     package) and the Draw.io Integration extension when missing,
-     installs the shapes to a user-chosen path (default
+   - `tools/setup-vscode.sh` / `tools/setup-vscode.ps1` — the EDITOR
+     side, run on the machine where you edit: offers to install VS Code
+     (winget/snap/distro package) and the Draw.io Integration extension
+     when missing, installs the shapes to a user-chosen path (default
      `~/.drawio-shapes`) and wires them into the VS Code **user**
      settings with absolute paths (backup first; applies to every
      window, including Remote-SSH workspaces). Windows 11, Linux
-     and macOS are auto-detected.
-   - `tools/install-shapes.sh` — the PROJECT side, run from the
-     project root (any machine): installs/updates the
-     `drawio-shapes/` package (libraries, icons, groups, an
-     agent-facing `README.md`, `.version` + `.sha256`) and adds a
-     marked pointer section to the project's `AGENTS.md` so agents
-     discover the shapes. One prompt; version-aware, idempotent.
+     and macOS are auto-detected; under WSL it points at the
+     PowerShell one-liner (VS Code reads Windows-side settings).
+   - `tools/install-shapes.sh` / `tools/install-shapes.ps1` — the
+     PROJECT side, run from the project root (any machine):
+     installs/updates the `drawio-shapes/` package (libraries, icons,
+     groups, an agent-facing `README.md`, `.version` + `.sha256`) and
+     adds a marked pointer section to the project's `AGENTS.md` so
+     agents discover the shapes. One prompt; version-aware,
+     idempotent.
 
-   Both scripts embed the same agent-facing README (generated with
-   runtime counts) and the same `.sha256` manifest format, so a
-   package installed by either one is updated by either one.
+   Invocations: bash — `curl -fsSL .../setup-vscode.sh | bash`;
+   PowerShell — `irm .../setup-vscode.ps1 | iex` (same for
+   install-shapes). The PowerShell twins target Windows PowerShell 5.1
+   (ships with Windows 11) and pwsh 7+, are ASCII-only so no codepage
+   can mojibake them, and have no degraded mode (PowerShell parses the
+   JSONC settings natively).
+
+8. **Test** the PowerShell twins (CI runs this on every push and
+   before every release; it parse-checks both scripts and runs them
+   end-to-end against the latest release with a mocked `code` CLI):
+
+   ```sh
+   pwsh -NoProfile -File tools/test-installer.ps1
+   ```

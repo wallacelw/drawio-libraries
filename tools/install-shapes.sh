@@ -27,6 +27,9 @@
 # Usage (from your project root):
 #   curl -fsSL https://raw.githubusercontent.com/wallacelw/drawio-libraries/main/tools/install-shapes.sh | bash
 #
+# Windows 11 (PowerShell): use the twin script instead —
+#   irm https://raw.githubusercontent.com/wallacelw/drawio-libraries/main/tools/install-shapes.ps1 | iex
+#
 #   bash install-shapes.sh                  # latest release -> ./drawio-shapes
 #   bash install-shapes.sh --ref v6.0      # pin a tag, branch or commit
 #   bash install-shapes.sh --dir my-shapes  # custom install directory
@@ -92,6 +95,9 @@ Usage (from your project root):
   bash install-shapes.sh --ref v6.0       # pin a tag, branch or commit
   bash install-shapes.sh --dir my-shapes  # custom install directory
   bash install-shapes.sh --yes            # skip the confirmation prompt
+
+Windows 11 (PowerShell): use the twin script instead —
+  irm https://raw.githubusercontent.com/wallacelw/drawio-libraries/main/tools/install-shapes.ps1 | iex
 
 Shows a plan and asks once — before touching anything; --yes skips
 the prompt. No sudo; writes only under the current directory.
@@ -181,19 +187,20 @@ write_readme() {
 
 This package ships the official Huawei Cloud architecture shapes for
 draw.io diagrams, from https://github.com/wallacelw/drawio-libraries
-(release $REF). Installed by setup-vscode.sh / install-shapes.sh.
+(release $REF). Installed by the setup-vscode / install-shapes
+one-liners (bash and PowerShell).
 
 ## Layout
 
-- \`icons/<Category>/<Service>.svg\` — $_icons service icons in $_cats
+- \`icons/<Category>/<Service>.svg\` - $_icons service icons in $_cats
   categories (official Huawei Cloud artwork, plus 13 vendor-agnostic
   General icons)
-- \`libraries/*.xml\` — $_libs draw.io libraries (one per category plus
+- \`libraries/*.xml\` - $_libs draw.io libraries (one per category plus
   groups); these feed the draw.io shape sidebar for humans, see the
   repository README
-- \`groups/*.xml\` — $_groups architecture container templates (VPC,
+- \`groups/*.xml\` - $_groups architecture container templates (VPC,
   subnet, CCE cluster, ...) as mxGraphModel XML
-- \`.version\` / \`.sha256\` — release marker + integrity manifest
+- \`.version\` / \`.sha256\` - release marker + integrity manifest
 
 ## For AI agents: creating a .drawio file
 
@@ -233,12 +240,12 @@ agents_section() {
     _groups=$(find "$_t/groups" -name '*.xml' | wc -l | tr -d ' ')
     cat <<EOF
 $AG_BEGIN
-## Diagrams — Huawei Cloud draw.io shapes
+## Diagrams - Huawei Cloud draw.io shapes
 
 This project ships the Huawei Cloud draw.io shapes in \`$DIR/\`
 ($_icons service icons in $_cats categories, $_libs draw.io libraries,
 $_groups group templates). Before creating or editing any \`.drawio\`
-file, read \`$DIR/README.md\` — it explains the layout and how to
+file, read \`$DIR/README.md\` - it explains the layout and how to
 embed icons and group templates in draw.io XML.
 $AG_END
 EOF
@@ -657,7 +664,10 @@ elif [ "$AGENTS_STATE" = "ok" ]; then
 fi
 sub "  your agent finds the shapes under $DIR/ (README.md explains the usage)"
 sub "  editor setup (VS Code + extension + libraries) is a separate one-liner:"
-sub "    curl -fsSL https://raw.githubusercontent.com/$REPO/main/tools/setup-vscode.sh | bash"
+sub "    Windows 11 (PowerShell):"
+sub "      irm https://raw.githubusercontent.com/$REPO/main/tools/setup-vscode.ps1 | iex"
+sub "    Linux / macOS (bash):"
+sub "      curl -fsSL https://raw.githubusercontent.com/$REPO/main/tools/setup-vscode.sh | bash"
 sub "  Re-run this script any time, in any project: it detects the installed"
 sub "  version, updates when a newer release exists, restores modified or"
 sub "  missing files, and skips what is already done."

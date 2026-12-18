@@ -30,6 +30,9 @@ jobs:
       - name: Check README install links against links.py
         run: python tools/links.py --repo wallacelw/drawio-libraries --check
 
+      - name: Smoke-test the PowerShell installer twins
+        run: pwsh -NoProfile -File tools/test-installer.ps1
+
       - name: Validate library XML files
         run: |
           python - <<'EOF'

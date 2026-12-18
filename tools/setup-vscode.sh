@@ -25,6 +25,9 @@
 # Usage (any directory — nothing is written to the current one):
 #   curl -fsSL https://raw.githubusercontent.com/wallacelw/drawio-libraries/main/tools/setup-vscode.sh | bash
 #
+# Windows 11 (PowerShell): use the twin script instead —
+#   irm https://raw.githubusercontent.com/wallacelw/drawio-libraries/main/tools/setup-vscode.ps1 | iex
+#
 #   bash setup-vscode.sh                  # latest release -> ~/.drawio-shapes
 #   bash setup-vscode.sh --dir ~/my-shapes
 #   bash setup-vscode.sh --ref v6.0       # pin a tag
@@ -83,6 +86,9 @@ Usage:
   bash setup-vscode.sh --dir ~/my-shapes # custom shapes directory
   bash setup-vscode.sh --ref v6.0       # pin a tag, branch or commit
   bash setup-vscode.sh --yes            # skip prompts (defaults everywhere)
+
+Windows 11 (PowerShell): use the twin script instead —
+  irm https://raw.githubusercontent.com/wallacelw/drawio-libraries/main/tools/setup-vscode.ps1 | iex
 EOF
 }
 
@@ -158,19 +164,20 @@ write_readme() {
 
 This package ships the official Huawei Cloud architecture shapes for
 draw.io diagrams, from https://github.com/wallacelw/drawio-libraries
-(release $REF). Installed by setup-vscode.sh / install-shapes.sh.
+(release $REF). Installed by the setup-vscode / install-shapes
+one-liners (bash and PowerShell).
 
 ## Layout
 
-- \`icons/<Category>/<Service>.svg\` — $_icons service icons in $_cats
+- \`icons/<Category>/<Service>.svg\` - $_icons service icons in $_cats
   categories (official Huawei Cloud artwork, plus 13 vendor-agnostic
   General icons)
-- \`libraries/*.xml\` — $_libs draw.io libraries (one per category plus
+- \`libraries/*.xml\` - $_libs draw.io libraries (one per category plus
   groups); these feed the draw.io shape sidebar for humans, see the
   repository README
-- \`groups/*.xml\` — $_groups architecture container templates (VPC,
+- \`groups/*.xml\` - $_groups architecture container templates (VPC,
   subnet, CCE cluster, ...) as mxGraphModel XML
-- \`.version\` / \`.sha256\` — release marker + integrity manifest
+- \`.version\` / \`.sha256\` - release marker + integrity manifest
 
 ## For AI agents: creating a .drawio file
 
@@ -268,6 +275,17 @@ hdr "Huawei Cloud draw.io — VS Code setup"
 sub "  machine: $(uname -s) ($OS) · user: $HOME"
 echo
 
+# Under WSL, VS Code lives on the Windows side and reads Windows-side
+# user settings — wiring the Linux side has no effect. Point at the
+# PowerShell one-liner instead of doing useless work.
+if [ "$OS" = "wsl" ]; then
+    sub "  running under WSL — VS Code lives on the Windows side and reads"
+    sub "  Windows-side user settings, so wiring the Linux side has no effect."
+    sub "  Run the PowerShell one-liner on Windows instead:"
+    sub "    irm https://raw.githubusercontent.com/$REPO/main/tools/setup-vscode.ps1 | iex"
+    exit 0
+fi
+
 # --- resolve the release -----------------------------------------------------------
 if [ -z "$REF" ]; then
     begin "Resolving latest release"
@@ -332,9 +350,6 @@ else
             elif command -v dnf >/dev/null 2>&1; then
                 INST_CMD="curl -fsSL 'https://code.visualstudio.com/sha/download?build=stable&os=linux-rpm-x64' -o /tmp/vscode.rpm && sudo dnf install /tmp/vscode.rpm"
             fi ;;
-        wsl)
-            sub "  → running under WSL: install VS Code on the WINDOWS side from $VSCODE_DL"
-            sub "    (it integrates with WSL folders automatically)" ;;
     esac
     if [ -n "$INST_CMD" ]; then
         sub "  → this will run (it may ask for your password):"

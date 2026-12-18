@@ -34,7 +34,7 @@ Abra o [app.diagrams.net](https://app.diagrams.net) com **todas as 16
 bibliotecas carregadas de uma vez** — cada categoria aparece como seu próprio
 grupo no painel **Formas** à esquerda. Nada para baixar ou descompactar:
 
-[**Adicionar todas as bibliotecas ao draw.io**](https://app.diagrams.net/?splash=0&libs=0&clibs=Uhttps%3A%2F%2Fraw.githubusercontent.com%2Fwallacelw%2Fdrawio-libraries%2Fv6.1%2Flibraries%2FHWC%20AI.xml;Uhttps%3A%2F%2Fraw.githubusercontent.com%2Fwallacelw%2Fdrawio-libraries%2Fv6.1%2Flibraries%2FHWC%20Analytics.xml;Uhttps%3A%2F%2Fraw.githubusercontent.com%2Fwallacelw%2Fdrawio-libraries%2Fv6.1%2Flibraries%2FHWC%20Business%20Applications.xml;Uhttps%3A%2F%2Fraw.githubusercontent.com%2Fwallacelw%2Fdrawio-libraries%2Fv6.1%2Flibraries%2FHWC%20Compute.xml;Uhttps%3A%2F%2Fraw.githubusercontent.com%2Fwallacelw%2Fdrawio-libraries%2Fv6.1%2Flibraries%2FHWC%20Containers%20%26%20Middleware.xml;Uhttps%3A%2F%2Fraw.githubusercontent.com%2Fwallacelw%2Fdrawio-libraries%2Fv6.1%2Flibraries%2FHWC%20Content%20Delivery%20%26%20Edge%20Computing.xml;Uhttps%3A%2F%2Fraw.githubusercontent.com%2Fwallacelw%2Fdrawio-libraries%2Fv6.1%2Flibraries%2FHWC%20Databases.xml;Uhttps%3A%2F%2Fraw.githubusercontent.com%2Fwallacelw%2Fdrawio-libraries%2Fv6.1%2Flibraries%2FHWC%20Developer%20Services.xml;Uhttps%3A%2F%2Fraw.githubusercontent.com%2Fwallacelw%2Fdrawio-libraries%2Fv6.1%2Flibraries%2FHWC%20General.xml;Uhttps%3A%2F%2Fraw.githubusercontent.com%2Fwallacelw%2Fdrawio-libraries%2Fv6.1%2Flibraries%2FHWC%20Groups.xml;Uhttps%3A%2F%2Fraw.githubusercontent.com%2Fwallacelw%2Fdrawio-libraries%2Fv6.1%2Flibraries%2FHWC%20Huawei%20Cloud%20Stack.xml;Uhttps%3A%2F%2Fraw.githubusercontent.com%2Fwallacelw%2Fdrawio-libraries%2Fv6.1%2Flibraries%2FHWC%20Media%20Services.xml;Uhttps%3A%2F%2Fraw.githubusercontent.com%2Fwallacelw%2Fdrawio-libraries%2Fv6.1%2Flibraries%2FHWC%20Migration%20%26%20O%26M%20Management.xml;Uhttps%3A%2F%2Fraw.githubusercontent.com%2Fwallacelw%2Fdrawio-libraries%2Fv6.1%2Flibraries%2FHWC%20Networking.xml;Uhttps%3A%2F%2Fraw.githubusercontent.com%2Fwallacelw%2Fdrawio-libraries%2Fv6.1%2Flibraries%2FHWC%20Security.xml;Uhttps%3A%2F%2Fraw.githubusercontent.com%2Fwallacelw%2Fdrawio-libraries%2Fv6.1%2Flibraries%2FHWC%20Storage.xml)
+[**Adicionar todas as bibliotecas ao draw.io**](https://app.diagrams.net/?splash=0&libs=0&clibs=Uhttps%3A%2F%2Fraw.githubusercontent.com%2Fwallacelw%2Fdrawio-libraries%2Fv6.2%2Flibraries%2FHWC%20AI.xml;Uhttps%3A%2F%2Fraw.githubusercontent.com%2Fwallacelw%2Fdrawio-libraries%2Fv6.2%2Flibraries%2FHWC%20Analytics.xml;Uhttps%3A%2F%2Fraw.githubusercontent.com%2Fwallacelw%2Fdrawio-libraries%2Fv6.2%2Flibraries%2FHWC%20Business%20Applications.xml;Uhttps%3A%2F%2Fraw.githubusercontent.com%2Fwallacelw%2Fdrawio-libraries%2Fv6.2%2Flibraries%2FHWC%20Compute.xml;Uhttps%3A%2F%2Fraw.githubusercontent.com%2Fwallacelw%2Fdrawio-libraries%2Fv6.2%2Flibraries%2FHWC%20Containers%20%26%20Middleware.xml;Uhttps%3A%2F%2Fraw.githubusercontent.com%2Fwallacelw%2Fdrawio-libraries%2Fv6.2%2Flibraries%2FHWC%20Content%20Delivery%20%26%20Edge%20Computing.xml;Uhttps%3A%2F%2Fraw.githubusercontent.com%2Fwallacelw%2Fdrawio-libraries%2Fv6.2%2Flibraries%2FHWC%20Databases.xml;Uhttps%3A%2F%2Fraw.githubusercontent.com%2Fwallacelw%2Fdrawio-libraries%2Fv6.2%2Flibraries%2FHWC%20Developer%20Services.xml;Uhttps%3A%2F%2Fraw.githubusercontent.com%2Fwallacelw%2Fdrawio-libraries%2Fv6.2%2Flibraries%2FHWC%20General.xml;Uhttps%3A%2F%2Fraw.githubusercontent.com%2Fwallacelw%2Fdrawio-libraries%2Fv6.2%2Flibraries%2FHWC%20Groups.xml;Uhttps%3A%2F%2Fraw.githubusercontent.com%2Fwallacelw%2Fdrawio-libraries%2Fv6.2%2Flibraries%2FHWC%20Huawei%20Cloud%20Stack.xml;Uhttps%3A%2F%2Fraw.githubusercontent.com%2Fwallacelw%2Fdrawio-libraries%2Fv6.2%2Flibraries%2FHWC%20Media%20Services.xml;Uhttps%3A%2F%2Fraw.githubusercontent.com%2Fwallacelw%2Fdrawio-libraries%2Fv6.2%2Flibraries%2FHWC%20Migration%20%26%20O%26M%20Management.xml;Uhttps%3A%2F%2Fraw.githubusercontent.com%2Fwallacelw%2Fdrawio-libraries%2Fv6.2%2Flibraries%2FHWC%20Networking.xml;Uhttps%3A%2F%2Fraw.githubusercontent.com%2Fwallacelw%2Fdrawio-libraries%2Fv6.2%2Flibraries%2FHWC%20Security.xml;Uhttps%3A%2F%2Fraw.githubusercontent.com%2Fwallacelw%2Fdrawio-libraries%2Fv6.2%2Flibraries%2FHWC%20Storage.xml)
 
 O link carrega as bibliotecas direto do [GitHub](https://github.com/wallacelw/drawio-libraries)
 fixadas na tag da versão mais recente, então ele sempre serve a versão
@@ -78,12 +78,21 @@ editor e o agente são ferramentas separadas que se encontram no arquivo
    (`hediet.vscode-drawio`) e as bibliotecas nas **configurações de
    usuário** do VS Code:
 
+   **Windows 11** (PowerShell):
+
+   ```powershell
+   irm https://raw.githubusercontent.com/wallacelw/drawio-libraries/main/tools/setup-vscode.ps1 | iex
+   ```
+
+   **Linux / macOS** (bash):
+
    ```sh
    curl -fsSL https://raw.githubusercontent.com/wallacelw/drawio-libraries/main/tools/setup-vscode.sh | bash
    ```
 
-   O script pede até três passos e pula o que já está pronto: instalar
-   o VS Code se estiver ausente (winget no Windows 11, snap ou pacote
+   Os dois comandos são o mesmo script em linguagens gêmeas; cada um
+   pede até três passos e pula o que já está pronto: instalar o
+   VS Code se estiver ausente (winget no Windows 11, snap ou pacote
    da distribuição no Linux), instalar a extensão se estiver ausente
    (`code --install-extension`), e instalar as formas num caminho que
    você escolhe (padrão `~/.drawio-shapes`) e ligá-las às suas
@@ -91,6 +100,8 @@ editor e o agente são ferramentas separadas que se encontram no arquivo
    em **toda** janela, incluindo workspaces Remote-SSH em outras
    máquinas. Seu `settings.json` recebe backup antes de ser alterado,
    e execuções seguintes o deixam em paz (os caminhos nunca mudam).
+   No WSL, execute a linha PowerShell no lado Windows — o VS Code lê
+   as configurações de lá.
 
    Arquivos `.drawio` abrem como abas visuais mas continuam sendo XML
    em texto puro por baixo — diffs e merges funcionam como em
@@ -110,13 +121,21 @@ editor e o agente são ferramentas separadas que se encontram no arquivo
    servidor SSH — onde o projeto mora) instala as formas para o
    agente:
 
+   **Windows 11** (PowerShell):
+
+   ```powershell
+   irm https://raw.githubusercontent.com/wallacelw/drawio-libraries/main/tools/install-shapes.ps1 | iex
+   ```
+
+   **Linux / macOS** (bash):
+
    ```sh
    curl -fsSL https://raw.githubusercontent.com/wallacelw/drawio-libraries/main/tools/install-shapes.sh | bash
    ```
 
-   Ele mostra a árvore completa de `drawio-shapes/` e pede uma
-   confirmação antes de escrever qualquer coisa (`--yes` pula o
-   prompt):
+   Ambos mostram a árvore completa de `drawio-shapes/` e pedem uma
+   confirmação antes de escrever qualquer coisa (`-Yes` / `--yes`
+   pula o prompt):
 
    - `libraries/` — as 16 bibliotecas draw.io
    - `icons/<Categoria>/<Serviço>.svg` — os 240 SVGs puros que seu
@@ -138,7 +157,8 @@ editor e o agente são ferramentas separadas que se encontram no arquivo
    arquivos modificados ou ausentes (arquivos extras são
    preservados), e pula o que já está pronto — execuções atualizadas
    terminam com "nada a fazer". `--ref <tag>` fixa uma versão,
-   `--dir` muda o diretório de destino, `--yes` pula os prompts.
+   `--dir` muda o diretório de destino, `--yes` pula os prompts
+   (`-Ref`/`-Dir`/`-Yes` no PowerShell).
 
 ### Usando
 
@@ -215,9 +235,11 @@ cada grupo renderizado como aparece no draw.io em
 │   ├── links.py                        # regenera os links de instalação (--check valida)
 │   ├── services.py                     # regenera o SERVICES.md (--check valida)
 │   ├── render-groups.py                # renderiza formas de grupo em img/groups/ (--check)
-│   ├── setup-vscode.sh                 # uma linha: VS Code + extensão + bibliotecas nas
-│   │                                    # configurações de usuário (rode onde você edita)
-│   ├── install-shapes.sh               # uma linha: pacote de formas + ponteiro no AGENTS.md por projeto
+│   ├── setup-vscode.sh / .ps1          # uma linha: VS Code + extensão + bibliotecas nas
+│   │                                    # configurações de usuário (gêmeos bash / PowerShell;
+│   │                                    # rode onde você edita)
+│   ├── install-shapes.sh / .ps1        # uma linha: pacote de formas + ponteiro no AGENTS.md por projeto
+│   ├── test-installer.ps1              # smoke tests de CI para os gêmeos PowerShell
 │   └── README.md                       # o fluxo de ida e volta, passo a passo
 ├── .github/workflows/                  # CI (validação + drift) e release
 │                                       # (publica os XMLs + zip em tags v*)

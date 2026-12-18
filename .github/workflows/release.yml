@@ -27,6 +27,9 @@ jobs:
           python tools/render-groups.py --check
           python tools/links.py --repo wallacelw/drawio-libraries --check
 
+      - name: Smoke-test the PowerShell installer twins
+        run: pwsh -NoProfile -File tools/test-installer.ps1
+
       - name: Pack release assets
         run: |
           mkdir -p dist
