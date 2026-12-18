@@ -1,5 +1,17 @@
 # Changelog
 
+## [v6.4] - 2026-12-19
+
+### Changed
+- All four installer scripts now default their confirmation prompts to
+  **yes** — `[Y/n]` (was `[y/N]`): pressing Enter accepts the plan, an
+  explicit `n` declines, and `--yes` / `-Yes` still skips prompts
+  entirely. A run without a terminal still declines (a piped
+  `curl | bash` / `irm | iex` with no interactive input never
+  auto-installs) — the PowerShell twins now read the answer with
+  `[Console]::In.ReadLine()`, which distinguishes an empty line
+  (Enter = yes) from EOF (decline), where `Read-Host` could not.
+
 ## [v6.3] - 2026-12-19
 
 ### Fixed

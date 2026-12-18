@@ -108,15 +108,16 @@ begin() {
 end() { printf '%s\n' "$1"; }
 
 # Ask a yes/no question (reads /dev/tty so it works via curl | bash).
+# Accepts by default: Enter = yes; an explicit n declines.
 confirm() {
-    printf '%s [y/N] ' "$1"
+    printf '%s [Y/n] ' "$1"
     if ! read -r ans 2>/dev/null </dev/tty; then
         printf '%s\n' "no (no terminal available — use --yes to skip prompts)"
         return 1
     fi
     case "$ans" in
-        y|Y|yes|Yes|YES) return 0 ;;
-        *) return 1 ;;
+        n|N|no|No|NO) return 1 ;;
+        *) return 0 ;;
     esac
 }
 

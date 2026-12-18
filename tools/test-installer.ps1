@@ -190,6 +190,15 @@ try {
     Assert (($r.Output -join "`n") -match 'Aborted') 'decline reports aborted'
     Assert (-not (Test-Path (Join-Path $proj2 'drawio-shapes'))) 'decline writes no package'
     Assert (-not (Test-Path (Join-Path $proj2 'AGENTS.md'))) 'decline writes no AGENTS.md'
+
+    # --- install-shapes.ps1: Enter accepts the default ([Y/n]) ------------------------
+    Write-Info '== install-shapes.ps1: Enter accepts (default yes) =='
+    $proj3 = Join-Path $Ws 'proj3'
+    New-Item -ItemType Directory -Path $proj3 -Force | Out-Null
+    $r = Invoke-Installer -ScriptPath $InstallPs1 -ScriptArgs @() -WorkDir $proj3 -Stdin @('')
+    Assert ($r.Exit -eq 0) 'empty answer (Enter) exits 0'
+    Assert (($r.Output -join "`n") -match '\[Y/n\]') 'prompt shows [Y/n]'
+    Assert (Test-Path (Join-Path $proj3 'drawio-shapes/.version')) 'Enter installs the package'
 }
 finally {
     $env:HOME = $SavedHome

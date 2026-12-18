@@ -77,12 +77,16 @@ function Write-Die([string]$Message) {
 
 function Confirm-Action([string]$Question) {
     if ($Yes) { return $true }
-    Write-Host -NoNewline "$Question [y/N] "
-    try { $ans = Read-Host } catch {
+    Write-Host -NoNewline "$Question [Y/n] "
+    # ReadLine (not Read-Host): it returns '' for an empty line but $null
+    # at EOF, so a run without a terminal can never auto-accept.
+    $line = $null
+    try { $line = [Console]::In.ReadLine() } catch { }
+    if ($null -eq $line) {
         Write-Host "no (no terminal available - use -Yes to skip prompts)"
         return $false
     }
-    return ($ans -match '^(?i:y|yes)$')
+    return ($line.Trim() -notmatch '^(?i:n|no)$')
 }
 
 function Write-Usage {
