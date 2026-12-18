@@ -36,7 +36,7 @@ jobs:
       - name: Validate library XML files
         run: |
           python - <<'EOF'
-          import glob, html, json, sys
+          import base64, glob, json, sys, urllib.parse, zlib
           import xml.etree.ElementTree as ET
           failures = []
           for path in sorted(glob.glob("libraries/*.xml")):
@@ -55,9 +55,13 @@ jobs:
                   failures.append(f"{path}: duplicate titles {sorted(dupes)}")
               for e in entries:
                   if "xml" in e:
+                      # draw.io library format: base64(raw-deflate(urlencode(model)))
+                      # — the inverse of draw.io's Graph.decompress
                       try:
-                          ET.fromstring(html.unescape(e["xml"]))
-                      except ET.ParseError as err:
+                          blob = base64.b64decode(e["xml"], validate=True)
+                          model = urllib.parse.unquote(zlib.decompress(blob, -15).decode("utf-8"))
+                          ET.fromstring(model)
+                      except Exception as err:
                           failures.append(f"{path}: group '{e.get('title')}': malformed mxGraphModel ({err})")
                   elif "data" in e:
                       if not e["data"].startswith("data:image/svg+xml;base64,"):
