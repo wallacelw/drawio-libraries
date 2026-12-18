@@ -228,12 +228,14 @@ function Test-TplGuard([string]$Path, [string]$Name) {
 }
 
 # Read a template and substitute {{DIR}} literally; fails loudly if any
-# placeholder survives (they never should - see the -Dir guard).
+# placeholder survives (they never should - see the -Dir guard). The
+# trailing newline is trimmed: the writers add exactly one, so the
+# installed bytes equal the template bytes in both twins.
 function Get-TplSubstituted([string]$Path) {
     $text = [System.IO.File]::ReadAllText($Path)
     $text = $text.Replace('{{DIR}}', $Dir)
     if ($text.Contains('{{DIR}}')) { Write-Die '{{DIR}} substitution failed' }
-    return $text
+    return $text.TrimEnd("`r", "`n")
 }
 
 # AGENTS.md state: absent | present | ok (markers with current content).
