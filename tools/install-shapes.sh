@@ -7,9 +7,15 @@
 # shapes package into the project and makes it discoverable to the
 # agent —
 #   - drawio-shapes/ with libraries/, icons/, groups/ and an agent-facing
-#     README.md (how to write .drawio files with the shapes)
-#   - a marked pointer section in the project's AGENTS.md so agents know
-#     the shapes exist before drawing anything
+#     README.md (the full reference: worked example, group inventory,
+#     validation, readability)
+#   - a marked section in the project's AGENTS.md with the complete agent
+#     instructions: always answer architecture/diagram requests with a
+#     .drawio file, keep docs/architecture.drawio in sync with git, and
+#     the icon/group recipes
+#
+# Both texts are reviewable in the repository (agents/) and copied
+# verbatim by this script and its PowerShell twin.
 #
 # The EDITOR side (VS Code + the Draw.io Integration extension + the
 # libraries in your user settings) is a separate one-liner you run on
@@ -76,8 +82,11 @@ the drawio-shapes/ package into the project (per project):
   libraries/ (16 draw.io libraries), icons/ (240 SVGs by category),
   groups/ (11 container templates), an agent-facing README.md, plus a
   .version marker and a .sha256 integrity manifest — and adds a marked
-  pointer section to the project's AGENTS.md so agents know the shapes
-  exist before drawing anything.
+  section to the project's AGENTS.md with the complete agent
+  instructions (always answer diagram requests with a .drawio file,
+  keep the architecture diagram in sync with git, icon/group recipes).
+Both texts are reviewable in the repository (agents/) and copied
+verbatim by the bash and PowerShell twins.
 
 The EDITOR side (VS Code + the Draw.io Integration extension + the
 libraries in your user settings) is a separate one-liner you run on
@@ -176,56 +185,72 @@ show_tree() {
     sub "     └── .version       $REF marker + .sha256 integrity manifest"
 }
 
-# Agent-facing README written inside the package (counts computed from $1).
-write_readme() {
-    _t="$1"
-    _libs=$(find "$_t/libraries" -name '*.xml' | wc -l | tr -d ' ')
-    _icons=$(find "$_t/icons" -type f | wc -l | tr -d ' ')
-    _cats=$(find "$_t/icons" -mindepth 1 -maxdepth 1 -type d | wc -l | tr -d ' ')
-    _groups=$(find "$_t/groups" -name '*.xml' | wc -l | tr -d ' ')
-    cat > "$_t/README.md" <<EOF
-# Huawei Cloud draw.io shapes
+# --- agent-doc templates --------------------------------------------------------
+# The AGENTS.md section and the package README are reviewable files in the
+# repository: agents/agents-section.md (the marked section, with a {{DIR}}
+# placeholder) and agents/README.md (the package README). The installer
+# copies them verbatim: from the release tarball when one is fetched, else
+# from raw.githubusercontent.com at the pinned ref, else from main (with a
+# warning that the docs may be newer than the package). {{DIR}} is
+# substituted literally; the --dir guard accepts only [A-Za-z0-9._-], so
+# the substitution is regex-safe by construction.
+TPL_FROM_MAIN=0
 
-This package ships the official Huawei Cloud architecture shapes for
-draw.io diagrams, from https://github.com/wallacelw/drawio-libraries
-(release $REF). Installed by the setup-vscode / install-shapes
-one-liners (bash and PowerShell).
+tpl_fetch() {   # $1 = url, $2 = dest file
+    if command -v curl >/dev/null 2>&1; then
+        curl -fsSL "$1" -o "$2"
+    elif command -v wget >/dev/null 2>&1; then
+        wget -qO "$2" "$1"
+    else
+        return 1
+    fi
+}
 
-## Layout
+tpl_guard() {   # $1 = file, $2 = section|README.md
+    [ -s "$1" ] || return 1
+    if [ "$2" = section ]; then
+        [ "$(head -n 1 "$1")" = "$AG_BEGIN" ] || return 1
+        [ "$(tail -n 1 "$1")" = "$AG_END" ] || return 1
+        [ "$(grep -cF "$AG_BEGIN" "$1")" = 1 ] || return 1
+        [ "$(grep -cF "$AG_END" "$1")" = 1 ] || return 1
+    else
+        head -c 1 "$1" | grep -qF '#' || return 1
+    fi
+    return 0
+}
 
-- \`icons/<Category>/<Service>.svg\` - $_icons service icons in $_cats
-  categories (official Huawei Cloud artwork, plus 13 vendor-agnostic
-  General icons)
-- \`libraries/*.xml\` - $_libs draw.io libraries (one per category plus
-  groups); these feed the draw.io shape sidebar for humans, see the
-  repository README
-- \`groups/*.xml\` - $_groups architecture container templates (VPC,
-  subnet, CCE cluster, ...) as mxGraphModel XML
-- \`.version\` / \`.sha256\` - release marker + integrity manifest
+# get_tpl <agents-section.md|README.md> -> sets TPL_PATH and returns 0
+# (tarball copy, raw@REF, or raw@main), or returns 1. Not a command
+# substitution: the main-fallback warning flag must persist in this shell.
+get_tpl() {
+    _name="$1"
+    TPL_PATH=""
+    # 1. the release tarball (extracted during staging)
+    if [ -n "$ROOT_DIR" ] && [ -f "$TMP/$ROOT_DIR/agents/$_name" ]; then
+        TPL_PATH="$TMP/$ROOT_DIR/agents/$_name"
+        return 0
+    fi
+    # 2. raw.githubusercontent at the pinned ref, 3. at main (warned once)
+    _ref_enc="$(printf '%s' "$REF" | sed 's|/|%2F|g')"
+    for _src in "$_ref_enc" main; do
+        if [ "$_src" = main ] && [ "$TPL_FROM_MAIN" = 0 ]; then
+            TPL_FROM_MAIN=1
+            sub "  note: agent docs fetched from main - they may be newer than package @ $REF"
+        fi
+        if tpl_fetch "https://raw.githubusercontent.com/$REPO/$_src/agents/$_name" "$TMP/tpl-$_name" \
+                && tpl_guard "$TMP/tpl-$_name" "$_name"; then
+            TPL_PATH="$TMP/tpl-$_name"
+            return 0
+        fi
+    done
+    return 1
+}
 
-## For AI agents: creating a .drawio file
-
-1. Pick icons by service name, e.g.
-   \`icons/Compute/Elastic Cloud Server (ECS).svg\`. The full catalog
-   with one-line descriptions per service:
-   https://github.com/wallacelw/drawio-libraries/blob/main/SERVICES.md
-2. Embed an icon as a base64 data-URI image node:
-
-   <mxCell style="image;image=data:image/svg+xml,BASE64;aspect=fixed;"
-     vertex="1" parent="1">
-     <mxGeometry width="40" height="40" as="geometry" />
-   </mxCell>
-
-   where BASE64 is the base64 encoding of the SVG file content.
-3. For containers (VPC, AZ, CCE cluster, ...), copy the mxCell from
-   the matching file in groups/ into your mxGraphModel and adjust the
-   labels.
-4. Connect nodes with edges as usual (style="edgeStyle=orthogonalEdgeStyle;...").
-
-Worked examples and the human workflow (VS Code + the Draw.io
-Integration extension):
-https://github.com/wallacelw/drawio-libraries#readme
-EOF
+# substitute {{DIR}} in a template ($1 = in, $2 = out); fails loudly if any
+# placeholder survives (they never should - see the --dir guard)
+tpl_subst() {
+    awk -v d="$DIR" '{ gsub(/\{\{DIR\}\}/, d); print }' "$1" > "$2"
+    [ "$(grep -cF '{{DIR}}' "$2" || true)" = 0 ] || die "{{DIR}} substitution failed"
 }
 
 # --- AGENTS.md pointer section (marked, idempotent) ---------------------------
@@ -233,26 +258,8 @@ AG_BEGIN="<!-- hwc-shapes:begin -->"
 AG_END="<!-- hwc-shapes:end -->"
 AG_FILE="AGENTS.md"
 
-agents_section() {
-    _t="$1"
-    _libs=$(find "$_t/libraries" -name '*.xml' | wc -l | tr -d ' ')
-    _icons=$(find "$_t/icons" -type f | wc -l | tr -d ' ')
-    _cats=$(find "$_t/icons" -mindepth 1 -maxdepth 1 -type d | wc -l | tr -d ' ')
-    _groups=$(find "$_t/groups" -name '*.xml' | wc -l | tr -d ' ')
-    cat <<EOF
-$AG_BEGIN
-## Diagrams - Huawei Cloud draw.io shapes
-
-This project ships the Huawei Cloud draw.io shapes in \`$DIR/\`
-($_icons service icons in $_cats categories, $_libs draw.io libraries,
-$_groups group templates). Before creating or editing any \`.drawio\`
-file, read \`$DIR/README.md\` - it explains the layout and how to
-embed icons and group templates in draw.io XML.
-$AG_END
-EOF
-}
-
 # AGENTS.md state: absent | present | ok (markers with current content).
+# $1 = the expected section file (already {{DIR}}-substituted).
 # The awk programs strip a trailing \r first, so a CRLF AGENTS.md (Windows
 # editors) matches the markers just like an LF one; refreshing normalizes
 # the file to LF.
@@ -260,11 +267,11 @@ agents_state() {
     [ -f "$AG_FILE" ] || { echo absent; return; }
     if grep -qF "$AG_BEGIN" "$AG_FILE" && grep -qF "$AG_END" "$AG_FILE"; then
         # compare the section CONTENT (without the marker lines)
-        agents_section "$1" | awk -v b="$AG_BEGIN" -v e="$AG_END" '
+        awk -v b="$AG_BEGIN" -v e="$AG_END" '
             { sub(/\r$/, "") }
             $0 == b || $0 == e { next }
             { print }
-        ' > "$TMP/section.now"
+        ' "$1" > "$TMP/section.now"
         awk -v b="$AG_BEGIN" -v e="$AG_END" '
             { sub(/\r$/, "") }
             $0 == b { insec = 1; next }
@@ -281,22 +288,22 @@ agents_state() {
     fi
 }
 
-# apply the pointer section to AGENTS.md (create / append / refresh)
+# apply the section to AGENTS.md (create / append / refresh)
+# $1 = the section file (already {{DIR}}-substituted)
 agents_apply() {
-    agents_section "$1" > "$TMP/section.md"
     if [ ! -f "$AG_FILE" ]; then
-        cp "$TMP/section.md" "$AG_FILE"
+        cp "$1" "$AG_FILE"
         echo "created"
         return
     fi
     if ! grep -qF "$AG_BEGIN" "$AG_FILE" || ! grep -qF "$AG_END" "$AG_FILE"; then
         # append with a separating blank line
         printf '\n' >> "$AG_FILE"
-        cat "$TMP/section.md" >> "$AG_FILE"
+        cat "$1" >> "$AG_FILE"
         echo "appended"
         return
     fi
-    awk -v secfile="$TMP/section.md" -v b="$AG_BEGIN" -v e="$AG_END" '
+    awk -v secfile="$1" -v b="$AG_BEGIN" -v e="$AG_END" '
         { sub(/\r$/, "") }
         $0 == b { insec = 1; while ((getline l < secfile) > 0) print l; next }
         $0 == e { insec = 0; next }
@@ -318,8 +325,10 @@ done
 
 # --- guards (before any output; die() prints a clean error) -------------------
 [ -n "$DIR" ] || die "--dir needs a value"
+# The name is substituted into the AGENTS.md section template ({{DIR}});
+# this restricted charset keeps the substitution safe in both twins.
 case "$DIR" in
-    .|./|/*|*..*|*/*) die "--dir must be a simple name inside the project" ;;
+    .*|*[!A-Za-z0-9._-]*) die "--dir must be a simple name (letters, digits, . _ -; no leading dot)" ;;
 esac
 [ -e "$DIR" ] && [ ! -d "$DIR" ] && die "'$DIR' exists and is not a directory"
 case "$REF" in
@@ -404,6 +413,7 @@ README_RESTORED=0
 
 # --- fetch + stage the release (before the plan, so it is exact) ---------------
 STAGE=""
+ROOT_DIR=""
 if [ "$PKG" != "uptodate" ]; then
     begin "Fetching release"
     TARBALL="https://codeload.github.com/$REPO/tar.gz/$REF"
@@ -418,13 +428,18 @@ if [ "$PKG" != "uptodate" ]; then
     ROOT_DIR="$(tar -tzf "$TMP/shapes.tar.gz" | head -n 1 | cut -d/ -f1)"
     tar -xzf "$TMP/shapes.tar.gz" -C "$TMP" \
         "$ROOT_DIR/libraries" "$ROOT_DIR/src/icons" "$ROOT_DIR/src/groups"
+    # agent-doc templates ride in the tarball too; pre-v6.5 refs lack
+    # agents/, so this extract is tolerated to fail (get_tpl then falls
+    # back to raw.githubusercontent.com)
+    tar -xzf "$TMP/shapes.tar.gz" -C "$TMP" "$ROOT_DIR/agents" 2>/dev/null || true
     STAGE="$TMP/stage"
     mkdir -p "$STAGE"
     mv "$TMP/$ROOT_DIR/libraries" "$STAGE/libraries"
     mv "$TMP/$ROOT_DIR/src/icons"  "$STAGE/icons"
     mv "$TMP/$ROOT_DIR/src/groups" "$STAGE/groups"
     rm -f "$STAGE/groups/manifest.json"   # build metadata, not package content
-    write_readme "$STAGE"
+    get_tpl README.md || die "could not fetch the package README template"
+    cp "$TPL_PATH" "$STAGE/README.md"
     if [ -n "$SHA_BIN" ]; then
         ( cd "$STAGE" && find libraries icons groups -type f -exec $SHA_BIN {} + \
             && $SHA_BIN README.md ) \
@@ -458,9 +473,20 @@ elif [ -f "$DIR/.sha256" ]; then
 fi
 
 # --- agent discovery status --------------------------------------------------------
-# AGENTS.md pointer state (needs the staged package when updating)
-AG_SRC="$DIR"; [ -n "$STAGE" ] && AG_SRC="$STAGE"
-AGENTS_STATE="$(agents_state "$AG_SRC")"
+# The expected section comes from the template (tarball copy, or a raw
+# fetch when no tarball was staged). Offline, the check is skipped with a
+# note rather than failing an otherwise up-to-date run.
+AGENTS_STATE="ok"
+AGENTS_SKIP=0
+SECTION_FILE=""
+if get_tpl agents-section.md; then
+    tpl_subst "$TPL_PATH" "$TMP/section.md"
+    SECTION_FILE="$TMP/section.md"
+    AGENTS_STATE="$(agents_state "$SECTION_FILE")"
+else
+    AGENTS_SKIP=1
+    sub "  AGENTS.md - template unavailable (offline?); section left as-is"
+fi
 AGENTS_PENDING=0
 [ "$AGENTS_STATE" = "ok" ] || AGENTS_PENDING=1
 PKG_PENDING=0
@@ -469,8 +495,16 @@ PKG_PENDING=0
 # --- nothing to do? ---------------------------------------------------------------
 if [ "$PKG_PENDING" = 0 ] && [ "$AGENTS_PENDING" = 0 ]; then
     if [ -d "$DIR/libraries" ] && [ ! -f "$DIR/README.md" ]; then
-        write_readme "$DIR"
-        sub "  $DIR/README.md — restored (was missing)"
+        if get_tpl README.md; then
+            cp "$TPL_PATH" "$DIR/README.md"
+            sub "  $DIR/README.md — restored (was missing)"
+        else
+            echo
+            echo "WARNING: $DIR/README.md is missing and could not be restored"
+            echo "without network - the package is incomplete. Re-run with"
+            echo "network access, or without --ref to upgrade."
+            exit 1
+        fi
     fi
     echo
     ok "Everything is up to date — nothing to do."
@@ -571,8 +605,12 @@ fi
 # (new/update installs ship it in the package anyway)
 if { [ "$DO_PROJ" = 1 ] || [ "$DO_AGENTS" = 1 ]; } \
         && [ -d "$DIR/libraries" ] && [ ! -f "$DIR/README.md" ]; then
-    write_readme "$DIR"
-    README_RESTORED=1
+    if get_tpl README.md; then
+        cp "$TPL_PATH" "$DIR/README.md"
+        README_RESTORED=1
+    else
+        sub "  WARNING: $DIR/README.md missing and could not be restored (offline)"
+    fi
 fi
 
 # --- apply: package first, then the AGENTS.md pointer -------------------------------
@@ -628,8 +666,8 @@ if [ "$DO_PROJ" = 1 ]; then
 fi
 if [ "$DO_AGENTS" = 1 ]; then
     begin "  AGENTS.md"
-    AG_RES="$(agents_apply "$DIR")"
-    end "$AG_RES — agents now find $DIR/README.md"
+    AG_RES="$(agents_apply "$SECTION_FILE")"
+    end "$AG_RES — agents now find the rules + $DIR/README.md"
 fi
 
 # --- done ------------------------------------------------------------------------------

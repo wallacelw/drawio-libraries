@@ -10,9 +10,15 @@ PowerShell twin of tools/install-shapes.sh (same steps, same contracts)
 one-liner (Workflow 3, step 4): it puts the shapes package into the
 project and makes it discoverable to the agent -
   - drawio-shapes/ with libraries/, icons/, groups/ and an agent-facing
-    README.md (how to write .drawio files with the shapes)
-  - a marked pointer section in the project's AGENTS.md so agents know
-    the shapes exist before drawing anything
+    README.md (the full reference: worked example, group inventory,
+    validation, readability)
+  - a marked section in the project's AGENTS.md with the complete agent
+    instructions: always answer architecture/diagram requests with a
+    .drawio file, keep docs/architecture.drawio in sync with git, and
+    the icon/group recipes
+
+Both texts are reviewable in the repository (agents/) and copied
+verbatim by this script and its bash twin.
 
 The EDITOR side (VS Code + the Draw.io Integration extension + the
 libraries in your user settings) is a separate one-liner you run on the
@@ -99,8 +105,11 @@ the drawio-shapes/ package into the project (per project):
   libraries/ (16 draw.io libraries), icons/ (240 SVGs by category),
   groups/ (11 container templates), an agent-facing README.md, plus a
   .version marker and a .sha256 integrity manifest - and adds a marked
-  pointer section to the project's AGENTS.md so agents know the shapes
-  exist before drawing anything.
+  section to the project's AGENTS.md with the complete agent
+  instructions (always answer diagram requests with a .drawio file,
+  keep the architecture diagram in sync with git, icon/group recipes).
+Both texts are reviewable in the repository (agents/) and copied
+verbatim by the bash and PowerShell twins.
 
 The EDITOR side (VS Code + the Draw.io Integration extension + the
 libraries in your user settings) is a separate one-liner you run on the
@@ -168,77 +177,63 @@ function Show-Tree([string]$Root) {
     Write-Sub "     `-- .version       $Ref marker + .sha256 integrity manifest"
 }
 
-# Agent-facing README written inside the package (counts computed from $Target).
-# Content is byte-identical to what setup-vscode.sh / install-shapes.sh write.
-function Write-PackageReadme([string]$Target) {
-    $libCount = @(Get-ChildItem -LiteralPath (Join-Path $Target 'libraries') -Filter '*.xml').Count
-    $iconCount = @(Get-ChildItem -LiteralPath (Join-Path $Target 'icons') -Recurse -File).Count
-    $catCount = @(Get-ChildItem -LiteralPath (Join-Path $Target 'icons') -Directory).Count
-    $grpCount = @(Get-ChildItem -LiteralPath (Join-Path $Target 'groups') -Filter '*.xml').Count
-    $content = @"
-# Huawei Cloud draw.io shapes
+# --- agent-doc templates -----------------------------------------------------------
+# The AGENTS.md section and the package README are reviewable files in the
+# repository: agents/agents-section.md (the marked section, with a {{DIR}}
+# placeholder) and agents/README.md (the package README). The installer
+# copies them verbatim: from the release tarball when one is fetched, else
+# from raw.githubusercontent.com at the pinned ref, else from main (with a
+# warning that the docs may be newer than the package). {{DIR}} is
+# substituted literally (.Replace, never -replace); the -Dir guard accepts
+# only [A-Za-z0-9._-], so the substitution is regex-safe by construction.
 
-This package ships the official Huawei Cloud architecture shapes for
-draw.io diagrams, from https://github.com/wallacelw/drawio-libraries
-(release $Ref). Installed by the setup-vscode / install-shapes
-one-liners (bash and PowerShell).
+$script:TplFromMain = $false
 
-## Layout
-
-- ``icons/<Category>/<Service>.svg`` - $iconCount service icons in $catCount
-  categories (official Huawei Cloud artwork, plus 13 vendor-agnostic
-  General icons)
-- ``libraries/*.xml`` - $libCount draw.io libraries (one per category plus
-  groups); these feed the draw.io shape sidebar for humans, see the
-  repository README
-- ``groups/*.xml`` - $grpCount architecture container templates (VPC,
-  subnet, CCE cluster, ...) as mxGraphModel XML
-- ``.version`` / ``.sha256`` - release marker + integrity manifest
-
-## For AI agents: creating a .drawio file
-
-1. Pick icons by service name, e.g.
-   ``icons/Compute/Elastic Cloud Server (ECS).svg``. The full catalog
-   with one-line descriptions per service:
-   https://github.com/wallacelw/drawio-libraries/blob/main/SERVICES.md
-2. Embed an icon as a base64 data-URI image node:
-
-   <mxCell style="image;image=data:image/svg+xml,BASE64;aspect=fixed;"
-     vertex="1" parent="1">
-     <mxGeometry width="40" height="40" as="geometry" />
-   </mxCell>
-
-   where BASE64 is the base64 encoding of the SVG file content.
-3. For containers (VPC, AZ, CCE cluster, ...), copy the mxCell from
-   the matching file in groups/ into your mxGraphModel and adjust the
-   labels.
-4. Connect nodes with edges as usual (style="edgeStyle=orthogonalEdgeStyle;...").
-
-Worked examples and the human workflow (VS Code + the Draw.io
-Integration extension):
-https://github.com/wallacelw/drawio-libraries#readme
-"@
-    Write-TextFile (Join-Path $Target 'README.md') ($content + "`n")
+function Get-Tpl([string]$Name) {
+    # 1. the release tarball (extracted during staging)
+    if ($RootDir -and (Test-Path -LiteralPath (Join-Path $Tmp "$RootDir/agents/$Name") -PathType Leaf)) {
+        return (Join-Path $Tmp "$RootDir/agents/$Name")
+    }
+    # 2. raw.githubusercontent at the pinned ref, 3. at main (warned once)
+    $refEnc = $Ref -replace '/', '%2F'
+    foreach ($src in @($refEnc, 'main')) {
+        if ($src -eq 'main' -and -not $script:TplFromMain) {
+            $script:TplFromMain = $true
+            Write-Sub "  note: agent docs fetched from main - they may be newer than package @ $Ref"
+        }
+        $dest = Join-Path $Tmp "tpl-$Name"
+        try { Invoke-WebRequest -Uri "https://raw.githubusercontent.com/$Repo/$src/agents/$Name" -OutFile $dest -UseBasicParsing }
+        catch { continue }
+        if (Test-TplGuard $dest $Name) { return $dest }
+    }
+    return $null
 }
 
-# --- AGENTS.md pointer section (marked, idempotent) -------------------------------
+function Test-TplGuard([string]$Path, [string]$Name) {
+    if (-not (Test-Path -LiteralPath $Path -PathType Leaf)) { return $false }
+    $text = [System.IO.File]::ReadAllText($Path)
+    if ([string]::IsNullOrWhiteSpace($text)) { return $false }
+    if ($Name -eq 'agents-section.md') {
+        $lines = [System.IO.File]::ReadAllLines($Path)
+        if ($lines.Count -lt 2) { return $false }
+        if ($lines[0] -cne $AG_BEGIN) { return $false }
+        if ($lines[$lines.Count - 1] -cne $AG_END) { return $false }
+        if (@($lines | Where-Object { $_ -ceq $AG_BEGIN }).Count -ne 1) { return $false }
+        if (@($lines | Where-Object { $_ -ceq $AG_END }).Count -ne 1) { return $false }
+    }
+    else {
+        if (-not $text.StartsWith('#')) { return $false }
+    }
+    return $true
+}
 
-function Get-AgentsSection([string]$Target) {
-    $libCount = @(Get-ChildItem -LiteralPath (Join-Path $Target 'libraries') -Filter '*.xml').Count
-    $iconCount = @(Get-ChildItem -LiteralPath (Join-Path $Target 'icons') -Recurse -File).Count
-    $catCount = @(Get-ChildItem -LiteralPath (Join-Path $Target 'icons') -Directory).Count
-    $grpCount = @(Get-ChildItem -LiteralPath (Join-Path $Target 'groups') -Filter '*.xml').Count
-    @"
-$AG_BEGIN
-## Diagrams - Huawei Cloud draw.io shapes
-
-This project ships the Huawei Cloud draw.io shapes in ``$Dir/``
-($iconCount service icons in $catCount categories, $libCount draw.io libraries,
-$grpCount group templates). Before creating or editing any ``.drawio``
-file, read ``$Dir/README.md`` - it explains the layout and how to
-embed icons and group templates in draw.io XML.
-$AG_END
-"@
+# Read a template and substitute {{DIR}} literally; fails loudly if any
+# placeholder survives (they never should - see the -Dir guard).
+function Get-TplSubstituted([string]$Path) {
+    $text = [System.IO.File]::ReadAllText($Path)
+    $text = $text.Replace('{{DIR}}', $Dir)
+    if ($text.Contains('{{DIR}}')) { Write-Die '{{DIR}} substitution failed' }
+    return $text
 }
 
 # AGENTS.md state: absent | present | ok (markers with current content).
@@ -349,8 +344,10 @@ try {
 
     # --- guards (before any output) ------------------------------------------------
     if ([string]::IsNullOrWhiteSpace($Dir)) { Write-Die '-Dir needs a value' }
-    if ($Dir -eq '.' -or $Dir -match '[/\\]' -or $Dir -match '\.\.') {
-        Write-Die '-Dir must be a simple name inside the project'
+    # The name is substituted into the AGENTS.md section template ({{DIR}});
+    # this restricted charset keeps the substitution safe in both twins.
+    if (($Dir -notmatch '^[A-Za-z0-9._-]+$') -or $Dir.StartsWith('.')) {
+        Write-Die '-Dir must be a simple name (letters, digits, . _ -; no leading dot)'
     }
     if ((Test-Path -LiteralPath $Dir) -and -not (Test-Path -LiteralPath $Dir -PathType Container)) {
         Write-Die "'$Dir' exists and is not a directory"
@@ -471,13 +468,19 @@ try {
         $rootDir = (@($tz)[0] -split '/')[0]
         $null = & tar -xzf $tmpTar -C $Tmp "$rootDir/libraries" "$rootDir/src/icons" "$rootDir/src/groups"
         if ($LASTEXITCODE -ne 0) { Write-Host ''; Write-Die 'could not extract the downloaded tarball' }
+        # agent-doc templates ride in the tarball too; pre-v6.5 refs lack
+        # agents/, so this extract is tolerated to fail (Get-Tpl then falls
+        # back to raw.githubusercontent.com)
+        try { $null = & tar -xzf $tmpTar -C $Tmp "$rootDir/agents" 2>$null } catch { }
         $stage = Join-Path $Tmp 'stage'
         New-Item -ItemType Directory -Path $stage -Force | Out-Null
         Move-Item (Join-Path $Tmp "$rootDir/libraries") (Join-Path $stage 'libraries')
         Move-Item (Join-Path $Tmp "$rootDir/src/icons") (Join-Path $stage 'icons')
         Move-Item (Join-Path $Tmp "$rootDir/src/groups") (Join-Path $stage 'groups')
         Remove-Item (Join-Path $stage 'groups/manifest.json') -Force -ErrorAction SilentlyContinue
-        Write-PackageReadme $stage
+        $readmeTmpl = Get-Tpl 'README.md'
+        if (-not $readmeTmpl) { Write-Host ''; Write-Die 'could not fetch the package README template' }
+        Copy-Item -LiteralPath $readmeTmpl -Destination (Join-Path $stage 'README.md') -Force
         $stageManifest = New-ShaManifest $stage
         Write-TextFile (Join-Path $Tmp 'stage.sha256') $stageManifest
         $newPaths = Get-ManifestPaths (Join-Path $Tmp 'stage.sha256')
@@ -503,18 +506,39 @@ try {
     elseif ($haveSum) { $pkgTotal = $pkgPaths.Count }
 
     # --- agent discovery status --------------------------------------------------------
-    # AGENTS.md pointer state (needs the staged package when updating)
-    $agSrc = if ($stage) { $stage } else { $Dir }
-    $agentsSection = Get-AgentsSection $agSrc
-    $agentsState = Get-AgentsState $agentsSection
+    # The expected section comes from the template (tarball copy, or a raw
+    # fetch when no tarball was staged). Offline, the check is skipped with
+    # a note rather than failing an otherwise up-to-date run.
+    $agentsSkip = $false
+    $agentsSection = $null
+    $sectionTmpl = Get-Tpl 'agents-section.md'
+    if ($sectionTmpl) {
+        $agentsSection = Get-TplSubstituted $sectionTmpl
+        $agentsState = Get-AgentsState $agentsSection
+    }
+    else {
+        $agentsSkip = $true
+        $agentsState = 'ok'
+        Write-Sub '  AGENTS.md - template unavailable (offline?); section left as-is'
+    }
     $agentsPending = ($agentsState -ne 'ok')
     $pkgPending = ($pkg -ne 'uptodate')
 
     # --- nothing to do? ---------------------------------------------------------------
     if (-not $pkgPending -and -not $agentsPending) {
         if ((Test-Path -LiteralPath (Join-Path $Dir 'libraries')) -and -not (Test-Path -LiteralPath (Join-Path $Dir 'README.md'))) {
-            Write-PackageReadme $Dir
-            Write-Sub "  $Dir/README.md - restored (was missing)"
+            $readmeTmpl = Get-Tpl 'README.md'
+            if ($readmeTmpl) {
+                Copy-Item -LiteralPath $readmeTmpl -Destination (Join-Path $Dir 'README.md') -Force
+                Write-Sub "  $Dir/README.md - restored (was missing)"
+            }
+            else {
+                Write-Host ''
+                Write-Host "WARNING: $Dir/README.md is missing and could not be restored"
+                Write-Host 'without network - the package is incomplete. Re-run with'
+                Write-Host 'network access, or without -Ref to upgrade.'
+                exit 1
+            }
         }
         Write-Host ''
         Write-Ok 'Everything is up to date - nothing to do.'
@@ -622,8 +646,14 @@ try {
     # (new/update installs ship it in the package anyway)
     if (($doProj -or $doAgents) -and (Test-Path -LiteralPath (Join-Path $Dir 'libraries')) -and
         -not (Test-Path -LiteralPath (Join-Path $Dir 'README.md'))) {
-        Write-PackageReadme $Dir
-        $readmeRestored = $true
+        $readmeTmpl = Get-Tpl 'README.md'
+        if ($readmeTmpl) {
+            Copy-Item -LiteralPath $readmeTmpl -Destination (Join-Path $Dir 'README.md') -Force
+            $readmeRestored = $true
+        }
+        else {
+            Write-Sub "  WARNING: $Dir/README.md missing and could not be restored (offline)"
+        }
     }
 
     # --- apply: package first, then the AGENTS.md pointer -------------------------------
@@ -696,7 +726,7 @@ try {
     if ($doAgents) {
         Show-Line '  AGENTS.md'
         $agResult = Set-AgentsSection $agentsSection
-        Complete-Line "$agResult - agents now find $Dir/README.md"
+        Complete-Line "$agResult - agents now find the rules + $Dir/README.md"
     }
 
     # --- done ------------------------------------------------------------------------------

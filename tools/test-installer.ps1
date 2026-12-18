@@ -5,25 +5,36 @@ twins (tools/setup-vscode.ps1, tools/install-shapes.ps1).
 
 .DESCRIPTION
 Runs each script end-to-end in a throwaway HOME / project directory with
-a mocked `code` CLI, against the latest published release, and asserts
-the same contracts the bash twins are held to:
+a mocked `code` CLI, against the latest published release (or a pinned
+-Ref), and asserts the same contracts the bash twins are held to:
 
   setup-vscode.ps1: fresh install (package + settings wired, user entries
   kept, JSONC tolerated), idempotent re-run, repair of modified/missing
   files.
-  install-shapes.ps1: fresh install (package + AGENTS.md pointer),
+  install-shapes.ps1: fresh install (package + AGENTS.md section),
   idempotent re-run, decline writes nothing, CRLF AGENTS.md convergence.
+  Agent-doc templates: with -Ref, the installed AGENTS.md section and
+  package README must be byte-identical to the repository's agents/
+  templates ({{DIR}} substituted); the bash install-shapes twin must
+  install byte-identical agent docs.
 
 Also parse-checks both scripts (zero parse errors required).
 
 Usage (Linux/macOS - the mock `code` is a shell script):
-  pwsh -NoProfile -File tools/test-installer.ps1
+  pwsh -NoProfile -File tools/test-installer.ps1              # latest release
+  pwsh -NoProfile -File tools/test-installer.ps1 -Ref <sha>    # pinned ref
 
-Used by CI (ubuntu-latest ships pwsh) so the .ps1 twins cannot drift
-from the .sh twins silently.
+Used by CI (ubuntu-latest ships pwsh) with -Ref <pushed sha> so the
+byte-parity assertions compare against the same commit's templates -
+the .ps1 twins cannot drift from the .sh twins or from agents/ silently.
 #>
 [CmdletBinding()]
-param()
+param(
+    # Optional ref (tag, branch or commit SHA) the installers pin to.
+    # CI passes the pushed SHA. Empty = latest release (the byte-parity
+    # assertions against the repository's agents/ templates are skipped).
+    [string]$Ref = ''
+)
 
 $ErrorActionPreference = 'Stop'
 $ProgressPreference = 'SilentlyContinue'
@@ -32,6 +43,10 @@ $PSNativeCommandUseErrorActionPreference = $false
 $ToolsDir = $PSScriptRoot
 $SetupPs1 = Join-Path $ToolsDir 'setup-vscode.ps1'
 $InstallPs1 = Join-Path $ToolsDir 'install-shapes.ps1'
+$InstallSh = Join-Path $ToolsDir 'install-shapes.sh'
+$AgentsDir = Join-Path $ToolsDir '../agents'
+$RefArgs = @()
+if ($Ref) { $RefArgs = @('-Ref', $Ref) }
 $PsExe = (Get-Process -Id $PID).Path
 $Failures = @()
 
@@ -40,6 +55,15 @@ function Write-Info2([string]$Text) { Write-Host $Text -ForegroundColor DarkGray
 function Assert([bool]$Condition, [string]$Name) {
     if ($Condition) { Write-Host "  PASS  $Name" -ForegroundColor Green }
     else { Write-Host "  FAIL  $Name" -ForegroundColor Red; $script:Failures += $Name }
+}
+
+# Byte-for-byte file comparison.
+function Compare-FileBytes([string]$A, [string]$B) {
+    if (-not ((Test-Path -LiteralPath $A) -and (Test-Path -LiteralPath $B))) { return $false }
+    $fa = [System.IO.File]::ReadAllBytes($A); $fb = [System.IO.File]::ReadAllBytes($B)
+    if ($fa.Length -ne $fb.Length) { return $false }
+    for ($i = 0; $i -lt $fa.Length; $i++) { if ($fa[$i] -ne $fb[$i]) { return $false } }
+    return $true
 }
 
 # Run an installer script as a child process (isolated HOME/PATH/CWD).
@@ -114,7 +138,7 @@ try {
 }
 '@ | Set-Content -Path $settingsFile
 
-    $r = Invoke-Installer -ScriptPath $SetupPs1 -ScriptArgs @('-Yes') -WorkDir $Ws
+    $r = Invoke-Installer -ScriptPath $SetupPs1 -ScriptArgs (@('-Yes') + $RefArgs) -WorkDir $Ws
     Write-Info2 ($r.Output -join "`n")
     Assert ($r.Exit -eq 0) 'fresh install exits 0'
     Assert (($r.Output -join "`n") -match 'OK: Done') 'fresh install reports done'
@@ -134,7 +158,7 @@ try {
 
     # --- setup-vscode.ps1: idempotent re-run ----------------------------------------
     Write-Info '== setup-vscode.ps1: idempotent re-run =='
-    $r = Invoke-Installer -ScriptPath $SetupPs1 -ScriptArgs @('-Yes') -WorkDir $Ws
+    $r = Invoke-Installer -ScriptPath $SetupPs1 -ScriptArgs (@('-Yes') + $RefArgs) -WorkDir $Ws
     Assert ($r.Exit -eq 0) 're-run exits 0'
     Assert (($r.Output -join "`n") -match 'nothing to do') 're-run reports nothing to do'
 
@@ -142,7 +166,7 @@ try {
     Write-Info '== setup-vscode.ps1: repair =='
     Add-Content (Join-Path $shapesDir 'libraries/HWC AI.xml') 'tampered'
     Remove-Item (Join-Path $shapesDir 'icons/Compute/Elastic Cloud Server (ECS).svg') -Force
-    $r = Invoke-Installer -ScriptPath $SetupPs1 -ScriptArgs @('-Yes') -WorkDir $Ws
+    $r = Invoke-Installer -ScriptPath $SetupPs1 -ScriptArgs (@('-Yes') + $RefArgs) -WorkDir $Ws
     Write-Info2 ($r.Output -join "`n")
     Assert ($r.Exit -eq 0) 'repair exits 0'
     Assert (($r.Output -join "`n") -match 'Restoring') 'repair detects and restores'
@@ -151,7 +175,7 @@ try {
 
     # --- install-shapes.ps1: fresh install -------------------------------------------
     Write-Info '== install-shapes.ps1: fresh install =='
-    $r = Invoke-Installer -ScriptPath $InstallPs1 -ScriptArgs @('-Yes') -WorkDir $TestProj
+    $r = Invoke-Installer -ScriptPath $InstallPs1 -ScriptArgs (@('-Yes') + $RefArgs) -WorkDir $TestProj
     Write-Info2 ($r.Output -join "`n")
     Assert ($r.Exit -eq 0) 'fresh install exits 0'
     Assert (($r.Output -join "`n") -match 'OK: Done') 'fresh install reports done'
@@ -159,9 +183,37 @@ try {
     Assert (@(Get-ChildItem (Join-Path $TestProj 'drawio-shapes/icons') -Recurse -File).Count -eq 240) '240 icons in project package'
     Assert ((Get-Content (Join-Path $TestProj 'AGENTS.md') -Raw) -match 'hwc-shapes:begin') 'AGENTS.md pointer section written'
 
+    # --- agent-doc template byte-parity (pinned ref only) ---------------------------
+    if ($Ref) {
+        Write-Info '== template byte-parity (agents/ templates) =='
+        $tplSection = [System.IO.File]::ReadAllText((Join-Path $AgentsDir 'agents-section.md')).Replace('{{DIR}}', 'drawio-shapes')
+        $expectedSection = Join-Path $Ws 'expected-section.md'
+        [System.IO.File]::WriteAllText($expectedSection, $tplSection, (New-Object System.Text.UTF8Encoding($false)))
+        Assert (Compare-FileBytes $expectedSection (Join-Path $TestProj 'AGENTS.md')) 'installed AGENTS.md == substituted agents/agents-section.md'
+        Assert (Compare-FileBytes (Join-Path $AgentsDir 'README.md') (Join-Path $TestProj 'drawio-shapes/README.md')) 'installed README.md == agents/README.md'
+    }
+
+    # --- cross-twin: the bash twin installs identical agent docs --------------------
+    if (Get-Command bash -ErrorAction SilentlyContinue) {
+        Write-Info '== cross-twin byte-parity (bash install-shapes.sh) =='
+        $projBash = Join-Path $Ws 'proj-bash'
+        New-Item -ItemType Directory -Path $projBash -Force | Out-Null
+        $bashArgs = @($InstallSh, '--yes')
+        if ($Ref) { $bashArgs += @('--ref', $Ref) }
+        Push-Location $projBash
+        try { & bash @bashArgs 2>&1 | Out-Null; $bashExit = $LASTEXITCODE }
+        finally { Pop-Location }
+        Assert ($bashExit -eq 0) 'bash twin fresh install exits 0'
+        Assert (Compare-FileBytes (Join-Path $projBash 'AGENTS.md') (Join-Path $TestProj 'AGENTS.md')) 'bash and PS twins install identical AGENTS.md'
+        Assert (Compare-FileBytes (Join-Path $projBash 'drawio-shapes/README.md') (Join-Path $TestProj 'drawio-shapes/README.md')) 'bash and PS twins install identical README.md'
+    }
+    else {
+        Write-Info '== cross-twin byte-parity skipped (no bash) =='
+    }
+
     # --- install-shapes.ps1: idempotent re-run ---------------------------------------
     Write-Info '== install-shapes.ps1: idempotent re-run =='
-    $r = Invoke-Installer -ScriptPath $InstallPs1 -ScriptArgs @('-Yes') -WorkDir $TestProj
+    $r = Invoke-Installer -ScriptPath $InstallPs1 -ScriptArgs (@('-Yes') + $RefArgs) -WorkDir $TestProj
     Assert ($r.Exit -eq 0) 're-run exits 0'
     Assert (($r.Output -join "`n") -match 'nothing to do') 're-run reports nothing to do'
 
@@ -169,11 +221,11 @@ try {
     Write-Info '== install-shapes.ps1: CRLF AGENTS.md convergence =='
     $ag = Join-Path $TestProj 'AGENTS.md'
     (Get-Content $ag -Raw) -replace "`n", "`r`n" | Set-Content $ag -NoNewline
-    $r = Invoke-Installer -ScriptPath $InstallPs1 -ScriptArgs @('-Yes') -WorkDir $TestProj
+    $r = Invoke-Installer -ScriptPath $InstallPs1 -ScriptArgs (@('-Yes') + $RefArgs) -WorkDir $TestProj
     Assert ($r.Exit -eq 0) 'CRLF re-run exits 0'
     Assert (($r.Output -join "`n") -match 'nothing to do') 'CRLF AGENTS.md still matches (state ok)'
     (Get-Content $ag -Raw) -replace 'service icons', 'ICONS HERE' | Set-Content $ag -NoNewline
-    $r = Invoke-Installer -ScriptPath $InstallPs1 -ScriptArgs @('-Yes') -WorkDir $TestProj
+    $r = Invoke-Installer -ScriptPath $InstallPs1 -ScriptArgs (@('-Yes') + $RefArgs) -WorkDir $TestProj
     Write-Info2 ($r.Output -join "`n")
     Assert ($r.Exit -eq 0) 'stale refresh exits 0'
     Assert (($r.Output -join "`n") -match 'refreshed') 'stale section refreshed'
@@ -184,7 +236,7 @@ try {
     Write-Info '== install-shapes.ps1: decline writes nothing =='
     $proj2 = Join-Path $Ws 'proj2'
     New-Item -ItemType Directory -Path $proj2 -Force | Out-Null
-    $r = Invoke-Installer -ScriptPath $InstallPs1 -ScriptArgs @() -WorkDir $proj2 -Stdin @('n')
+    $r = Invoke-Installer -ScriptPath $InstallPs1 -ScriptArgs $RefArgs -WorkDir $proj2 -Stdin @('n')
     Write-Info2 ($r.Output -join "`n")
     Assert ($r.Exit -eq 1) 'decline exits 1'
     Assert (($r.Output -join "`n") -match 'Aborted') 'decline reports aborted'
@@ -195,7 +247,7 @@ try {
     Write-Info '== install-shapes.ps1: Enter accepts (default yes) =='
     $proj3 = Join-Path $Ws 'proj3'
     New-Item -ItemType Directory -Path $proj3 -Force | Out-Null
-    $r = Invoke-Installer -ScriptPath $InstallPs1 -ScriptArgs @() -WorkDir $proj3 -Stdin @('')
+    $r = Invoke-Installer -ScriptPath $InstallPs1 -ScriptArgs $RefArgs -WorkDir $proj3 -Stdin @('')
     Assert ($r.Exit -eq 0) 'empty answer (Enter) exits 0'
     Assert (($r.Output -join "`n") -match '\[Y/n\]') 'prompt shows [Y/n]'
     Assert (Test-Path (Join-Path $proj3 'drawio-shapes/.version')) 'Enter installs the package'

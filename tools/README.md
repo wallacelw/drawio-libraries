@@ -66,9 +66,18 @@ The `libraries/*.xml` draw.io libraries are generated from the `src/` source tre
      PROJECT side, run from the project root (any machine):
      installs/updates the `drawio-shapes/` package (libraries, icons,
      groups, an agent-facing `README.md`, `.version` + `.sha256`) and
-     adds a marked pointer section to the project's `AGENTS.md` so
-     agents discover the shapes. One prompt; version-aware,
-     idempotent.
+     adds a marked section to the project's `AGENTS.md` with the
+     complete agent instructions: always answer architecture/diagram
+     requests with a `.drawio` file, keep `docs/architecture.drawio`
+     in sync with git (same commit as the change), and the icon/group
+     recipes. One prompt; version-aware, idempotent.
+   - `agents/` — the two agent-doc texts the installers copy verbatim
+     (review them here before installing): `agents-section.md` (the
+     marked `AGENTS.md` section, `{{DIR}}` placeholder) and
+     `README.md` (the package README). Byte-identical output from the
+     bash and PowerShell twins by construction; CI lints them
+     (ASCII/LF/no BOM, marker pair, real icon bytes in the worked
+     example, catalog inventories).
 
    Invocations: bash — `curl -fsSL .../setup-vscode.sh | bash`;
    PowerShell — `irm .../setup-vscode.ps1 | iex` (same for
@@ -78,9 +87,12 @@ The `libraries/*.xml` draw.io libraries are generated from the `src/` source tre
    JSONC settings natively).
 
 8. **Test** the PowerShell twins (CI runs this on every push and
-   before every release; it parse-checks both scripts and runs them
-   end-to-end against the latest release with a mocked `code` CLI):
+   before every release, pinned to the pushed commit; it parse-checks
+   both scripts, runs them end-to-end with a mocked `code` CLI,
+   asserts the installed agent docs are byte-identical to the
+   repository's `agents/` templates, and runs the bash twin for
+   cross-twin byte parity):
 
    ```sh
-   pwsh -NoProfile -File tools/test-installer.ps1
+   pwsh -NoProfile -File tools/test-installer.ps1 -Ref <sha>
    ```

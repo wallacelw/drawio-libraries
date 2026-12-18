@@ -151,13 +151,21 @@ editor e o agente são ferramentas separadas que se encontram no arquivo
      agente pode embutir em qualquer lugar
    - `groups/` — os 11 modelos de contêiner que seu agente pode
      copiar para os diagramas
-   - `README.md` — o guia de uso para o agente (como escrever
-     arquivos `.drawio` com as formas)
+   - `README.md` — a referência para o agente (exemplo completo,
+     inventário de grupos, validação, legibilidade)
    - `.version` + `.sha256` — marcadores usados para atualização e
      verificação de integridade
 
    Ele também adiciona uma seção marcada no `AGENTS.md` do projeto
-   para seu agente saber que as formas existem antes de desenhar.
+   com as instruções completas para o agente: **qualquer pedido de
+   arquitetura ou diagrama é respondido com um arquivo `.drawio`**
+   (nunca ASCII art ou Mermaid), **`docs/architecture.drawio` é a
+   única fonte da verdade, atualizado no mesmo commit da mudança no
+   código que a afeta**, e as receitas exatas de ícones e grupos
+   (estilos data-URI sem marcador, posicionamento do badge dos
+   grupos, regras de arestas e validação). Os dois textos podem ser
+   revisados na pasta [`agents/`](agents/) do repositório e são
+   copiados verbatim pelos instaladores.
    Sem sudo; escreve apenas dentro do seu projeto.
 
    As duas linhas de comando têm consciência de versão e são
@@ -173,8 +181,8 @@ editor e o agente são ferramentas separadas que se encontram no arquivo
 
 Peça um diagrama em linguagem natural — *"crie um .drawio de uma
 arquitetura Huawei Cloud: um ELB na frente de dois servidores ECS, RDS
-atrás deles e um cluster MRS"*. Seu agente lê o
-`drawio-shapes/README.md` (o ponteiro no `AGENTS.md` o leva lá),
+atrás deles e um cluster MRS"*. Seu agente segue a seção no
+`AGENTS.md` (as regras) e o `drawio-shapes/README.md` (a referência),
 escreve o arquivo usando as formas, a extensão renderiza, e iterar no
 chat atualiza o diagrama conforme o XML muda. Recarregue a janela do
 VS Code uma vez após a primeira configuração para as novas
@@ -247,9 +255,13 @@ cada grupo renderizado como aparece no draw.io em
 │   ├── setup-vscode.sh / .ps1          # uma linha: VS Code + extensão + bibliotecas nas
 │   │                                    # configurações de usuário (gêmeos bash / PowerShell;
 │   │                                    # rode onde você edita)
-│   ├── install-shapes.sh / .ps1        # uma linha: pacote de formas + ponteiro no AGENTS.md por projeto
+│   ├── install-shapes.sh / .ps1        # uma linha: pacote de formas + seção no AGENTS.md por projeto
 │   ├── test-installer.ps1              # smoke tests de CI para os gêmeos PowerShell
 │   └── README.md                       # o fluxo de ida e volta, passo a passo
+├── agents/                             # os textos para agentes copiados verbatim pelos
+│                                       # instaladores: agents-section.md (a seção do
+│                                       # AGENTS.md) + README.md (o README do pacote) -
+│                                       # revise antes de instalar
 ├── .github/workflows/                  # CI (validação + drift) e release
 │                                       # (publica os XMLs + zip em tags v*)
 ├── .vscode/                            # conveniência para contribuidores: recomendação da

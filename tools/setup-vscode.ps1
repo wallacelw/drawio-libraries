@@ -144,57 +144,34 @@ function Get-PkgCounts([string]$Root) {
     "$libs libraries, $icons icons, $groups groups"
 }
 
-# Agent-facing README written inside the package (counts computed from $Target).
-# Content is byte-identical to what setup-vscode.sh / install-shapes.sh write.
-function Write-PackageReadme([string]$Target) {
-    $libCount = @(Get-ChildItem -LiteralPath (Join-Path $Target 'libraries') -Filter '*.xml').Count
-    $iconCount = @(Get-ChildItem -LiteralPath (Join-Path $Target 'icons') -Recurse -File).Count
-    $catCount = @(Get-ChildItem -LiteralPath (Join-Path $Target 'icons') -Directory).Count
-    $grpCount = @(Get-ChildItem -LiteralPath (Join-Path $Target 'groups') -Filter '*.xml').Count
-    $content = @"
-# Huawei Cloud draw.io shapes
+# --- agent-doc template (package README) ------------------------------------------
+# The package README is a reviewable file in the repository
+# (agents/README.md); the installer copies it verbatim: from the release
+# tarball when one is fetched, else from raw.githubusercontent.com at
+# the pinned ref, else from main (with a warning that the docs may be
+# newer than the package).
 
-This package ships the official Huawei Cloud architecture shapes for
-draw.io diagrams, from https://github.com/wallacelw/drawio-libraries
-(release $Ref). Installed by the setup-vscode / install-shapes
-one-liners (bash and PowerShell).
+$script:TplFromMain = $false
 
-## Layout
-
-- ``icons/<Category>/<Service>.svg`` - $iconCount service icons in $catCount
-  categories (official Huawei Cloud artwork, plus 13 vendor-agnostic
-  General icons)
-- ``libraries/*.xml`` - $libCount draw.io libraries (one per category plus
-  groups); these feed the draw.io shape sidebar for humans, see the
-  repository README
-- ``groups/*.xml`` - $grpCount architecture container templates (VPC,
-  subnet, CCE cluster, ...) as mxGraphModel XML
-- ``.version`` / ``.sha256`` - release marker + integrity manifest
-
-## For AI agents: creating a .drawio file
-
-1. Pick icons by service name, e.g.
-   ``icons/Compute/Elastic Cloud Server (ECS).svg``. The full catalog
-   with one-line descriptions per service:
-   https://github.com/wallacelw/drawio-libraries/blob/main/SERVICES.md
-2. Embed an icon as a base64 data-URI image node:
-
-   <mxCell style="image;image=data:image/svg+xml,BASE64;aspect=fixed;"
-     vertex="1" parent="1">
-     <mxGeometry width="40" height="40" as="geometry" />
-   </mxCell>
-
-   where BASE64 is the base64 encoding of the SVG file content.
-3. For containers (VPC, AZ, CCE cluster, ...), copy the mxCell from
-   the matching file in groups/ into your mxGraphModel and adjust the
-   labels.
-4. Connect nodes with edges as usual (style="edgeStyle=orthogonalEdgeStyle;...").
-
-Worked examples and the human workflow (VS Code + the Draw.io
-Integration extension):
-https://github.com/wallacelw/drawio-libraries#readme
-"@
-    Write-TextFile (Join-Path $Target 'README.md') ($content + "`n")
+function Get-ReadmeTpl {
+    # 1. the release tarball (extracted during staging)
+    if ($rootDir -and (Test-Path -LiteralPath (Join-Path $Tmp "$rootDir/agents/README.md") -PathType Leaf)) {
+        return (Join-Path $Tmp "$rootDir/agents/README.md")
+    }
+    # 2. raw.githubusercontent at the pinned ref, 3. at main (warned once)
+    $refEnc = $Ref -replace '/', '%2F'
+    foreach ($src in @($refEnc, 'main')) {
+        if ($src -eq 'main' -and -not $script:TplFromMain) {
+            $script:TplFromMain = $true
+            Write-Sub "  note: agent docs fetched from main - they may be newer than package @ $Ref"
+        }
+        $dest = Join-Path $Tmp 'tpl-README.md'
+        try { Invoke-WebRequest -Uri "https://raw.githubusercontent.com/$Repo/$src/agents/README.md" -OutFile $dest -UseBasicParsing }
+        catch { continue }
+        $text = [System.IO.File]::ReadAllText($dest)
+        if (-not [string]::IsNullOrWhiteSpace($text) -and $text.StartsWith('#')) { return $dest }
+    }
+    return $null
 }
 
 # --- sha256 manifest (portable: forward slashes, sorted by path) ------------------
@@ -666,13 +643,19 @@ try {
         $rootDir = (@($tz)[0] -split '/')[0]
         $null = & tar -xzf $tmpTar -C $Tmp "$rootDir/libraries" "$rootDir/src/icons" "$rootDir/src/groups"
         if ($LASTEXITCODE -ne 0) { Write-Host ''; Write-Die 'could not extract the downloaded tarball' }
+        # agent-doc templates ride in the tarball too; pre-v6.5 refs lack
+        # agents/, so this extract is tolerated to fail (Get-ReadmeTpl then
+        # falls back to raw.githubusercontent.com)
+        try { $null = & tar -xzf $tmpTar -C $Tmp "$rootDir/agents" 2>$null } catch { }
         $stage = Join-Path $Tmp 'stage'
         New-Item -ItemType Directory -Path $stage -Force | Out-Null
         Move-Item (Join-Path $Tmp "$rootDir/libraries") (Join-Path $stage 'libraries')
         Move-Item (Join-Path $Tmp "$rootDir/src/icons") (Join-Path $stage 'icons')
         Move-Item (Join-Path $Tmp "$rootDir/src/groups") (Join-Path $stage 'groups')
         Remove-Item (Join-Path $stage 'groups/manifest.json') -Force -ErrorAction SilentlyContinue
-        Write-PackageReadme $stage
+        $readmeTmpl = Get-ReadmeTpl
+        if (-not $readmeTmpl) { Write-Host ''; Write-Die 'could not fetch the package README template' }
+        Copy-Item -LiteralPath $readmeTmpl -Destination (Join-Path $stage 'README.md') -Force
         $stageManifest = New-ShaManifest $stage
         Write-TextFile (Join-Path $Tmp 'stage.sha256') $stageManifest
         $size = [Math]::Round((Get-Item $tmpTar).Length / 1KB)
@@ -717,8 +700,18 @@ try {
     # --- nothing to do? ------------------------------------------------------------
     if (-not $pkgPending -and -not $wirePending) {
         if ((Test-Path -LiteralPath (Join-Path $ShapesDir 'libraries')) -and -not (Test-Path -LiteralPath (Join-Path $ShapesDir 'README.md'))) {
-            Write-PackageReadme $ShapesDir
-            Write-Sub '  README.md - restored (was missing)'
+            $readmeTmpl = Get-ReadmeTpl
+            if ($readmeTmpl) {
+                Copy-Item -LiteralPath $readmeTmpl -Destination (Join-Path $ShapesDir 'README.md') -Force
+                Write-Sub '  README.md - restored (was missing)'
+            }
+            else {
+                Write-Host ''
+                Write-Host "WARNING: $ShapesDir/README.md is missing and could not be restored"
+                Write-Host 'without network - the package is incomplete. Re-run with'
+                Write-Host 'network access, or without -Ref to upgrade.'
+                exit 1
+            }
         }
         Write-Host ''
         Write-Ok 'Everything is up to date - nothing to do.'
@@ -777,8 +770,14 @@ try {
     # self-heal the agent README on an existing install - only after consent
     # (new/update installs ship it in the package anyway)
     if (($doPkg -or $doWire) -and (Test-Path -LiteralPath (Join-Path $ShapesDir 'libraries')) -and -not (Test-Path -LiteralPath (Join-Path $ShapesDir 'README.md'))) {
-        Write-PackageReadme $ShapesDir
-        $readmeRestored = $true
+        $readmeTmpl = Get-ReadmeTpl
+        if ($readmeTmpl) {
+            Copy-Item -LiteralPath $readmeTmpl -Destination (Join-Path $ShapesDir 'README.md') -Force
+            $readmeRestored = $true
+        }
+        else {
+            Write-Sub "  WARNING: $ShapesDir/README.md missing and could not be restored (offline)"
+        }
     }
 
     # --- apply ---------------------------------------------------------------------

@@ -153,56 +153,48 @@ pkg_counts() {
     echo "$_libs libraries · $_icons icons · $_groups groups"
 }
 
-# Agent-facing README written inside the package (counts computed from $1).
-write_readme() {
-    _t="$1"
-    _libs=$(find "$_t/libraries" -name '*.xml' | wc -l | tr -d ' ')
-    _icons=$(find "$_t/icons" -type f | wc -l | tr -d ' ')
-    _cats=$(find "$_t/icons" -mindepth 1 -maxdepth 1 -type d | wc -l | tr -d ' ')
-    _groups=$(find "$_t/groups" -name '*.xml' | wc -l | tr -d ' ')
-    cat > "$_t/README.md" <<EOF
-# Huawei Cloud draw.io shapes
+# --- agent-doc template (package README) ---------------------------------------
+# The package README is a reviewable file in the repository
+# (agents/README.md); the installer copies it verbatim: from the release
+# tarball when one is fetched, else from raw.githubusercontent.com at
+# the pinned ref, else from main (with a warning that the docs may be
+# newer than the package).
+TPL_FROM_MAIN=0
 
-This package ships the official Huawei Cloud architecture shapes for
-draw.io diagrams, from https://github.com/wallacelw/drawio-libraries
-(release $REF). Installed by the setup-vscode / install-shapes
-one-liners (bash and PowerShell).
+tpl_fetch() {   # $1 = url, $2 = dest file
+    if command -v curl >/dev/null 2>&1; then
+        curl -fsSL "$1" -o "$2"
+    elif command -v wget >/dev/null 2>&1; then
+        wget -qO "$2" "$1"
+    else
+        return 1
+    fi
+}
 
-## Layout
-
-- \`icons/<Category>/<Service>.svg\` - $_icons service icons in $_cats
-  categories (official Huawei Cloud artwork, plus 13 vendor-agnostic
-  General icons)
-- \`libraries/*.xml\` - $_libs draw.io libraries (one per category plus
-  groups); these feed the draw.io shape sidebar for humans, see the
-  repository README
-- \`groups/*.xml\` - $_groups architecture container templates (VPC,
-  subnet, CCE cluster, ...) as mxGraphModel XML
-- \`.version\` / \`.sha256\` - release marker + integrity manifest
-
-## For AI agents: creating a .drawio file
-
-1. Pick icons by service name, e.g.
-   \`icons/Compute/Elastic Cloud Server (ECS).svg\`. The full catalog
-   with one-line descriptions per service:
-   https://github.com/wallacelw/drawio-libraries/blob/main/SERVICES.md
-2. Embed an icon as a base64 data-URI image node:
-
-   <mxCell style="image;image=data:image/svg+xml,BASE64;aspect=fixed;"
-     vertex="1" parent="1">
-     <mxGeometry width="40" height="40" as="geometry" />
-   </mxCell>
-
-   where BASE64 is the base64 encoding of the SVG file content.
-3. For containers (VPC, AZ, CCE cluster, ...), copy the mxCell from
-   the matching file in groups/ into your mxGraphModel and adjust the
-   labels.
-4. Connect nodes with edges as usual (style="edgeStyle=orthogonalEdgeStyle;...").
-
-Worked examples and the human workflow (VS Code + the Draw.io
-Integration extension):
-https://github.com/wallacelw/drawio-libraries#readme
-EOF
+# get_readme_tpl -> sets TPL_PATH and returns 0, or returns 1. Not a
+# command substitution: the main-fallback warning flag must persist here.
+get_readme_tpl() {
+    TPL_PATH=""
+    # 1. the release tarball (extracted during staging)
+    if [ -n "$ROOT_DIR" ] && [ -f "$TMP/$ROOT_DIR/agents/README.md" ]; then
+        TPL_PATH="$TMP/$ROOT_DIR/agents/README.md"
+        return 0
+    fi
+    # 2. raw.githubusercontent at the pinned ref, 3. at main (warned once)
+    _ref_enc="$(printf '%s' "$REF" | sed 's|/|%2F|g')"
+    for _src in "$_ref_enc" main; do
+        if [ "$_src" = main ] && [ "$TPL_FROM_MAIN" = 0 ]; then
+            TPL_FROM_MAIN=1
+            sub "  note: agent docs fetched from main - they may be newer than package @ $REF"
+        fi
+        if tpl_fetch "https://raw.githubusercontent.com/$REPO/$_src/agents/README.md" "$TMP/tpl-README.md" \
+                && [ -s "$TMP/tpl-README.md" ] \
+                && head -c 1 "$TMP/tpl-README.md" | grep -qF '#'; then
+            TPL_PATH="$TMP/tpl-README.md"
+            return 0
+        fi
+    done
+    return 1
 }
 
 while [ $# -gt 0 ]; do
@@ -659,6 +651,7 @@ fi
 README_RESTORED=0
 
 STAGE=""
+ROOT_DIR=""
 if [ "$PKG" != "uptodate" ]; then
     begin "Fetching release"
     TARBALL="https://codeload.github.com/$REPO/tar.gz/$REF"
@@ -672,13 +665,18 @@ if [ "$PKG" != "uptodate" ]; then
     ROOT_DIR="$(tar -tzf "$TMP/shapes.tar.gz" | head -n 1 | cut -d/ -f1)"
     tar -xzf "$TMP/shapes.tar.gz" -C "$TMP" \
         "$ROOT_DIR/libraries" "$ROOT_DIR/src/icons" "$ROOT_DIR/src/groups"
+    # agent-doc templates ride in the tarball too; pre-v6.5 refs lack
+    # agents/, so this extract is tolerated to fail (get_readme_tpl then
+    # falls back to raw.githubusercontent.com)
+    tar -xzf "$TMP/shapes.tar.gz" -C "$TMP" "$ROOT_DIR/agents" 2>/dev/null || true
     STAGE="$TMP/stage"
     mkdir -p "$STAGE"
     mv "$TMP/$ROOT_DIR/libraries" "$STAGE/libraries"
     mv "$TMP/$ROOT_DIR/src/icons"  "$STAGE/icons"
     mv "$TMP/$ROOT_DIR/src/groups" "$STAGE/groups"
     rm -f "$STAGE/groups/manifest.json"   # build metadata, not package content
-    write_readme "$STAGE"
+    get_readme_tpl || die "could not fetch the package README template"
+    cp "$TPL_PATH" "$STAGE/README.md"
     if [ -n "$SHA_BIN" ]; then
         ( cd "$STAGE" && find libraries icons groups -type f -exec $SHA_BIN {} + \
             && $SHA_BIN README.md ) \
@@ -723,8 +721,16 @@ fi
 # --- nothing to do? --------------------------------------------------------------------
 if [ "$PKG_PENDING" = 0 ] && [ "$WIRE_PENDING" = 0 ]; then
     if [ -d "$SHAPES/libraries" ] && [ ! -f "$SHAPES/README.md" ]; then
-        write_readme "$SHAPES"
-        sub "  README.md — restored (was missing)"
+        if get_readme_tpl; then
+            cp "$TPL_PATH" "$SHAPES/README.md"
+            sub "  README.md — restored (was missing)"
+        else
+            echo
+            echo "WARNING: $SHAPES/README.md is missing and could not be restored"
+            echo "without network - the package is incomplete. Re-run with"
+            echo "network access, or without --ref to upgrade."
+            exit 1
+        fi
     fi
     echo
     ok "Everything is up to date — nothing to do."
@@ -790,8 +796,12 @@ fi
 # (new/update installs ship it in the package anyway)
 if { [ "$DO_PKG" = 1 ] || [ "$DO_WIRE" = 1 ]; } \
         && [ -d "$SHAPES/libraries" ] && [ ! -f "$SHAPES/README.md" ]; then
-    write_readme "$SHAPES"
-    README_RESTORED=1
+    if get_readme_tpl; then
+        cp "$TPL_PATH" "$SHAPES/README.md"
+        README_RESTORED=1
+    else
+        sub "  WARNING: $SHAPES/README.md missing and could not be restored (offline)"
+    fi
 fi
 
 # --- apply --------------------------------------------------------------------------------

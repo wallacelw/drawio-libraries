@@ -1,5 +1,50 @@
 # Changelog
 
+## [v6.5] - 2026-12-19
+
+### Added
+- **Complete agent instructions, shipped as reviewable templates.**
+  The `AGENTS.md` section that script 2 writes is no longer a thin
+  pointer: it now carries the full rule set and recipes — any
+  architecture/diagram request is answered with a `.drawio` file
+  (never ASCII art or Mermaid), `docs/architecture.drawio` is the
+  single source of truth updated in the same commit as the code
+  change, and the exact icon/group recipes (marker-less data-URI
+  styles, single-line base64, sibling-badge group placement, edge
+  and validation rules). The package `README.md` is now the deeper
+  reference (worked example with real icon bytes, group inventory,
+  catalog pointers, validation, readability). Both texts live in the
+  repository's [`agents/`](agents/) folder — review them on GitHub
+  before installing — and all four installer scripts copy them
+  verbatim; the 4x duplicated heredocs are gone. Byte-identical
+  output across the bash/PowerShell twins by construction; CI lints
+  the templates and the harness asserts the installed bytes equal the
+  templates (and runs the bash twin for cross-twin byte parity).
+
+### Changed
+- All 11 group templates now carry `container=1` on the container
+  style: in the editor, nodes dropped inside a group become children
+  and travel with it.
+- `--dir` / `-Dir` now accepts only `[A-Za-z0-9._-]` (no leading
+  dot): the name is substituted into the `AGENTS.md` template, and
+  the restricted charset keeps that substitution safe in both twins.
+- The agent-doc templates come from the release tarball (or, for
+  pre-v6.5 pinned refs, from raw.githubusercontent.com at the ref,
+  then from main with a warning). An offline run can no longer
+  restore a missing package `README.md`: it reports the package as
+  incomplete and asks to re-run with network.
+- CI smoke-tests the installers pinned to the pushed commit and
+  lints the templates (ASCII/LF/no BOM, marker pair, real icon bytes
+  in the worked example, category and group inventories).
+
+### Fixed
+- The icon recipe in the installed docs is now provably correct:
+  data URIs inside a style value must be marker-less
+  (`image=data:image/svg+xml,<base64>`) — draw.io splits styles on
+  `;` and re-adds the marker itself at parse time; a `;base64`
+  inside a style renders a blank icon. Verified against draw.io's
+  source and a live headless render of the documented example.
+
 ## [v6.4] - 2026-12-19
 
 ### Changed

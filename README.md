@@ -146,13 +146,20 @@ VS Code renders it, the agent writes and edits it.
      agent can embed anywhere
    - `groups/` — the 11 container templates your agent can copy
      into diagrams
-   - `README.md` — the agent-facing usage doc (how to write `.drawio`
-     files with the shapes)
+   - `README.md` — the agent-facing reference (worked example, group
+     inventory, validation, readability)
    - `.version` + `.sha256` — markers used for update and
      integrity checks
 
-   It also adds a marked pointer section to the project's `AGENTS.md`
-   so your agent knows the shapes exist before drawing anything.
+   It also adds a marked section to the project's `AGENTS.md` with
+   the complete agent instructions: **any architecture or diagram
+   request is answered with a `.drawio` file** (never ASCII art or
+   Mermaid), **`docs/architecture.drawio` is the single source of
+   truth, updated in the same commit as the code change that affects
+   it**, and the exact icon/group recipes (marker-less data-URI
+   styles, sibling-badge group placement, edge and validation rules).
+   Both texts are reviewable in the repository's [`agents/`](agents/)
+   folder and copied verbatim by the installers.
    No sudo; writes only inside your project.
 
    Both one-liners are version-aware and idempotent: re-running
@@ -167,11 +174,11 @@ VS Code renders it, the agent writes and edits it.
 
 Ask for a diagram in plain language — *"create a .drawio of a Huawei
 Cloud architecture: an ELB in front of two ECS servers, RDS behind them,
-and an MRS cluster"*. Your agent reads `drawio-shapes/README.md` (the
-`AGENTS.md` pointer takes it there), writes the file using the shapes,
-the extension renders it, and iterating in chat refreshes the diagram
-as the XML changes. Reload the VS Code window once after the first
-setup so the new settings take effect.
+and an MRS cluster"*. Your agent follows the `AGENTS.md` section (the
+rules) and `drawio-shapes/README.md` (the reference), writes the file
+using the shapes, the extension renders it, and iterating in chat
+refreshes the diagram as the XML changes. Reload the VS Code window
+once after the first setup so the new settings take effect.
 
 ## 🌟 Architecture example
 
@@ -237,9 +244,12 @@ rendered as it appears in draw.io.
 │   ├── render-groups.py                # render group shapes to img/groups/ (--check)
 │   ├── setup-vscode.sh / .ps1          # one-liner: VS Code + extension + libraries in your
 │   │                                    # user settings (bash / PowerShell twins; run where you edit)
-│   ├── install-shapes.sh / .ps1        # one-liner: shape package + AGENTS.md pointer per project
+│   ├── install-shapes.sh / .ps1        # one-liner: shape package + AGENTS.md section per project
 │   ├── test-installer.ps1              # CI smoke tests for the PowerShell twins
 │   └── README.md                       # the round-trip workflow, step by step
+├── agents/                             # the agent-doc texts the installers copy verbatim:
+│                                       # agents-section.md (the AGENTS.md section) + README.md
+│                                       # (the package README) - review before installing
 ├── .github/workflows/                  # CI (validation + drift checks) and release
 │                                       # (publishes the XMLs + zip on v* tags)
 ├── .vscode/                            # contributor convenience: extension
