@@ -146,7 +146,9 @@ try {
     Assert (@(Get-ChildItem (Join-Path $shapesDir 'icons') -Recurse -File).Count -eq 240) '240 icons installed'
     Assert (@(Get-ChildItem (Join-Path $shapesDir 'groups') -Filter '*.xml').Count -eq 11) '11 groups installed'
     Assert (Test-Path (Join-Path $shapesDir 'README.md')) 'agent README.md present'
-    Assert ((Get-Content (Join-Path $shapesDir '.version') -Raw).Trim() -match '^v') 'version marker written'
+    $versionMarker = (Get-Content (Join-Path $shapesDir '.version') -Raw).Trim()
+    Assert ($versionMarker.Length -gt 0) 'version marker written'
+    if ($Ref) { Assert ($versionMarker -eq $Ref) 'version marker matches the pinned ref' }
     $manifestLines = @(Get-Content (Join-Path $shapesDir '.sha256') | Where-Object { $_ -match '^[0-9a-f]{64}  ' })
     Assert ($manifestLines.Count -eq 268) 'integrity manifest covers 268 files'
     $sd = Get-Content $settingsFile -Raw | ConvertFrom-Json
