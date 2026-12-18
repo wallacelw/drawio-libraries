@@ -57,6 +57,11 @@ The `libraries/*.xml` draw.io libraries are generated from the `src/` source tre
      window, including Remote-SSH workspaces). Windows 11, Linux
      and macOS are auto-detected; under WSL it points at the
      PowerShell one-liner (VS Code reads Windows-side settings).
+     All 16 libraries share the `hwc-shapes` entryId (the extension
+     groups custom libraries by entryId), so the one-time enable in
+     the editor is a single checkbox: More Shapes → Custom Libraries →
+     hwc-shapes → Apply — the extension only auto-displays its built-in
+     General section; the editor remembers the choice.
    - `tools/install-shapes.sh` / `tools/install-shapes.ps1` — the
      PROJECT side, run from the project root (any machine):
      installs/updates the `drawio-shapes/` package (libraries, icons,

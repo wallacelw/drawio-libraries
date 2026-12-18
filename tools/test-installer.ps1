@@ -128,6 +128,7 @@ try {
     $sd = Get-Content $settingsFile -Raw | ConvertFrom-Json
     $libs = @($sd.'hediet.vscode-drawio.customLibraries')
     Assert (@($libs | Where-Object { $_.entryId -like 'hwc-*' }).Count -eq 16) '16 hwc- entries wired'
+    Assert (@($libs | Where-Object { $_.entryId -eq 'hwc-shapes' }).Count -eq 16) 'all entries share the hwc-shapes entryId (one More Shapes checkbox)'
     Assert (@($libs | Where-Object { $_.entryId -eq 'my-own' }).Count -eq 1) 'user entry kept'
     Assert (@(Get-Item "$settingsFile.hwc-backup-*").Count -eq 1) 'settings backup written'
 

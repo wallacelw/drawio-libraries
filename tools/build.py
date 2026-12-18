@@ -8,6 +8,8 @@ Usage:
 import base64
 import json
 import sys
+import urllib.parse
+import zlib
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parent.parent
@@ -44,6 +46,17 @@ def build_icons(out_name: str, category: str, manifest: dict) -> str:
     return "<mxlibrary>[\n" + ",\n".join(lines) + "\n]</mxlibrary>\n"
 
 
+def drawio_entry_xml(xmltext: str) -> str:
+    """Encode an mxGraphModel the way draw.io library entries expect:
+    base64(raw-deflate(urlencode(xml))) — the exact inverse of draw.io's
+    Graph.decompress (atob -> inflateRaw -> decodeURIComponent). A plain
+    XML string here makes draw.io fail to load the entry."""
+    encoded = urllib.parse.quote(xmltext, safe="")
+    compressor = zlib.compressobj(9, zlib.DEFLATED, -15)
+    deflated = compressor.compress(encoded.encode("utf-8")) + compressor.flush()
+    return base64.b64encode(deflated).decode("ascii")
+
+
 def build_groups() -> str:
     manifest = sorted(
         json.loads(GROUPS_MANIFEST.read_text(encoding="utf-8")),
@@ -54,7 +67,7 @@ def build_groups() -> str:
         xmltext = (SRC / "groups" / g["filename"]).read_text(encoding="utf-8")
         arr.append(
             {
-                "xml": escape_html(xmltext),
+                "xml": drawio_entry_xml(xmltext),
                 "w": g["w"],
                 "h": g["h"],
                 "aspect": "fixed",
@@ -76,11 +89,39 @@ def generate(libs: dict, manifest: dict) -> dict:
     return outputs
 
 
+def validate_outputs(outputs: dict) -> None:
+    """Regression guard: every library entry must be in a format draw.io can
+    load — `xml` entries must decode as base64(raw-deflate(urlencode(model)))
+    to valid XML, `data` entries must be image data URIs. A plain XML string
+    in `xml` once shipped a groups library draw.io could not load."""
+    problems = []
+    for path, content in outputs.items():
+        inner = content.strip()[len("<mxlibrary>"):-len("</mxlibrary>")]
+        for i, entry in enumerate(json.loads(inner)):
+            if "xml" in entry:
+                try:
+                    blob = base64.b64decode(entry["xml"], validate=True)
+                    text = urllib.parse.unquote(zlib.decompress(blob, -15).decode("utf-8"))
+                    if not text.lstrip().startswith("<"):
+                        raise ValueError("decompressed payload is not XML")
+                except Exception as e:
+                    problems.append(f"{path.name} entry {i} ({entry.get('title')}): "
+                                   f"xml is not base64(raw-deflate(urlencode(model))): {e}")
+            elif "data" in entry:
+                if not str(entry["data"]).startswith("data:"):
+                    problems.append(f"{path.name} entry {i}: data is not a data URI")
+            else:
+                problems.append(f"{path.name} entry {i}: neither xml nor data field")
+    if problems:
+        sys.exit("INVALID LIBRARY ENTRIES:\n  " + "\n  ".join(problems))
+
+
 def main():
     check = "--check" in sys.argv[1:]
     libs = json.loads(LIBRARIES.read_text(encoding="utf-8"))
     manifest = json.loads(MANIFEST.read_text(encoding="utf-8"))
     outputs = generate(libs, manifest)
+    validate_outputs(outputs)
 
     drift = []
     for path, content in outputs.items():

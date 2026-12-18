@@ -301,17 +301,16 @@ function ConvertFrom-Jsonc([string]$Path) {
     try { return ConvertFrom-Json $clean } catch { return $null }
 }
 
-function Get-Slug([string]$Name) {
-    (($Name.ToLower() -replace '&', '') -replace '[^a-z0-9]+', '-').Trim('-')
-}
-
-# The library entries we wire (entryId carries the hwc- prefix).
+# The library entries we wire. All libraries share ONE entryId: the
+# extension groups custom libraries by entryId, so More Shapes shows a
+# single checkbox ("hwc-shapes") that enables every library at once.
+# The prefix keeps our entries recognizable for refreshes.
 function Get-LibraryEntries([string]$ShapesRoot, [string]$NativeRoot) {
     $entries = @()
     $libs = @(Get-ChildItem -LiteralPath (Join-Path $ShapesRoot 'libraries') -Filter '*.xml' -ErrorAction SilentlyContinue | Sort-Object Name)
     foreach ($lib in $libs) {
         $entries += [pscustomobject]@{
-            entryId = Get-Slug $lib.BaseName
+            entryId = 'hwc-shapes'
             libName = $lib.BaseName
             file    = $NativeRoot.TrimEnd('/') + '/libraries/' + $lib.Name
         }
@@ -903,7 +902,9 @@ try {
     if ($doWire) {
         Write-Sub "  settings - $settingsFile (user level; applies to every window,"
         Write-Sub '    including Remote-SSH workspaces)'
-        Write-Sub '  reload the VS Code window; the HWC groups appear in the shapes sidebar'
+        Write-Sub '  reload the VS Code window, then show the shapes once:'
+        Write-Sub "    left panel > More Shapes (+) > Custom Libraries > check 'hwc-shapes' > Apply"
+        Write-Sub '  (the editor remembers the choice for every diagram you open)'
     }
     Write-Sub '  re-run any time: it updates the shapes when a newer release exists'
 }

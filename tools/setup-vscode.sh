@@ -452,7 +452,7 @@ PY_OK=0
 command -v python3 >/dev/null 2>&1 && PY_OK=1
 
 cat > "$TMP/wire-user.py" <<'PYEOF'
-import json, re, sys
+import json, sys
 from pathlib import Path
 
 # argv: <mode> <shapes-dir> <settings.json> [native-shapes-dir]
@@ -460,9 +460,6 @@ mode, shapes, settings = sys.argv[1], Path(sys.argv[2]), Path(sys.argv[3])
 native = sys.argv[4] if len(sys.argv) > 4 else str(shapes)
 KEY = "hediet.vscode-drawio.customLibraries"
 OURS = "hwc-"  # entryId prefix every entry of ours carries
-
-def slug(name):
-    return re.sub(r"[^a-z0-9]+", "-", name.lower().replace("&", "")).strip("-")
 
 def load_jsonc(path):
     if not path.exists():
@@ -529,10 +526,14 @@ def write_json(path, data):
     tmp.replace(path)
 
 def our_entries():
+    # All libraries share ONE entryId: the extension groups custom
+    # libraries by entryId, so More Shapes shows a single checkbox
+    # ("hwc-shapes") that enables every library at once. The prefix
+    # keeps our entries recognizable for refreshes.
     entries = []
     for lib in sorted((shapes / "libraries").glob("*.xml")):
         entries.append({
-            "entryId": slug(lib.stem),
+            "entryId": "hwc-shapes",
             "libName": lib.stem,
             "file": native.rstrip("/") + "/" +
                     lib.relative_to(shapes).as_posix(),
@@ -580,7 +581,8 @@ if mode == "status":
     libs = libs if isinstance(libs, list) else []
     ours = [e for e in libs if is_ours(e)]
     good = [e for e in ours if e.get("entryId") in ids]
-    missing = len(ids - {e.get("entryId") for e in good})
+    good_ids = {e.get("entryId") for e in good}
+    missing = sum(1 for e in entries if e["entryId"] not in good_ids)
     stale = len(ours) - len(good)
     user = len(libs) - len(ours)
     state = "ok" if (missing == 0 and stale == 0) else "refresh"
@@ -870,7 +872,7 @@ if [ "$DO_WIRE" = 1 ]; then
         for lib in "$SHAPES"/libraries/*.xml; do
             base="$(basename "$lib")"
             name="${base%.xml}"
-            id="$(printf '%s' "$name" | tr '[:upper:]' '[:lower:]' | sed -E 's/&//g; s/[^a-z0-9]+/-/g; s/^-+//; s/-+$//')"
+            id="hwc-shapes"
             printf '  {"entryId": "%s", "libName": "%s", "file": "%s/libraries/%s"},\n' \
                 "$id" "$name" "$NATIVE_SHAPES" "$base" >&2
         done | sed '$s/,$//' >&2
@@ -901,6 +903,8 @@ fi
 if [ "$DO_WIRE" = 1 ]; then
     sub "  settings — $SETTINGS_FILE (user level; applies to every window,"
     sub "    including Remote-SSH workspaces)"
-    sub "  reload the VS Code window; the HWC groups appear in the shapes sidebar"
+    sub "  reload the VS Code window, then show the shapes once:"
+    sub "    left panel > More Shapes (+) > Custom Libraries > check 'hwc-shapes' > Apply"
+    sub "  (the editor remembers the choice for every diagram you open)"
 fi
 sub "  re-run any time: it updates the shapes when a newer release exists"

@@ -1,5 +1,41 @@
 # Changelog
 
+## [v6.3] - 2026-12-19
+
+### Fixed
+- **The HWC Groups library now actually loads in draw.io.** Its 11
+  entries shipped the raw mxGraphModel text in the `xml` field, but
+  draw.io's library format requires `base64(raw-deflate(urlencode(
+  model)))` — the exact inverse of draw.io's `Graph.decompress`. draw.io
+  (the VS Code extension and the web app alike) could not decode the
+  entries, so the groups section appeared but never loaded. The build
+  now encodes group entries correctly (verified against draw.io's own
+  reference encoding); this also fixes the groups in Workflow 1
+  (draw.io on the web).
+- `build.py` (both write mode and `--check`) now validates every
+  generated library entry: `xml` entries must decode to a valid
+  mxGraphModel, `data` entries must be image data URIs — the broken
+  groups format can never ship silently again.
+
+### Changed
+- All 16 wired libraries now share the single entryId `hwc-shapes`
+  (was one id per library). The Draw.io Integration extension groups
+  custom libraries by entryId, so the one-time enable in the editor is
+  now a single checkbox instead of 16. Existing installs refresh
+  automatically on the next run; re-enable `hwc-shapes` once in
+  More Shapes afterwards.
+
+### Documentation
+- The previously missing one-time step is now documented (READMEs
+  EN/PT, the setup scripts' final output, tools/README.md): the
+  extension only auto-displays its built-in General section — open a
+  `.drawio`, click More Shapes (the **+** at the top of the left
+  panel), check `hwc-shapes` under Custom Libraries, Apply; the
+  editor remembers the choice for every diagram.
+- Open `.drawio` files with the default **Draw.io** editor, not the
+  experimental *Draw.io Inline Editor* the extension also registers
+  (it appears in "Reopen Editor With…" but is limited).
+
 ## [v6.2] - 2026-12-18
 
 ### Added
