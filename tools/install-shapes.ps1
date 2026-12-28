@@ -38,7 +38,7 @@ irm https://raw.githubusercontent.com/wallacelw/drawio-libraries/main/tools/inst
 
 .EXAMPLE
 powershell -ExecutionPolicy Bypass -File install-shapes.ps1
-powershell -ExecutionPolicy Bypass -File install-shapes.ps1 -Ref v4.0.0
+powershell -ExecutionPolicy Bypass -File install-shapes.ps1 -Ref v4.0.1
 powershell -ExecutionPolicy Bypass -File install-shapes.ps1 -Dir my-shapes
 powershell -ExecutionPolicy Bypass -File install-shapes.ps1 -Yes
 
@@ -137,7 +137,7 @@ time; it detects what is already done and only changes what is needed:
 
 Usage (from your project root):
   powershell -ExecutionPolicy Bypass -File install-shapes.ps1
-  powershell -ExecutionPolicy Bypass -File install-shapes.ps1 -Ref v4.0.0
+  powershell -ExecutionPolicy Bypass -File install-shapes.ps1 -Ref v4.0.1
   powershell -ExecutionPolicy Bypass -File install-shapes.ps1 -Dir my-shapes
   powershell -ExecutionPolicy Bypass -File install-shapes.ps1 -Yes
 

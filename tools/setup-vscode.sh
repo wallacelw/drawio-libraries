@@ -30,7 +30,7 @@
 #
 #   bash setup-vscode.sh                  # latest release -> ~/.drawio-shapes
 #   bash setup-vscode.sh --dir ~/my-shapes
-#   bash setup-vscode.sh --ref v4.0.0     # pin a tag, branch or commit
+#   bash setup-vscode.sh --ref v4.0.1     # pin a tag, branch or commit
 #   bash setup-vscode.sh --yes            # skip prompts (defaults everywhere)
 #
 # Your settings.json is backed up to settings.json.hwc-backup-<timestamp>
@@ -84,7 +84,7 @@ version-aware and idempotent.
 Usage:
   bash setup-vscode.sh                  # latest release -> ~/.drawio-shapes
   bash setup-vscode.sh --dir ~/my-shapes # custom shapes directory
-  bash setup-vscode.sh --ref v4.0.0     # pin a tag, branch or commit
+  bash setup-vscode.sh --ref v4.0.1     # pin a tag, branch or commit
   bash setup-vscode.sh --yes            # skip prompts (defaults everywhere)
 
 Windows 11 (PowerShell): use the twin script instead —
@@ -420,11 +420,17 @@ else
                 WIRE_EDITOR="${WIRE_EDITOR:-$CODE_CLI}"
             else
                 end "FAILED (see output above)"
-                sub "  install it yourself: $MARKET — then re-run this script"
+                sub "  install it yourself, then re-run this script:"
+                sub "    VS Code: Extensions (Ctrl+Shift+X) > search 'Draw.io Integration' > Install"
+                sub "    or download the VSIX from $MARKET and run:"
+                sub "      code --install-extension <path-to-vsix>"
                 exit 1
             fi
         else
-            sub "  skipped — install it yourself: $MARKET — then re-run this script"
+            sub "  skipped — install it yourself, then re-run this script:"
+            sub "    VS Code: Extensions (Ctrl+Shift+X) > search 'Draw.io Integration' > Install"
+            sub "    or download the VSIX from $MARKET and run:"
+            sub "      code --install-extension <path-to-vsix>"
             exit 1
         fi
     else

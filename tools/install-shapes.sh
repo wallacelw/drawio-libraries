@@ -37,7 +37,7 @@
 #   irm https://raw.githubusercontent.com/wallacelw/drawio-libraries/main/tools/install-shapes.ps1 | iex
 #
 #   bash install-shapes.sh                  # latest release -> ./drawio-shapes
-#   bash install-shapes.sh --ref v4.0.0    # pin a tag, branch or commit
+#   bash install-shapes.sh --ref v4.0.1    # pin a tag, branch or commit
 #   bash install-shapes.sh --dir my-shapes  # custom install directory
 #   bash install-shapes.sh --yes            # skip the confirmation prompt
 #
@@ -101,7 +101,7 @@ time; it detects what is already done and only changes what is needed:
 
 Usage (from your project root):
   bash install-shapes.sh                  # latest release -> ./drawio-shapes
-  bash install-shapes.sh --ref v4.0.0     # pin a tag, branch or commit
+  bash install-shapes.sh --ref v4.0.1     # pin a tag, branch or commit
   bash install-shapes.sh --dir my-shapes  # custom install directory
   bash install-shapes.sh --yes            # skip the confirmation prompt
 

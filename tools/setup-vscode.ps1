@@ -35,7 +35,7 @@ irm https://raw.githubusercontent.com/wallacelw/drawio-libraries/main/tools/setu
 .EXAMPLE
 powershell -ExecutionPolicy Bypass -File setup-vscode.ps1
 powershell -ExecutionPolicy Bypass -File setup-vscode.ps1 -ShapesDir C:\shapes
-powershell -ExecutionPolicy Bypass -File setup-vscode.ps1 -Ref v4.0.0
+powershell -ExecutionPolicy Bypass -File setup-vscode.ps1 -Ref v4.0.1
 powershell -ExecutionPolicy Bypass -File setup-vscode.ps1 -Yes
 
 Linux / macOS (bash): use the twin tools/setup-vscode.sh instead.
@@ -133,7 +133,7 @@ version-aware and idempotent.
 Usage:
   powershell -ExecutionPolicy Bypass -File setup-vscode.ps1
   powershell -ExecutionPolicy Bypass -File setup-vscode.ps1 -ShapesDir C:\shapes
-  powershell -ExecutionPolicy Bypass -File setup-vscode.ps1 -Ref v4.0.0
+  powershell -ExecutionPolicy Bypass -File setup-vscode.ps1 -Ref v4.0.1
   powershell -ExecutionPolicy Bypass -File setup-vscode.ps1 -Yes
 
   # or straight from the web (Windows PowerShell / pwsh):
@@ -569,12 +569,18 @@ try {
                 }
                 else {
                     Complete-Line 'FAILED (see output above)'
-                    Write-Sub "  install it yourself: $Market - then re-run this script"
+                    Write-Sub "  install it yourself, then re-run this script:"
+                    Write-Sub "    VS Code: Extensions (Ctrl+Shift+X) > search 'Draw.io Integration' > Install"
+                    Write-Sub "    or download the VSIX from $Market and run:"
+                    Write-Sub '      code --install-extension <path-to-vsix>'
                     Stop-Run 1
                 }
             }
             else {
-                Write-Sub "  skipped - install it yourself: $Market - then re-run this script"
+                Write-Sub "  skipped - install it yourself, then re-run this script:"
+                Write-Sub "    VS Code: Extensions (Ctrl+Shift+X) > search 'Draw.io Integration' > Install"
+                Write-Sub "    or download the VSIX from $Market and run:"
+                Write-Sub '      code --install-extension <path-to-vsix>'
                 Stop-Run 1
             }
         }

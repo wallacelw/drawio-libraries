@@ -8,7 +8,7 @@ libraries are joined with
 
 Usage:
   python3 tools/links.py                          # wallacelw @ latest tag
-  python3 tools/links.py --repo user/repo --tag v4.0.0
+  python3 tools/links.py --repo user/repo --tag v4.0.1
   python3 tools/links.py --format markdown         # README table
   python3 tools/links.py --format json             # machine-readable
 """

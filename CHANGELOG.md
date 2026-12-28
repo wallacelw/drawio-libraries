@@ -7,6 +7,13 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+### Fixed
+- Installer usage examples reference the current release tag (`v4.0.1`).
+- When the Draw.io Integration extension cannot be installed from the CLI
+  (for example a corporate proxy blocking the marketplace), the guidance
+  now spells out both manual routes: the Extensions UI in VS Code, or a
+  VSIX download plus `code --install-extension`.
+
 ## [4.0.1] - 2026-12-29
 
 ### Fixed
@@ -86,4 +93,3 @@ reproducible and verifiable.
 - Tooling runs on Python ≤ 3.11 (no PEP 701 syntax).
 
 [4.0.1]: https://github.com/wallacelw/drawio-libraries/releases/tag/v4.0.1
-[4.0.0]: https://github.com/wallacelw/drawio-libraries/releases/tag/v4.0.0
