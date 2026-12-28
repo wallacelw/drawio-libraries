@@ -300,6 +300,35 @@ try {
     Assert ($r.Exit -eq 0) 'empty answer (Enter) exits 0'
     Assert (($r.Output -join "`n") -match '\[Y/n\]') 'prompt shows [Y/n]'
     Assert (Test-Path (Join-Path $proj3 'drawio-shapes/.version')) 'Enter installs the package'
+
+    # --- iex-style runs: exit must never kill the session ---------------------------
+    # `irm | iex` executes the script inside the caller's session; a top-level
+    # `exit` closes the interactive terminal. Stop-Run must end the script
+    # gracefully instead (the -File exit codes are asserted above).
+    Write-Info '== iex-style runs: session must survive =='
+
+    # decline via iex: the session must continue after the script ends
+    $proj4 = Join-Path $Ws 'proj4'
+    New-Item -ItemType Directory -Path $proj4 -Force | Out-Null
+    $out = @('n' | & $PsExe -NoProfile -Command "Set-Location -LiteralPath '$proj4'; Invoke-Expression (Get-Content -LiteralPath '$InstallPs1' -Raw); Write-Output 'SESSION-ALIVE'")
+    Assert (($out -join "`n") -match 'SESSION-ALIVE') 'iex decline: session survives'
+    Assert (($out -join "`n") -match 'Aborted') 'iex decline: declined cleanly'
+    Assert (-not (Test-Path (Join-Path $proj4 'drawio-shapes'))) 'iex decline: nothing written'
+
+    # guard error via iex (drawio-shapes exists as a file): session survives
+    $proj5 = Join-Path $Ws 'proj5'
+    New-Item -ItemType Directory -Path $proj5 -Force | Out-Null
+    New-Item -ItemType File -Path (Join-Path $proj5 'drawio-shapes') | Out-Null
+    $out = @(& $PsExe -NoProfile -Command "Set-Location -LiteralPath '$proj5'; Invoke-Expression (Get-Content -LiteralPath '$InstallPs1' -Raw); Write-Output 'SESSION-ALIVE'")
+    Assert (($out -join "`n") -match 'SESSION-ALIVE') 'iex guard error: session survives'
+    Assert (($out -join "`n") -match 'exists and is not a directory') 'iex guard error: guard message shown'
+
+    # setup-vscode via iex with no `code` CLI on PATH: exit-1 path, session survives
+    $env:HWCTEST_PATH = $SavedPath
+    $out = @('n' | & $PsExe -NoProfile -Command "`$env:PATH = `$env:HWCTEST_PATH; Set-Location -LiteralPath '$proj4'; Invoke-Expression (Get-Content -LiteralPath '$SetupPs1' -Raw); Write-Output 'SESSION-ALIVE'")
+    Remove-Item Env:HWCTEST_PATH -ErrorAction SilentlyContinue
+    Assert (($out -join "`n") -match 'SESSION-ALIVE') 'iex setup-vscode: session survives'
+    Assert (($out -join "`n") -match 'install it') 'iex setup-vscode: guidance shown'
 }
 finally {
     $env:HOME = $SavedHome

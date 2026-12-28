@@ -63,6 +63,12 @@ $AG_BEGIN = '<!-- hwc-shapes:begin -->'
 $AG_END = '<!-- hwc-shapes:end -->'
 $AgFile = 'AGENTS.md'
 
+# `irm | iex` executes this script inside the caller's session: a top-level
+# `exit` would close their terminal. Exit codes apply only when the script
+# runs as a file; pasted runs end via Stop-Run instead.
+$Script:AsFile = [bool]$PSCommandPath
+$Script:ExitCode = 0
+
 # --- terminal output -----------------------------------------------------------
 
 function Write-Hdr([string]$Text) { Write-Host $Text -ForegroundColor White }
@@ -76,9 +82,16 @@ function Show-Line([string]$Label) {
 }
 function Complete-Line([string]$Text) { Write-Host $Text }
 
+function Stop-Run([int]$Code) {
+    # Record the code and unwind to the top-level catch without ending
+    # the caller's session (see $Script:AsFile).
+    $Script:ExitCode = $Code
+    throw 'hwc-stop'
+}
+
 function Write-Die([string]$Message) {
     Write-Host "install-shapes.ps1: $Message" -ForegroundColor Red
-    exit 2
+    Stop-Run 2
 }
 
 function Confirm-Action([string]$Question) {
@@ -342,7 +355,7 @@ function Test-ShaManifest([string]$Root, [string]$ManifestPath) {
 }
 
 try {
-    if ($Help) { Write-Usage; exit 0 }
+    if ($Help) { Write-Usage; Stop-Run 0 }
 
     # --- guards (before any output) ------------------------------------------------
     if ([string]::IsNullOrWhiteSpace($Dir)) { Write-Die '-Dir needs a value' }
@@ -539,7 +552,7 @@ try {
                 Write-Host "WARNING: $Dir/README.md is missing and could not be restored"
                 Write-Host 'without network - the package is incomplete. Re-run with'
                 Write-Host 'network access, or without -Ref to upgrade.'
-                exit 1
+                Stop-Run 1
             }
         }
         Write-Host ''
@@ -553,7 +566,7 @@ try {
         Write-Sub "  $Dir/README.md - agent instructions present"
         Write-Sub '  AGENTS.md - pointer section present'
         if ($extraN -gt 0) { Write-Sub "  note: $extraN extra file(s) in $Dir/ are not from the package (left alone)" }
-        exit 0
+        Stop-Run 0
     }
 
     # --- plan -------------------------------------------------------------------------
@@ -736,7 +749,7 @@ try {
     if (-not $applied) {
         Write-Host ''
         Write-Host 'Aborted - nothing was changed.'
-        exit 1
+        Stop-Run 1
     }
 
     Write-Host ''
@@ -774,6 +787,14 @@ try {
     Write-Sub '  version, updates when a newer release exists, restores modified or'
     Write-Sub '  missing files, and skips what is already done.'
 }
+catch {
+    # Stop-Run unwinds here; anything else is a real error - let it through.
+    if ($_.Exception.Message -ne 'hwc-stop') { throw }
+}
 finally {
     if ($Tmp -and (Test-Path -LiteralPath $Tmp)) { Remove-Item -LiteralPath $Tmp -Recurse -Force -ErrorAction SilentlyContinue }
 }
+
+# Exit codes apply only when run as a file: `irm | iex` executes inside
+# the caller's session, where `exit` would close their terminal.
+if ($Script:AsFile) { exit $Script:ExitCode }

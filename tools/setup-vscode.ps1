@@ -62,6 +62,12 @@ $Key = 'hediet.vscode-drawio.customLibraries'
 $Ours = 'hwc-'
 $Line = 42
 
+# `irm | iex` executes this script inside the caller's session: a top-level
+# `exit` would close their terminal. Exit codes apply only when the script
+# runs as a file; pasted runs end via Stop-Run instead.
+$Script:AsFile = [bool]$PSCommandPath
+$Script:ExitCode = 0
+
 # --- terminal output -----------------------------------------------------------
 
 function Write-Hdr([string]$Text) { Write-Host $Text -ForegroundColor White }
@@ -75,9 +81,16 @@ function Show-Line([string]$Label) {
 }
 function Complete-Line([string]$Text) { Write-Host $Text }
 
+function Stop-Run([int]$Code) {
+    # Record the code and unwind to the top-level catch without ending
+    # the caller's session (see $Script:AsFile).
+    $Script:ExitCode = $Code
+    throw 'hwc-stop'
+}
+
 function Write-Die([string]$Message) {
     Write-Host "setup-vscode.ps1: $Message" -ForegroundColor Red
-    exit 2
+    Stop-Run 2
 }
 
 function Confirm-Action([string]$Question) {
@@ -359,7 +372,7 @@ function Get-NativePath([string]$Path) {
 }
 
 try {
-    if ($Help) { Write-Usage; exit 0 }
+    if ($Help) { Write-Usage; Stop-Run 0 }
     if ($Ref -and (($Ref -match '[^A-Za-z0-9._/-]') -or ($Ref -match '\.\.'))) {
         Write-Die "-Ref must be a tag or branch name (got: $Ref)"
     }
@@ -379,7 +392,7 @@ try {
         Write-Sub '  Windows-side user settings, so wiring the Linux side has no effect.'
         Write-Sub '  Run the PowerShell one-liner on Windows instead:'
         Write-Sub '    irm https://raw.githubusercontent.com/wallacelw/drawio-libraries/main/tools/setup-vscode.ps1 | iex'
-        exit 0
+        Stop-Run 0
     }
 
     # --- resolve the release ------------------------------------------------------
@@ -478,20 +491,20 @@ try {
                 } catch { }
                 if ($ok) {
                     Complete-Line 'done - restart your terminal, then re-run this script'
-                    exit 0
+                    Stop-Run 0
                 }
                 Complete-Line 'FAILED (see output above)'
                 Write-Sub "  install it yourself: $VscodeDl - then re-run this script"
-                exit 1
+                Stop-Run 1
             }
             Write-Sub "  skipped - install it yourself: $VscodeDl - then re-run this script"
-            exit 1
+            Stop-Run 1
         }
         else {
             Write-Sub '  no automatic installer for this platform - install it from:'
             Write-Sub "      $VscodeDl"
             Write-Sub '  then re-run this script'
-            exit 1
+            Stop-Run 1
         }
     }
 
@@ -557,19 +570,19 @@ try {
                 else {
                     Complete-Line 'FAILED (see output above)'
                     Write-Sub "  install it yourself: $Market - then re-run this script"
-                    exit 1
+                    Stop-Run 1
                 }
             }
             else {
                 Write-Sub "  skipped - install it yourself: $Market - then re-run this script"
-                exit 1
+                Stop-Run 1
             }
         }
         else {
             Write-Sub '  no VS Code CLI on PATH - install it yourself:'
             Write-Sub "      $Market"
             Write-Sub '  then re-run this script'
-            exit 1
+            Stop-Run 1
         }
     }
 
@@ -710,7 +723,7 @@ try {
                 Write-Host "WARNING: $ShapesDir/README.md is missing and could not be restored"
                 Write-Host 'without network - the package is incomplete. Re-run with'
                 Write-Host 'network access, or without -Ref to upgrade.'
-                exit 1
+                Stop-Run 1
             }
         }
         Write-Host ''
@@ -718,7 +731,7 @@ try {
         Write-Sub "  shapes @ $ShapesDir ($Ref)"
         Write-Sub "  settings - $settingsFile already wired ($wExp libraries)"
         Write-Sub '  re-run after a new release to update the shapes'
-        exit 0
+        Stop-Run 0
     }
 
     # --- plan -----------------------------------------------------------------------
@@ -888,7 +901,7 @@ try {
     if (-not $applied) {
         Write-Host ''
         Write-Host 'Aborted - nothing was changed.'
-        exit 1
+        Stop-Run 1
     }
 
     Write-Host ''
@@ -911,6 +924,14 @@ try {
     }
     Write-Sub '  re-run any time: it updates the shapes when a newer release exists'
 }
+catch {
+    # Stop-Run unwinds here; anything else is a real error - let it through.
+    if ($_.Exception.Message -ne 'hwc-stop') { throw }
+}
 finally {
     if (Test-Path -LiteralPath $Tmp) { Remove-Item -LiteralPath $Tmp -Recurse -Force -ErrorAction SilentlyContinue }
 }
+
+# Exit codes apply only when run as a file: `irm | iex` executes inside
+# the caller's session, where `exit` would close their terminal.
+if ($Script:AsFile) { exit $Script:ExitCode }

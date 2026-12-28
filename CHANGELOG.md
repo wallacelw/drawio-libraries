@@ -7,6 +7,17 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+## [4.0.1] - 2026-12-29
+
+### Fixed
+- **PowerShell twins no longer close your terminal**: when run via the
+  `irm … | iex` one-liners, a top-level `exit` terminated the whole
+  interactive session — any declined prompt, error, or up-to-date run
+  closed the window. Exit codes now apply only when the script runs as a
+  file; pasted runs end gracefully and the session survives. The smoke
+  harness gained iex-style scenarios (decline, guard error, setup without
+  VS Code) asserting the session continues — 61 assertions.
+
 ## [4.0.0] - 2026-12-23
 
 A full modernization of the v3.2 library set: the catalog is realigned with
@@ -74,4 +85,5 @@ reproducible and verifiable.
   APPDATA fallback when the environment variable is unset.
 - Tooling runs on Python ≤ 3.11 (no PEP 701 syntax).
 
+[4.0.1]: https://github.com/wallacelw/drawio-libraries/releases/tag/v4.0.1
 [4.0.0]: https://github.com/wallacelw/drawio-libraries/releases/tag/v4.0.0
